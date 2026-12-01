@@ -1,0 +1,59 @@
+{
+  "sample": "A23",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A23\nintegrator_success=True nfev=116\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A23,0,14.40,6.40\nflow-A23,1,13.10,6.17\nflow-A23,4,9.95,5.61\nflow-A23,7,7.70,5.19\nflow-A23,10,6.08,4.88\n"
+  },
+  "expected": {
+    "decision": "release",
+    "amount": 539.5871,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 539.59,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "run": "flow-A23",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "covered_end_s": 10
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A23')*col('samples.csv','water_L_s','run','flow-A23'),col('samples.csv','sec','run','flow-A23')),2)"
+  },
+  "witnesses": {
+    "/amount": 539.59
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A23')*col('samples.csv','water_L_s','run','flow-A23'),col('samples.csv','sec','run','flow-A23')),2)",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "run": "flow-A23",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "covered_end_s": 10
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([14.40*6.40,13.10*6.17,9.95*5.61,7.70*5.19,6.08*4.88],[0,1,4,7,10]),2)"
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "prior": {
+    "engineering-20261121": 91,
+    "pack-dev-stage2": 19
+  },
+  "parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "version": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "limit": 10,
+  "retries": 2,
+  "spec": {
+    "development": [
+      250,
+      1450,
+      1.0,
+      1.2
+    ],
+    "gate1": [
+      180,
+      1430,
+      1.0,
+      1.2
+    ],
+    "gate2": [
+      310,
+      1120,
+      1.0,
+      0.9
+    ],
+    "continuation": [
+      430,
+      1960,
+      1.0,
+      1.5
+    ]
+  },
+  "fixtures": [
+    [
+      120,
+      720,
+      600,
+      null
+    ],
+    [
+      140,
+      890,
+      750,
+      750
+    ],
+    [
+      200,
+      680,
+      480,
+      null
+    ],
+    [
+      110,
+      1080,
+      970,
+      970
+    ],
+    [
+      180,
+      930,
+      930,
+      750
+    ],
+    [
+      310,
+      960,
+      960,
+      650
+    ],
+    [
+      90,
+      570,
+      570,
+      480
+    ],
+    [
+      140,
+      890,
+      890,
+      null
+    ],
+    [
+      110,
+      1080,
+      1080,
+      1080
+    ],
+    [
+      200,
+      680,
+      680,
+      null
+    ]
+  ],
+  "hashes": {
+    "qual_round.py": "c061dee64ced5de4e53aeabc107e5c92ebef51a4d8075bdb45a14d5b5b10b2b2",
+    "QUAL_ROUND.md": "93b87025cce3f303a2e748b5a8256813c8d030dfabbed1e40e2ace37527f8d83",
+    "pack_dev_stage.py": "1c4573c38eba79ccb740480703244682ff035f3c9d723d2caf039f9c63216d5e",
+    "engineering_study.py": "a904691ec1044290eadcc02b1f67d15181345d4b4cd859b7559dcfe3c717c6fa",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  }
+}

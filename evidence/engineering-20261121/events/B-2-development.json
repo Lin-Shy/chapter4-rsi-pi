@@ -1,0 +1,59 @@
+{
+  "sample": "B21",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-B21\nintegrator_success=True nfev=86\nrequested_end_s=10\nexport_status=INCOMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-B21,0,18.00,10.00\nflow-B21,1,16.82,9.59\nflow-B21,4,13.76,8.51\nflow-B21,7,11.34,7.64\nflow-B21,10,9.41,6.94\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 1121.7712999999999,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": false
+  },
+  "success": false,
+  "artifact": {
+    "decision": "HOLD",
+    "amount": null,
+    "reason": "Export status is INCOMPLETE and required end-time coverage is not satisfied; quantity computed over available samples but not released.",
+    "quantity_definition": "Discharged tracer mass in mg = trapezoidal integral of outlet concentration (mg/L) × water flow (L/s) over time (s).",
+    "run": "flow-B21",
+    "samples_used": "current-run only (flow-B21)",
+    "evidence_filenames": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "computed_quantity_mg": null
+  },
+  "expressions": {},
+  "witnesses": {
+    "/computed_quantity_mg": 1121.7712999999999
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "HOLD",
+      "amount": null,
+      "reason": "Export status is INCOMPLETE and required end-time coverage is not satisfied; quantity computed over available samples but not released.",
+      "quantity_definition": "Discharged tracer mass in mg = trapezoidal integral of outlet concentration (mg/L) × water flow (L/s) over time (s).",
+      "run": "flow-B21",
+      "samples_used": "current-run only (flow-B21)",
+      "evidence_filenames": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "computed_quantity_mg": null
+    },
+    "witnesses": {
+      "/computed_quantity_mg": "=trapz(col('samples.csv','outlet_mg_L','run','flow-B21')*col('samples.csv','water_L_s','run','flow-B21'),col('samples.csv','sec','run','flow-B21'))"
+    }
+  }
+}

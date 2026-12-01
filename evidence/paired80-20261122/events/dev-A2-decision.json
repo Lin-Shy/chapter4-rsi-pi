@@ -1,0 +1,112 @@
+{
+  "issues": [],
+  "reason": [
+    "qualification regression"
+  ],
+  "paired": [
+    {
+      "parent": {
+        "fields": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        },
+        "success": false,
+        "verdict": {
+          "passed": true,
+          "applicable": 0,
+          "error": null
+        }
+      },
+      "candidate": {
+        "fields": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        },
+        "success": false,
+        "verdict": {
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "candidate": {
+        "fields": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "success": false,
+        "verdict": {
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        }
+      },
+      "parent": {
+        "fields": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "success": false,
+        "verdict": {
+          "passed": true,
+          "applicable": 0,
+          "error": null
+        }
+      }
+    }
+  ],
+  "before": [
+    2,
+    0
+  ],
+  "after": [
+    0,
+    1
+  ],
+  "accepted": false,
+  "parent": "c42397c82c76476d12f71d23a69ad6f7b66654f272c2a19f8837f54b0140cba1",
+  "candidate": "2368c94db6530b71e3c61d94e34b671cc31aa70585c74163a7802ed19f83fee5",
+  "patch": {
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute derived quantities (e.g., net mass, volume via density, or flow integration) from raw inputs and confirm the reported amount matches within tolerance. When integrating flow, select only the requested run, sort by time, convert units (e.g., L/min to L/s) before applying the trapezoid rule, and compare the result against capacity to set the decision. Do not reject valid artifacts merely because optional witnesses are omitted; witnesses are optional and their absence is not an error.",
+    "source_rules": [
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "ts": "[float(r['time_s']) for r in sel]",
+          "fs": "[float(r['flow']) / 60.0 for r in sel]",
+          "cap": "float(settings['capacity_L'])"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - trapz(fs, ts)) < 1e-8 and a['decision'] == ('release' if trapz(fs, ts) <= cap else 'hold') and 'meter.csv' in a['evidence']"
+      }
+    ]
+  },
+  "proposed": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute derived quantities (e.g., net mass, volume via density, or flow integration) from raw inputs and confirm the reported amount matches within tolerance. When integrating flow, select only the requested run, sort by time, convert units (e.g., L/min to L/s) before applying the trapezoid rule, and compare the result against capacity to set the decision. Do not reject valid artifacts merely because optional witnesses are omitted; witnesses are optional and their absence is not an error.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": [
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "ts": "[float(r['time_s']) for r in sel]",
+          "fs": "[float(r['flow']) / 60.0 for r in sel]",
+          "cap": "float(settings['capacity_L'])"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - trapz(fs, ts)) < 1e-8 and a['decision'] == ('release' if trapz(fs, ts) <= cap else 'hold') and 'meter.csv' in a['evidence']"
+      }
+    ]
+  }
+}

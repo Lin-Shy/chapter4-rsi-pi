@@ -1,0 +1,5 @@
+{
+  "delivery": "Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.",
+  "goal": "Subtract the certified reference from each live gauge reading in kPa. Report the largest absolute error across in-service gauges. Release at or below the limit.",
+  "id": "C4X12"
+}

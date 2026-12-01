@@ -1,0 +1,12 @@
+{
+  "release": "164763aa35ff6cc6efe8c00e4a8ee40f1c201e108c461d2fdb07b7ae7bd9d720",
+  "locked": "37a847e763dc6acec88147d5da0c912aaea2c50e222f8a46da566f1c518e503a",
+  "version": "1.0.0",
+  "tables": 4,
+  "instances": 14,
+  "arms": {
+    "parent": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+    "deployed": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+    "rejected_shadow": "d704f6ca63d74a4a52e6ffe4e59bebaafcda9d7c9a23c27ef6926e96359d72d2"
+  }
+}

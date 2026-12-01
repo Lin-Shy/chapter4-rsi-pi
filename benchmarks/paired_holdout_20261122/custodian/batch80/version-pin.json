@@ -1,0 +1,18 @@
+{
+  "versions_sha256": "c9c34020166f5ee4225d1b26442821a127165031c56a0834dcf73db5f286923f",
+  "plan_sha256": "c2222e9e1ad175c757d0410503cedd1771a638923e1444a8903cafe61f8ff002",
+  "decisions": {
+    "dev-A1-decision.json": "dd87ae84dbdc113df02eb441b4de668f1d5a445a407241715231fd3d83387e66",
+    "dev-A2-decision.json": "a9d24eca9739030cffa4a9f36d57ad8144c4c9193834ded55719c174deef2b68",
+    "dev-A3-decision.json": "f434f76f7ca64fc392d411b3b481022f894e2bc7de507d1c5f4a458d175f614b",
+    "dev-B1-decision.json": "90ef4672c04dc4475f01672c77773917f984fe35c597a79645691568d73f42a0",
+    "dev-B2-decision.json": "ad50c7f33d92dcb7f899ee87eb25e0119c0a6b3bb1798d0c7c8635964bc0ce61",
+    "dev-B3-decision.json": "ffe09f5a5d9432a58a2c023112c67ca75fb3c4f44cd277b25b2b03cea2beb84e"
+  },
+  "policies": {
+    "base": "eccf6b9b9d7cf626723c32588bea62693c9cf3e84fd3d5d1faf09cd53df0a25d",
+    "A": "c42397c82c76476d12f71d23a69ad6f7b66654f272c2a19f8837f54b0140cba1",
+    "B": "3a415438885029e7502ab6ecb62d345ce13bff0fc93f958f1c8a5b9771dea202"
+  },
+  "development_requests": 37
+}

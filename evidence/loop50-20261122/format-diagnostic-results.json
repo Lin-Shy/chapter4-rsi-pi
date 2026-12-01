@@ -1,0 +1,94 @@
+[
+  {
+    "draft": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 39.6
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 39.6,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "amount": 39.0
+      },
+      "calculator_errors": []
+    },
+    "final": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 39.6
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 39.0,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "amount": 39.0
+      },
+      "calculator_errors": []
+    }
+  },
+  {
+    "draft": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.586
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 7.886,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "amount": 7.886
+      },
+      "calculator_errors": []
+    },
+    "final": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.586
+      },
+      "resolved_artifact": {
+        "decision": "hold",
+        "amount": 7.886,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "amount": 7.886
+      },
+      "calculator_errors": []
+    }
+  }
+]

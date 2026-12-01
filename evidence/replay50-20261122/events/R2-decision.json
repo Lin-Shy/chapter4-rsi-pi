@@ -1,0 +1,27 @@
+{
+  "parent": "07b48ac2f13527406d01167ad6b652603116e551563be8094b7f92483f75479f",
+  "candidate": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "before": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "after": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      0
+    ]
+  ],
+  "joint": true,
+  "accepted": true,
+  "reasons": []
+}

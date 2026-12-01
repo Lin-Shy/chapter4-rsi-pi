@@ -1,0 +1,7 @@
+{
+  "source_reference_not_inferred_by_consistency_check": true,
+  "wrong_but_consistent_zero_amount_not_flagged_as_reference_error": true,
+  "inconsistent_decision_flagged": true,
+  "artifact_not_rewritten": true,
+  "maintenance_model_calls": 0
+}

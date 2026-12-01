@@ -1,0 +1,73 @@
+{
+  "verified": true,
+  "counts": {
+    "accepted": 2,
+    "observed_parent_ceiling": 3,
+    "no_complete_gain": 1,
+    "field_tradeoff": 1,
+    "missing_artifact": 1
+  },
+  "rows": [
+    {
+      "batch": "consistent50-20261122",
+      "round": "round1",
+      "category": "accepted",
+      "parent_complete": 1,
+      "candidate_complete": 2
+    },
+    {
+      "batch": "consistent50-20261122",
+      "round": "round2",
+      "category": "observed_parent_ceiling",
+      "parent_complete": 2,
+      "candidate_complete": 1
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round1",
+      "category": "observed_parent_ceiling",
+      "parent_complete": 2,
+      "candidate_complete": 2
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round2",
+      "category": "no_complete_gain",
+      "parent_complete": 1,
+      "candidate_complete": 1
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round1",
+      "category": "field_tradeoff",
+      "parent_complete": 1,
+      "candidate_complete": 1
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round2",
+      "category": "accepted",
+      "parent_complete": 1,
+      "candidate_complete": 2
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round1",
+      "category": "observed_parent_ceiling",
+      "parent_complete": 2,
+      "candidate_complete": 1
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round2",
+      "category": "missing_artifact",
+      "parent_complete": 0,
+      "candidate_complete": 1
+    }
+  ],
+  "candidate_patterns": 64,
+  "accepted_at_perfect_parent": 0,
+  "physical_fields_independently_recomputed": true,
+  "new_model_calls": 0,
+  "scope": "Observed finite gate ceiling; no distribution-wide impossibility or error-rate estimate"
+}

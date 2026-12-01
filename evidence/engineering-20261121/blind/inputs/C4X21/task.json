@@ -1,0 +1,5 @@
+{
+  "delivery": "Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.",
+  "goal": "Compute the earliest completion time in hours of the specified commissioning milestone. Start at zero, obey all finish-to-start predecessors, and assume unlimited crews. Release if completion meets the deadline.",
+  "id": "C4X21"
+}

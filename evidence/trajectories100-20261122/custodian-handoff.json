@@ -1,0 +1,16 @@
+{
+  "versions_sha256": "24304fe53407f71445d5816992c3735dd1eea44a39805312a8d70d529020122b",
+  "seal_sha256": "57f6086c3da17e6ac9f8720abfc14620a26a1f7dc1ee0981ac7906228b8824f8",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\trajectories100-20261122\\trajectories-results",
+  "deployed": {
+    "parent": "parent",
+    "A1": "parent",
+    "A2": "A2",
+    "B1": "parent",
+    "B2": "parent"
+  },
+  "source_variants": 4,
+  "qualification_positions": 8,
+  "qualification": "ARM-decisions.json",
+  "deliveries": "TID-ARM.json"
+}

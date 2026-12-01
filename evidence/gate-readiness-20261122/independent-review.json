@@ -1,0 +1,35 @@
+{
+  "approved": true,
+  "standard_library_only": true,
+  "archived_audit_unchanged": true,
+  "equivalence_cases": 49152,
+  "historical_decisions": 8,
+  "historical_acceptances": 2,
+  "next_round_links": 4,
+  "accepted_then_loaded": 1,
+  "single_and_repeated_shadow_checked": true,
+  "deployment_authorized": false,
+  "production_import_observed": false,
+  "root_python_importers": [
+    "check_gate_replay.py"
+  ],
+  "missing_parent_semantics_preserved": true,
+  "repeated_shadow_does_not_require_same_gain_source": true,
+  "archived_pdf_catalog_and_text_hashes_verified": true,
+  "page_text_hashes_verified": 7,
+  "literature_scope_review_pass": true,
+  "visual_pdf_review_performed": false,
+  "model_calls": 0,
+  "node_jobs": 0,
+  "local_solver_calls": 0,
+  "latex_invocations": 0,
+  "files_sha256": {
+    "chapter4-rsi-pi\\gate_replay_core.py": "aabd8604b846f932edb011c919184b0b89214cc1caf09d169198b496830db3d0",
+    "chapter4-rsi-pi\\check_gate_replay.py": "3d80f63887b8626d95635ce33db1ddc79e70b90c69b3bb3f77efb7ff3d8cf4dc",
+    "chapter4-rsi-pi\\GATE_REPLAY_READINESS.md": "11746e7a888057bc365210c3afc250b64603944cf8f9046ff1502a1237745879",
+    "chapter4-rsi-pi\\evidence\\gate-readiness-20261122\\audit.json": "53a329b2b9435f397342ebbd6d27b285cc61d0a263ca25762230ab9e41d1fbee",
+    "chapter4-rsi-pi\\evidence\\gate-readiness-20261122\\literature-binding.json": "b56d8925037d1acbb8b3e7ba7cf1dff39efaf933dea33917d46528f8abf7e347",
+    "graduation-thesis-materials\\graduation-literature\\annotations\\rsi-acceptance-20261122.md": "85acd4e64c9a500097112ed6c926ef86f4112a5fa3c53e121f7cffdd917a97fe",
+    "chapter4-rsi-pi\\evidence\\gate-readiness-20261122\\independent_check.py": "212e7b8d33e4fc802e828bd6f9002275d912f0e5f56d404a409d67c325c4bbe0"
+  }
+}

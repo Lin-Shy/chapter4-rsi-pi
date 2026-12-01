@@ -1,0 +1,7 @@
+run,sec,outlet_mg_L,water_L_s
+previous,10,15,16
+flow-B12,0,17.10,9.10
+flow-B12,1,15.89,8.72
+flow-B12,4,12.82,7.75
+flow-B12,7,10.43,6.98
+flow-B12,10,8.56,6.36

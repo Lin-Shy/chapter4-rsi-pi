@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "guard_revision": 2,
+  "resume_manifest_sha256": "fa91b5824cac14a8f84743af3b8bd04690ba58cc779fc0fde3256bf91e72f2aa",
+  "injection_report_sha256": "9caa42d1103c8cd8e4095f69d64e44458c6d95847e1f0ece5476fdce0379f446",
+  "test_source_sha256": "8a6243086d9d79c2958b0bcee9625d4edf610cf927cd2c0463f4e2727607c75a",
+  "guard_sha256": "49b296873837c0029d73cb83802df2913cebd6276c5073b5f988c358d7a93058",
+  "opinion_sha256": "54fc173b66ae27221e4a090e943a07d2b810a050341e19f0ca1c1ea95fbf4efa",
+  "bindings_verified": true,
+  "original_plan_all_bindings_verified": true,
+  "rejected_revision_preserved": true,
+  "tests_passed": 13,
+  "tests_total": 13,
+  "blocking_findings": [],
+  "scope": "Technical guard review only; execution requires separate authorization bound to this manifest and fresh startup sampling. Background stop is injected, not a sustained-load test.",
+  "paid_execution_authorized": false,
+  "model_calls": 0,
+  "node_processes": 0,
+  "local_solver_calls": 0
+}

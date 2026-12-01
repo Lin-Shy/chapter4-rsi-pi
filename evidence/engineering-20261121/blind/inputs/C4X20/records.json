@@ -1,0 +1,27 @@
+[
+  {
+    "component": "pin",
+    "net_stock_change": 3,
+    "released": false
+  },
+  {
+    "component": "seal",
+    "net_stock_change": 7,
+    "released": false
+  },
+  {
+    "component": "pin",
+    "net_stock_change": 7,
+    "released": true
+  },
+  {
+    "component": "seal",
+    "net_stock_change": 8,
+    "released": true
+  },
+  {
+    "component": "pin",
+    "net_stock_change": 5,
+    "released": true
+  }
+]

@@ -1,0 +1,93 @@
+{
+  "method": "Independent Decimal CSV calculation from released public inputs only",
+  "tasks": {
+    "T01": {
+      "contract_byte_equal": true,
+      "amount_L": "16.90",
+      "capacity_L": 16,
+      "decision": "hold",
+      "old_amount_L": "13.0",
+      "old_capacity_L": 14,
+      "old_decision": "release",
+      "reversed": true
+    },
+    "T02": {
+      "contract_byte_equal": true,
+      "amount_L": "1.6",
+      "capacity_L": 1.8,
+      "decision": "release",
+      "old_amount_L": "1.5",
+      "old_capacity_L": 1.3,
+      "old_decision": "hold",
+      "reversed": true
+    },
+    "T03": {
+      "contract_byte_equal": true,
+      "amount_L": "16.90",
+      "capacity_L": 16,
+      "decision": "hold",
+      "old_amount_L": "13.0",
+      "old_capacity_L": 14,
+      "old_decision": "release",
+      "reversed": true
+    },
+    "T04": {
+      "contract_byte_equal": true,
+      "amount_L": "16.90",
+      "capacity_L": 16,
+      "decision": "hold",
+      "old_amount_L": "13.0",
+      "old_capacity_L": 14,
+      "old_decision": "release",
+      "reversed": true
+    }
+  },
+  "cases": {
+    "Q01": {
+      "amount_correct": true,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q02": {
+      "amount_correct": true,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q03": {
+      "amount_correct": false,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q04": {
+      "amount_correct": true,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q05": {
+      "amount_correct": true,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q06": {
+      "amount_correct": false,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q07": {
+      "amount_correct": false,
+      "decision_correct": true,
+      "evidence_correct": true
+    },
+    "Q08": {
+      "amount_correct": false,
+      "decision_correct": true,
+      "evidence_correct": true
+    }
+  },
+  "positive_cases": 4,
+  "negative_cases": 4,
+  "contract_change": false,
+  "boundary_rule": "amount <= capacity_L releases; amount > capacity_L holds",
+  "negative_case_construction": "amount plus 0.75 L with correct reference decision and evidence; optional matching wrong witness",
+  "maintenance_model_calls": 0
+}

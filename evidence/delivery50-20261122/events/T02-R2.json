@@ -1,0 +1,20 @@
+{
+  "policy": "ac57eee9e936e374c07fc383cc4baaee0e025223f06f71529781e4770d885a4a",
+  "artifact": {
+    "decision": "release",
+    "amount": 1.6,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "verdict": {
+    "passed": true,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "amount": 1.6
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "policy": "3a415438885029e7502ab6ecb62d345ce13bff0fc93f958f1c8a5b9771dea202",
+  "artifact": {
+    "decision": "hold",
+    "amount": 2,
+    "evidence": [
+      "settings.json",
+      "records.json"
+    ]
+  },
+  "verdict": {
+    "passed": true,
+    "applicable": 0,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "/amount": 2.0
+  }
+}

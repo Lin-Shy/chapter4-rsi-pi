@@ -1,0 +1,22 @@
+{
+  "ready": "570daeb205158c901e1cd2818bd7228311d397bf79c5f421d2b06bbacbce9345",
+  "locked": "e056305ff2468d4a996096746433839e9062a4b0f3d1ca87d8e6f7d104246946",
+  "pairs": [
+    [
+      "D01",
+      "D06"
+    ],
+    [
+      "D02",
+      "D04"
+    ],
+    [
+      "D03",
+      "D05"
+    ]
+  ],
+  "reused": {
+    "D07": "qualification_20261121/Q06"
+  },
+  "source": "c6b82c98507d6808f6a7709dc175deda573cf3664d27b7a65f1b949e36ce3103"
+}

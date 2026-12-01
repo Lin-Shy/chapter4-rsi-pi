@@ -1,0 +1,50 @@
+{
+  "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 7.475999997,
+    "density_kg_L": 1.017
+  },
+  "resolved_artifact": {
+    "decision": "hold",
+    "amount": null,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "evaluated_expressions": {
+    "/amount": "=(col('balance.csv','grams','item','loaded')-col('balance.csv','grams','item','tare'))/1000/1.017"
+  },
+  "evaluated_witnesses": {
+    "/amount": 7.476000000000001
+  },
+  "calculator_errors": [
+    [
+      "/amount",
+      "ValueError"
+    ]
+  ],
+  "required_field_issues": [
+    "amount must resolve to a finite number"
+  ],
+  "optional_witness_issues": [],
+  "decision_analysis": {
+    "status": "unavailable",
+    "compatible_decisions": [],
+    "condition": "Conditional on reported amount being source-correct within tolerance.",
+    "amount_tolerance_L": 1e-08
+  },
+  "recheck_actions": [
+    {
+      "code": "check_required_output",
+      "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+    }
+  ],
+  "internal_consistency_issues": [
+    "amount must resolve to a finite number"
+  ],
+  "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made.",
+  "reported_comparison": {
+    "status": "unavailable",
+    "source_amount_verified": false
+  }
+}

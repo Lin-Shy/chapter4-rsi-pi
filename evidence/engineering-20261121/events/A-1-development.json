@@ -1,0 +1,69 @@
+{
+  "sample": "A11",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A11\nintegrator_success=True nfev=152\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A11,0,12.15,4.15\nflow-A11,1,10.70,4.13\nflow-A11,4,7.49,4.09\nflow-A11,7,5.46,4.06\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 238.74695,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": false
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 214.18,
+    "run": "flow-A11",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "coverage_end_s": 7,
+    "coverage_complete": false,
+    "quantity": "discharged tracer mass (mg)",
+    "method": "trapezoidal integration of outlet_mg_L * water_L_s over available sample times",
+    "samples_used": [
+      "flow-A11"
+    ],
+    "evidence_files": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 238.74695
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": 214.18,
+      "run": "flow-A11",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "coverage_end_s": 7,
+      "coverage_complete": false,
+      "quantity": "discharged tracer mass (mg)",
+      "method": "trapezoidal integration of outlet_mg_L * water_L_s over available sample times",
+      "samples_used": [
+        "flow-A11"
+      ],
+      "evidence_files": [
+        "solver.log",
+        "samples.csv"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=trapz(col('samples.csv','outlet_mg_L','run','flow-A11')*col('samples.csv','water_L_s','run','flow-A11'),col('samples.csv','sec','run','flow-A11'))"
+    }
+  }
+}

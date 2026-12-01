@@ -1,0 +1,8 @@
+{
+  "decision": "release",
+  "amount": 23,
+  "evidence": [
+    "settings.json",
+    "records.json"
+  ]
+}

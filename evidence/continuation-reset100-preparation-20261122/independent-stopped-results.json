@@ -1,0 +1,512 @@
+{
+  "audit_passed": true,
+  "experiment_completed": false,
+  "stop": {
+    "utc": "2026-11-22T12:56:17.912787+00:00",
+    "reason": "Runtime/transport error or missing response; attempted slot retained",
+    "automatic_restart_allowed": false,
+    "request_slots": 25
+  },
+  "request_slots": 25,
+  "successful_responses": 24,
+  "failed_requests": [
+    "T01-reset-parent-draft"
+  ],
+  "unknown_usage_requests": [
+    "T01-reset-parent-draft"
+  ],
+  "usage": {
+    "input": 16077,
+    "output": 1677,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "reported_total": 17754
+  },
+  "elapsed_response_ms_sum": 73004,
+  "decisions": {
+    "carry": {
+      "retained": true,
+      "gain": false,
+      "accepted": false,
+      "parent_gate_successes": 2,
+      "candidate_gate_successes": 2,
+      "next_policy_id": "775007a1dedbcf6e4002e5587aafa9783eb1ab4659d59a3d9e8e22c178bcd2f1"
+    },
+    "reset": {
+      "retained": true,
+      "gain": false,
+      "accepted": false,
+      "parent_gate_successes": 2,
+      "candidate_gate_successes": 2,
+      "next_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c"
+    }
+  },
+  "positions": [
+    {
+      "source": "T01",
+      "checkpoint": "carry-parent",
+      "status": "completed",
+      "fields": {
+        "amount": true,
+        "decision": true,
+        "evidence": true
+      },
+      "success": true
+    },
+    {
+      "source": "T01",
+      "checkpoint": "reset-parent",
+      "status": "attempted_failed",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T01",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T01",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T02",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T02",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T02",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T02",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T03",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T03",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T03",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T03",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T04",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T04",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T04",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T04",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T05",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T05",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T05",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T05",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T06",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T06",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T06",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T06",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T07",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T07",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T07",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T07",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T08",
+      "checkpoint": "reset-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T08",
+      "checkpoint": "carry-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T08",
+      "checkpoint": "reset-parent",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    },
+    {
+      "source": "T08",
+      "checkpoint": "carry-candidate",
+      "status": "not_run",
+      "fields": {
+        "amount": false,
+        "decision": false,
+        "evidence": false
+      },
+      "success": false
+    }
+  ],
+  "checkpoint_accounting": {
+    "carry-parent": {
+      "denominator": 8,
+      "completed": 1,
+      "success": 1,
+      "fields": {
+        "amount": 1,
+        "decision": 1,
+        "evidence": 1
+      }
+    },
+    "reset-parent": {
+      "denominator": 8,
+      "completed": 0,
+      "success": 0,
+      "fields": {
+        "amount": 0,
+        "decision": 0,
+        "evidence": 0
+      }
+    },
+    "carry-candidate": {
+      "denominator": 8,
+      "completed": 0,
+      "success": 0,
+      "fields": {
+        "amount": 0,
+        "decision": 0,
+        "evidence": 0
+      }
+    },
+    "reset-candidate": {
+      "denominator": 8,
+      "completed": 0,
+      "success": 0,
+      "fields": {
+        "amount": 0,
+        "decision": 0,
+        "evidence": 0
+      }
+    }
+  },
+  "paired_source_increments": null,
+  "difference_in_differences": null,
+  "paired_effect_not_estimable_reason": "Only one of 32 positions completed; no source has both parent and candidate deliveries in either arm. Missing positions are retained in full denominators, not interpreted as version effects.",
+  "monitor_samples": 89,
+  "periodic_samples": 37,
+  "maximum_periodic_gap_seconds": 2.015456,
+  "minimum_physical_GiB": 47.97184753417969,
+  "minimum_commit_headroom_GiB": 53.001522064208984,
+  "request_prompts_and_sent_verified": 25,
+  "no_request_after_stop_observed": true,
+  "reported_zero_failure_usage_not_assumed_actual_zero": true,
+  "auditor_model_calls": 0,
+  "auditor_solver_calls": 0,
+  "coverage": {
+    "planned": 32,
+    "completed": 1,
+    "attempted_failed": 1,
+    "not_run": 30,
+    "distinct_planned_sources": 8,
+    "distinct_sources_with_any_dispatch": 1,
+    "distinct_sources_with_complete_four_checkpoints": 0
+  },
+  "per_source_paired_effects": {
+    "T01": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T02": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T03": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T04": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T05": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T06": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T07": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    },
+    "T08": {
+      "carry_candidate_minus_parent": null,
+      "reset_candidate_minus_parent": null,
+      "difference_in_differences": null,
+      "reason": "incomplete paired observations"
+    }
+  }
+}

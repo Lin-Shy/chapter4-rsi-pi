@@ -1,0 +1,61 @@
+{
+  "sample": "A33",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A33\nintegrator_success=True nfev=104\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A33,0,15.75,7.75\nflow-A33,1,14.50,7.44\nflow-A33,4,11.39,6.65\nflow-A33,7,9.06,6.04\nflow-A33,10,7.31,5.57\n"
+  },
+  "expected": {
+    "decision": "release",
+    "amount": 729.264,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 729.26,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "run": "flow-A33",
+    "export_status": "COMPLETE",
+    "end_time_coverage_s": 10,
+    "requested_end_s": 10,
+    "quantity": "discharged tracer mass (mg)"
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A33')*col('samples.csv','water_L_s','run','flow-A33'),col('samples.csv','sec','run','flow-A33')),2)"
+  },
+  "witnesses": {
+    "/amount": 729.26
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A33')*col('samples.csv','water_L_s','run','flow-A33'),col('samples.csv','sec','run','flow-A33')),2)",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "run": "flow-A33",
+      "export_status": "COMPLETE",
+      "end_time_coverage_s": 10,
+      "requested_end_s": 10,
+      "quantity": "discharged tracer mass (mg)"
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([15.75*7.75,14.50*7.44,11.39*6.65,9.06*6.04,7.31*5.57],[0,1,4,7,10]),2)"
+    }
+  }
+}

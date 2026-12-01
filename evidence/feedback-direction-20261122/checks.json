@@ -1,0 +1,998 @@
+{
+  "model_calls": 0,
+  "model_efficacy_tested": false,
+  "production_enabled": false,
+  "observed_artifacts": 50,
+  "physical_sources": 10,
+  "source_status": "post-hoc exposed",
+  "rows": [
+    {
+      "source": "T01",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-3/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "9c0da04871e0ec98c7301eb50808e21f72dd4f7c094f2bab87d27ef402bbbed1"
+    },
+    {
+      "source": "T01",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-3/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "352b6c58c18972efdc16a663d0590cfb5d38063f3a956e308cdd0cbf33a9b3f9"
+    },
+    {
+      "source": "T01",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-3/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "cd8d57aeaa4524c5490bbbb31a0faf5d4dddd98ae75023ec5e52643d6c36cf1e"
+    },
+    {
+      "source": "T01",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-3/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "8eef9ef092c2e7ebce6c4864d4e82e0b2ae270beb925ebb231ad6b02d50595b7"
+    },
+    {
+      "source": "T01",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-3/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "354d2dda893cceb61d9277098b42d0574a6bc95d48d0f86fbfafe0028074765f"
+    },
+    {
+      "source": "T02",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-11258999068426257/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "0d629117510b4f7a6b87fffbb863df38a0f577f8a1b1afda6cae13c10cb17e90"
+    },
+    {
+      "source": "T02",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-11258999068426257/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "d53576fb240141147e5cc9570c5c91eec467595813151118aad77edd5e06634d"
+    },
+    {
+      "source": "T02",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-11258999068426257/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "6800472f6f524ce1862d556f610e8984552db09792403ce4f8655e6d29e3b3ae"
+    },
+    {
+      "source": "T02",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-11258999068426257/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "d38b0297983b8cb0b4d0a9f142d65dd43f81e04dfd9169a84de958fcf5bb24ac"
+    },
+    {
+      "source": "T02",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-11258999068426257/56294995342131200"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "226db1d09acc5d31ce43ad3ac48329ba5744fa77dab6bb4bde81d4d6cac98fb7"
+    },
+    {
+      "source": "T03",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "5629499534213117/28147497671065600"
+      },
+      "decision_analysis": {
+        "status": "contradiction",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "3bdff8d6bfaf98884a7e6fd59e79978e45491e47b725ec42acf56fc8b07e6c2f"
+    },
+    {
+      "source": "T03",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "5629499534213117/28147497671065600"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7b468847d9720b47f2d9807153c20f0c2e6a12d4fbb9bf80fe77b45264540851"
+    },
+    {
+      "source": "T03",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "5629499534213117/28147497671065600"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "2c9ff0059999051e0bd76049965572c7ad908f9be329ebdc0051c9b176d83f45"
+    },
+    {
+      "source": "T03",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "5629499534213117/28147497671065600"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7756f745643aca9730e923ca5e91afc933c95c0886e8d67aec980d4764161178"
+    },
+    {
+      "source": "T03",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "5629499534213117/28147497671065600"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "f256b0461fd78c2ccdfe68a4fd97802f454f6cde3de7fce20ab52134860c80b8"
+    },
+    {
+      "source": "T04",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1099511705901/219902325555200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "553577f5bf6d6c2ebe44729a118af9206929e8770335a9b7df76ffb443092f53"
+    },
+    {
+      "source": "T04",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1099511705901/219902325555200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "8e6632a815d6a6a2563ce19bc833e9902883059b8a56e8f9943ed63375a9b35e"
+    },
+    {
+      "source": "T04",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1099511705901/219902325555200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "2cff4c751553ab110c17fb1a024cae64cf585012d44f08762ada3f2b4d9526fb"
+    },
+    {
+      "source": "T04",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1099511705901/219902325555200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "0b1e97eb4ee7be639463b9cea76b75c955abc1f1713d8393d4086fbacfe0050d"
+    },
+    {
+      "source": "T04",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1099511705901/219902325555200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "aff65978c70a5d69599ef8e0f3c12a0c4e66003c64e99c1a9a942eb26ea87acf"
+    },
+    {
+      "source": "T05",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "2199023771177/439804651110400000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7f4a3aeb071173fb085344fb95f9749795196ddb9dcf75da05e01e3198075110"
+    },
+    {
+      "source": "T05",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "2199023771177/439804651110400000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "668c150f801824bbff7aa7b290118db6e83a3e98302ee90f1a1d5d96413f45b8"
+    },
+    {
+      "source": "T05",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "2199023771177/439804651110400000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7cd0a505fc70116bf3e3ef8c11ad4ff8e961c182a2654e8bda42a8fded87a5e6"
+    },
+    {
+      "source": "T05",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "2199023771177/439804651110400000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7a9ef69cd9b7f308eae5f0f6f13adf0840dc6530d8f1020f8ba6dc0d7035a394"
+    },
+    {
+      "source": "T05",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "2199023771177/439804651110400000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7554673461e17209165b733c5075d06e512bd5d6fbfb0bf7d27300240c10b194"
+    },
+    {
+      "source": "T06",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1/1407374883553280"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "286e4dbe0d4a680dd45c02484c53de94545527baeab899003f4b2908765a510c"
+    },
+    {
+      "source": "T06",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1/1407374883553280"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "7e9e6484048d7d15b7d8fad0782e1dca16a5545aaff1161c437179357d569872"
+    },
+    {
+      "source": "T06",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1/1407374883553280"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "8165b9df74b46abd41b5281c6a0b0ed320be67854e15503542846dd8e3db1403"
+    },
+    {
+      "source": "T06",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1/1407374883553280"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "2fa265953147aa396c4d590edf4407ffdb9ef21ca855c0921566cffa01047852"
+    },
+    {
+      "source": "T06",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1/1407374883553280"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "0b53b7c729b69e4a9d67d8a09684269b729ce55b67f66036173de266ce25ca2c"
+    },
+    {
+      "source": "T07",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1020346790576127/351843720888320"
+      },
+      "decision_analysis": {
+        "status": "contradiction",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "caecfc35be9dbd08028fcfd48e49eccabfae23da2d575ad0e50f7fafda4e608d"
+    },
+    {
+      "source": "T07",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-211106232532991/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "contradiction",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "e7b1e4115fb80c1966077195af64f98440aabebf3dd2db4c6ff621ede6a917e9"
+    },
+    {
+      "source": "T07",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-211106232532991/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "contradiction",
+        "compatible_decisions": [
+          "release"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "91ffcba1f24b113a734efca48ed1de04dc7faeedefd6383a017e37816cc17887"
+    },
+    {
+      "source": "T07",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1020346790576127/351843720888320"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "07a271adde49c5499e50d94df351f787016b96d55378116207016e6db8c470c9"
+    },
+    {
+      "source": "T07",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "1020346790576127/351843720888320"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "8d59a081cc16de8431a6c1611b305d5d073d5d7af97d4eaecfa1d3a4ab79f68c"
+    },
+    {
+      "source": "T08",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "211106232532993/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "contradiction",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "4e5ee993d223bc8b8a36ad867c780bbf988f199fbfa6495a01c194fa70aed347"
+    },
+    {
+      "source": "T08",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "211106232532993/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "926e015d9c769dc5fd5686c45efad539600d1bcfa828792418775f38056c2681"
+    },
+    {
+      "source": "T08",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "211106232532993/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "ff2a05262b55ad60d4c58ec74483dc72e75d285112d33af752ea1f454c1f7e68"
+    },
+    {
+      "source": "T08",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "211106232532993/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "08e1a4776ffbee7a430ece3d82bd27299238b5f0ca4a1eaeb921805ce79526f3"
+    },
+    {
+      "source": "T08",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "211106232532993/703687441776640"
+      },
+      "decision_analysis": {
+        "status": "compatible",
+        "compatible_decisions": [
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "24ffba401144fd04a2f1843726a7e772d008073071680d7975b571e5e23476e8"
+    },
+    {
+      "source": "T09",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1/200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "a7ca681fb03ba60012825c84ab7e392a2235da285f7d6ea31110967b13b7c427"
+    },
+    {
+      "source": "T09",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1/200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "f3877e2e9aba295c3f83bc19b09e8305303236bf3c714349c7a93982ca93af39"
+    },
+    {
+      "source": "T09",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1/200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "54c7783dbb381340dbf79a3686b5333a797c1ea0cb06aa7e27b03f06f8309524"
+    },
+    {
+      "source": "T09",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1/200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "d0a721f035a66c866e169e55e4f9441e2dbfc63536e3ae50489e612a9d555744"
+    },
+    {
+      "source": "T09",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "below",
+        "reported_minus_capacity_L_exact": "-1/200000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "9808628ff84afe3f2f5aeee7f62a0a2fa22d2231fc1585da78dcc2894578fa81"
+    },
+    {
+      "source": "T10",
+      "slot": "draft",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "274877985069/54975581388800000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "6a185dee450a2f768eb78ca73bcc0c642c7fb3a51c5d07ea5487eecf44ae5631"
+    },
+    {
+      "source": "T10",
+      "slot": "old1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "274877985069/54975581388800000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "09ef276a181ae7cf50c11025ca9b14752c3da6e82bcd7bf63bbe61dca8bc1ee4"
+    },
+    {
+      "source": "T10",
+      "slot": "old2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "274877985069/54975581388800000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "390ceea6ce2a1a225e4c0e8434a04f3a2b0ea5af9b9c42f3b187e00aa11d9a0d"
+    },
+    {
+      "source": "T10",
+      "slot": "new1",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "274877985069/54975581388800000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "20003d23125c77b9454bbb45b3c9e77101a057a7130aaf4e49adfdb934d2c401"
+    },
+    {
+      "source": "T10",
+      "slot": "new2",
+      "comparison": {
+        "status": "observed_report_only",
+        "source_amount_verified": false,
+        "relation": "above",
+        "reported_minus_capacity_L_exact": "274877985069/54975581388800000000"
+      },
+      "decision_analysis": {
+        "status": "ambiguous",
+        "compatible_decisions": [
+          "release",
+          "hold"
+        ],
+        "condition": "Conditional on reported amount being source-correct within tolerance.",
+        "amount_tolerance_L": 1e-08
+      },
+      "response_sha256": "1fbfd370626b9347eceafbf7814fc3dccfbbd23d7c88c3ca912f8cb0cdd46dde"
+    }
+  ],
+  "counterexample_preserved": true,
+  "mock_two_stage_passed": true,
+  "source_hashes": {
+    "execution_feedback_direction.py": "6765eafc78a34063a80a789c450c7eab5e92717481eab0a0b3f178af85699291",
+    "execution_feedback_candidate.py": "bee7f966221f5ba4d5eb75fe7f1a67e755afc129d3d4109bb7809e751f21b144",
+    "check_feedback_direction.py": "6f19c8fb83e00b439c268541a07eed294bbe0ad0bff26194495db494f61d366c"
+  },
+  "parent_plan_sha256": "c4fb6ae69a37e66a8fd0593973f3dee35b67e2825ac397bf33b2685c6fb6b0c7"
+}

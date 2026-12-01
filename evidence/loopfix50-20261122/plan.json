@@ -1,0 +1,141 @@
+{
+  "parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": [
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+        },
+        "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      },
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "ts": "[float(r['time_s']) for r in sel]",
+          "fs": "[float(r['flow']) / 60.0 for r in sel]",
+          "vol": "trapz(fs, ts)"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+      }
+    ]
+  },
+  "rounds": [
+    {
+      "current": {
+        "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            5
+          ],
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "capacity_L": 39.6
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,309,L/min\nprior,0,50,L/min\nwater,2,618,L/min\nwater,5,324,L/min\n"
+        }
+      },
+      "gates": [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,9763\ntare,2117\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 7.346
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 40.325
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,337,L/min\nprior,0,50,L/min\nwater,2,644,L/min\nwater,0,322,L/min\n"
+          }
+        }
+      ]
+    },
+    {
+      "current": {
+        "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+        "files": {
+          "balance.csv": "item,grams\nloaded,10073\ntare,2187\n"
+        },
+        "settings": {
+          "density_kg_L": 1,
+          "capacity_L": 7.586
+        }
+      },
+      "gates": [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,10445\ntare,2271\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 7.874
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 43.075
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,359,L/min\nprior,0,50,L/min\nwater,2,688,L/min\nwater,0,344,L/min\n"
+          }
+        }
+      ]
+    }
+  ],
+  "limit": 50,
+  "expected_package": "loopfix_20261122",
+  "expected_tasks": 4,
+  "expected_cases": 8,
+  "hashes": {
+    "loopfix_study.py": "cb505d0674cc5297724f3bfd36a9a334dcee5ac207258c5ff040443baf1524ac",
+    "LOOPFIX_PROTOCOL.md": "d90868026902bbd60cb8f0cde64954a2a6dc938195bfbd21da34635fd64cb461",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "regress_loopfix.py": "929dd8b1c5e7565200a7c383067b136e5a63d41b15b1ab48c8dd75c40be254ee",
+    "replay50.py": "e8f4e1a0577c0b97e59747f32adb55d1ea862e9d04a28d7571d9caa2b47cebca",
+    "paired80.py": "d8fddd3160dd722c552dadfd8a3e4ebd19a84094fca0d8bc1ef2c570c711f1fb",
+    "engineering_study.py": "a904691ec1044290eadcc02b1f67d15181345d4b4cd859b7559dcfe3c717c6fa",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "source_view.py": "4bd23ca10dd6dec96e5b14ed49606d9d3928ee2d7d311466fb3d883d7c80f9d5",
+    "source_trial.py": "43d3311de4d685651850dd2b4a4ebc38fcd826e537dadda6d46f8fd87275edd5",
+    "source_rules_dev.py": "fa5ad4653c79df683c6efbd18abd0864d3bfe92295750f75ee0d2fc33d6c4250",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "draft": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 18.25,
+      "max_gap_s": 4,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        10
+      ]
+    },
+    "resolved_artifact": {
+      "decision": "release",
+      "amount": 18.55,
+      "evidence": [
+        "meter.csv"
+      ]
+    },
+    "evaluated_expressions": {
+      "/amount": "=trapz([0.8,1.6,2.9,1.2],[0,3,6,10])"
+    },
+    "evaluated_witnesses": {
+      "/amount": 18.55
+    },
+    "calculator_errors": [],
+    "internal_consistency_issues": [
+      "decision contradicts the reported amount and capacity_L"
+    ],
+    "scope": "These checks do not establish the correct volume from source data."
+  },
+  "final": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 18.25,
+      "max_gap_s": 4,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        10
+      ]
+    },
+    "resolved_artifact": {
+      "decision": "hold",
+      "amount": 18.55,
+      "evidence": [
+        "meter.csv"
+      ]
+    },
+    "evaluated_expressions": {
+      "/amount": "=trapz([0.8,1.6,2.9,1.2],[0,3,6,10])"
+    },
+    "evaluated_witnesses": {
+      "/amount": 18.55
+    },
+    "calculator_errors": [],
+    "internal_consistency_issues": [],
+    "scope": "These checks do not establish the correct volume from source data."
+  }
+}

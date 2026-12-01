@@ -1,0 +1,9 @@
+{
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\gate-repeat50-20261122\\results",
+  "seal_sha256": "75c98c71cd8137ae2eceeedd6dc270e854ad1d91203059ca01d2b41ff12650cc",
+  "repetitions": 5,
+  "physical_sources": 2,
+  "artifacts": 20,
+  "format": "R{repeat}-G{task}-{parent|candidate}.json",
+  "scoring": "amount, decision, evidence; reconstruct unchanged retention and strict complete gain"
+}

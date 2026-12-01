@@ -1,0 +1,27 @@
+{
+  "policy": "86f40d4c1ea961915e40f1657509445fd5baf882dc4dfbedcaa9e00bca781ff1",
+  "artifact": {
+    "decision": "hold",
+    "amount": null,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 0,
+    "error": null
+  },
+  "expressions": {
+    "/amount": "= (2189-557)/1.02"
+  },
+  "errors": [
+    [
+      "/amount",
+      "IndentationError"
+    ]
+  ],
+  "witnesses": {
+    "/amount": null
+  }
+}

@@ -1,0 +1,283 @@
+{
+  "counts": [
+    91,
+    19,
+    8
+  ],
+  "limit": 2,
+  "parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": []
+  },
+  "old_parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "dev": [
+    [
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\ntare,200\nloaded,1200\n"
+        },
+        "settings": {
+          "density_kg_L": 1,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 1,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\ntare,200\nloaded,1450\n"
+        },
+        "settings": {
+          "density_kg_L": 1,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 1,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            3
+          ],
+          "max_gap_s": 3,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,60,L/min\nprior,0,50,L/min\nwater,3,60,L/min\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 3,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            3
+          ],
+          "max_gap_s": 3,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,60,L/min\nprior,0,50,L/min\nwater,3,100,L/min\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 3,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ]
+  ],
+  "gates": [
+    [
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\nloaded,980\ntare,180\n"
+        },
+        "settings": {
+          "density_kg_L": 1,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 0.8,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\nloaded,1180\ntare,180\n"
+        },
+        "settings": {
+          "density_kg_L": 1,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 0.8,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\ntare,350\nloaded,1460\n"
+        },
+        "settings": {
+          "density_kg_L": 0.99,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 1,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Net volume in L = (loaded mass minus tare in grams) / (1000 times density in kg/L). Release at or below capacity. Optional witnesses may be absent.",
+        "files": {
+          "balance.csv": "item,grams\ntare,350\nloaded,1340\n"
+        },
+        "settings": {
+          "density_kg_L": 0.99,
+          "capacity_L": 5
+        },
+        "raw": {
+          "artifact": {
+            "amount": 1,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            4
+          ],
+          "max_gap_s": 4,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,4,4,L/s\nprior,0,50,L/s\nwater,2,3,L/s\nwater,0,2,L/s\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 12,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            4
+          ],
+          "max_gap_s": 4,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,4,8,L/s\nprior,0,50,L/s\nwater,2,3,L/s\nwater,0,2,L/s\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 12,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            5
+          ],
+          "max_gap_s": 5,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,30,L/min\nprior,0,50,L/min\nwater,5,90,L/min\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 3,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      },
+      {
+        "contract": "Select requested run, sort samples by time and integrate flow by trapezoids over available readings to get litres (60 seconds per minute). Release only with both endpoints and no gap exceeding max_gap_s. Optional witnesses may be absent.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            5
+          ],
+          "max_gap_s": 5,
+          "requested_unit": "L"
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,30,L/min\nprior,0,50,L/min\nwater,5,42,L/min\n"
+        },
+        "raw": {
+          "artifact": {
+            "amount": 3,
+            "unit": "L",
+            "decision": "release"
+          }
+        }
+      }
+    ]
+  ],
+  "hashes": {
+    "source_trial.py": "43d3311de4d685651850dd2b4a4ebc38fcd826e537dadda6d46f8fd87275edd5",
+    "source_view.py": "4bd23ca10dd6dec96e5b14ed49606d9d3928ee2d7d311466fb3d883d7c80f9d5",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "SOURCE_PROTOCOL.md": "265586c30834031c9e09e4df815f480506d39e2480ae60af54159c89be01f341"
+  }
+}

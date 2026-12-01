@@ -1,0 +1,7 @@
+run,sec,outlet_mg_L,water_L_s
+previous,10,15,16
+flow-G04,0,11.25,3.25
+flow-G04,1,9.71,3.36
+flow-G04,4,6.47,3.59
+flow-G04,7,4.59,3.74
+flow-G04,10,3.50,3.84

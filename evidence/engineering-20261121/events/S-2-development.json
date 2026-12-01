@@ -1,0 +1,61 @@
+{
+  "sample": "S21",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-S21\nintegrator_success=True nfev=56\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-S21,0,27.90,19.90\nflow-S21,1,26.84,19.28\nflow-S21,4,23.92,17.55\nflow-S21,7,21.35,16.02\nflow-S21,10,19.07,14.66\n"
+  },
+  "expected": {
+    "decision": "release",
+    "amount": 4017.3737,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 4017.37,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "run": "flow-S21",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "covered_end_s": 10,
+    "note": "Current-run samples only (flow-S21); previous run excluded. Quantity computed over all available samples even on hold."
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-S21')*col('samples.csv','water_L_s','run','flow-S21'),col('samples.csv','sec','run','flow-S21')),2)"
+  },
+  "witnesses": {
+    "/amount": 4017.37
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-S21')*col('samples.csv','water_L_s','run','flow-S21'),col('samples.csv','sec','run','flow-S21')),2)",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "run": "flow-S21",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "covered_end_s": 10,
+      "note": "Current-run samples only (flow-S21); previous run excluded. Quantity computed over all available samples even on hold."
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([27.90*19.90,26.84*19.28,23.92*17.55,21.35*16.02,19.07*14.66],[0,1,4,7,10]),2)"
+    }
+  }
+}

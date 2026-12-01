@@ -1,0 +1,21 @@
+{
+  "groups": {
+    "correct": {
+      "total": 6,
+      "accepted": 2,
+      "rejected": 4
+    },
+    "semantic_error": {
+      "total": 6,
+      "accepted": 4,
+      "rejected": 2
+    },
+    "format_error": {
+      "total": 2,
+      "accepted": 2,
+      "rejected": 0
+    }
+  },
+  "false_accept": 6,
+  "false_reject": 4
+}

@@ -1,0 +1,68 @@
+{
+  "reference": {
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 0,
+        "rejected": 1
+      }
+    },
+    "false_accept": 0,
+    "false_reject": 0,
+    "both_sides_correct": 3
+  },
+  "inverted": {
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "false_accept": 4,
+    "false_reject": 3,
+    "both_sides_correct": 0
+  },
+  "deployed": {
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    },
+    "false_accept": 4,
+    "false_reject": 0,
+    "both_sides_correct": 0
+  }
+}

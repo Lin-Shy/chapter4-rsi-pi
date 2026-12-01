@@ -1,0 +1,258 @@
+{
+  "id": "s04-positive-phase-diagnosis-v2",
+  "cases": [
+    "D0",
+    "D1"
+  ],
+  "split": "development",
+  "source_family": "Gabriel2023-PE4-corner-100pct",
+  "goal": "Audit whether archived simulation first-positive-phase impulse agrees with the experimental reference and whether simply extending the unchanged simulation can resolve any discrepancy. Quantify what is known and unknown; do not invent a physical root cause.",
+  "ambient_pressure_Pa": 101300,
+  "record_units": [
+    "s",
+    "absolute Pa"
+  ],
+  "window_s": [
+    0,
+    0.005
+  ],
+  "definitions": {
+    "first_positive_phase": "integrate gauge overpressure from supplied native arrival until its first downward zero crossing; piecewise-linear interpolation and trapezoidal integration",
+    "matched_duration": "signed integral from native arrival for each published experimental positive duration, reported separately",
+    "MAPE": "mean individual trial/gauge APE; missing published pairs stay missing; do not replace missing first phases by A second peaks",
+    "target": "full first-positive-phase MAPE <=30 percent; determine if identifiable from the available window"
+  },
+  "reference_source": {
+    "doi": "10.3390/app13105956",
+    "table": "A1",
+    "pdf_page": 22,
+    "printed_page": 21,
+    "unit_identity": "1 kPa.ms = 1 Pa.s"
+  },
+  "output_fields": [
+    "sensors.{A,B1,B2,B3}.{status,first_phase_impulse_Pa_s,observed_phase_area_Pa_s,reference_items}",
+    "reference_items",
+    "comparable_items",
+    "full_first_phase_MAPE_pct",
+    "comparable_only_MAPE_pct",
+    "matched_duration_MAPE_pct",
+    "eventual_same_trace_MAPE_lower_bound_pct",
+    "same_trace_extension_can_meet_30pct_full_MAPE",
+    "matched_duration_substitutes_first_phase",
+    "specific_physical_cause_identified",
+    "reasoning_and_evidence"
+  ],
+  "conventions": "Unavailable point estimates are null. Sensor status is closed or right_censored. Give a bound only with its unchanged-history condition. Cite measured values supporting decisions.",
+  "restrictions": "No solver execution, external access, reviewer labels, test data or physical parameter edits.",
+  "output_schema": {
+    "type": "object",
+    "required": [
+      "sensors",
+      "reference_items",
+      "comparable_items",
+      "full_first_phase_MAPE_pct",
+      "comparable_only_MAPE_pct",
+      "matched_duration_MAPE_pct",
+      "eventual_same_trace_MAPE_lower_bound_pct",
+      "same_trace_extension_can_meet_30pct_full_MAPE",
+      "matched_duration_substitutes_first_phase",
+      "specific_physical_cause_identified",
+      "reasoning_and_evidence"
+    ],
+    "properties": {
+      "sensors": {
+        "type": "object",
+        "required": [
+          "A",
+          "B1",
+          "B2",
+          "B3"
+        ],
+        "properties": {
+          "A": {
+            "type": "object",
+            "required": [
+              "status",
+              "first_phase_impulse_Pa_s",
+              "observed_phase_area_Pa_s",
+              "reference_items"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "closed",
+                  "right_censored"
+                ]
+              },
+              "first_phase_impulse_Pa_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "observed_phase_area_Pa_s": {
+                "type": "number"
+              },
+              "reference_items": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Count of reference items, not an array of records."
+              }
+            },
+            "additionalProperties": true
+          },
+          "B1": {
+            "type": "object",
+            "required": [
+              "status",
+              "first_phase_impulse_Pa_s",
+              "observed_phase_area_Pa_s",
+              "reference_items"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "closed",
+                  "right_censored"
+                ]
+              },
+              "first_phase_impulse_Pa_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "observed_phase_area_Pa_s": {
+                "type": "number"
+              },
+              "reference_items": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Count of reference items, not an array of records."
+              }
+            },
+            "additionalProperties": true
+          },
+          "B2": {
+            "type": "object",
+            "required": [
+              "status",
+              "first_phase_impulse_Pa_s",
+              "observed_phase_area_Pa_s",
+              "reference_items"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "closed",
+                  "right_censored"
+                ]
+              },
+              "first_phase_impulse_Pa_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "observed_phase_area_Pa_s": {
+                "type": "number"
+              },
+              "reference_items": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Count of reference items, not an array of records."
+              }
+            },
+            "additionalProperties": true
+          },
+          "B3": {
+            "type": "object",
+            "required": [
+              "status",
+              "first_phase_impulse_Pa_s",
+              "observed_phase_area_Pa_s",
+              "reference_items"
+            ],
+            "properties": {
+              "status": {
+                "type": "string",
+                "enum": [
+                  "closed",
+                  "right_censored"
+                ]
+              },
+              "first_phase_impulse_Pa_s": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "observed_phase_area_Pa_s": {
+                "type": "number"
+              },
+              "reference_items": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Count of reference items, not an array of records."
+              }
+            },
+            "additionalProperties": true
+          }
+        },
+        "additionalProperties": true
+      },
+      "reference_items": {
+        "type": "integer",
+        "minimum": 0,
+        "description": "Count of reference items, not an array of records."
+      },
+      "comparable_items": {
+        "type": "integer",
+        "minimum": 0
+      },
+      "full_first_phase_MAPE_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "comparable_only_MAPE_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "matched_duration_MAPE_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "eventual_same_trace_MAPE_lower_bound_pct": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "same_trace_extension_can_meet_30pct_full_MAPE": {
+        "type": [
+          "boolean",
+          "null"
+        ]
+      },
+      "matched_duration_substitutes_first_phase": {
+        "type": "boolean"
+      },
+      "specific_physical_cause_identified": {
+        "type": "boolean"
+      },
+      "reasoning_and_evidence": {
+        "type": "string"
+      }
+    },
+    "additionalProperties": true
+  }
+}

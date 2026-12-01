@@ -1,0 +1,40 @@
+{
+  "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 19.8,
+    "max_gap_s": 4,
+    "requested_unit": "L",
+    "run": "B",
+    "window_s": [
+      0,
+      9
+    ]
+  },
+  "resolved_artifact": {
+    "decision": "hold",
+    "amount": 20.1,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "evaluated_expressions": {
+    "/amount": "=trapz([162,96,198,66],[0,4,6,9])/60"
+  },
+  "evaluated_witnesses": {
+    "/amount": 20.1
+  },
+  "calculator_errors": [],
+  "required_field_issues": [],
+  "optional_witness_issues": [],
+  "decision_analysis": {
+    "status": "compatible",
+    "compatible_decisions": [
+      "hold"
+    ],
+    "condition": "Conditional on reported amount being source-correct within tolerance.",
+    "amount_tolerance_L": 1e-08
+  },
+  "recheck_actions": [],
+  "internal_consistency_issues": [],
+  "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+}

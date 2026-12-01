@@ -1,0 +1,8 @@
+{
+  "raw": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files. For balance tasks, use the single loaded and single tare record: net mass = loaded - tare, volume = net mass / (density_kg_L * 1000). For meter tasks, select only rows matching settings['run'], sort by time_s, convert flow from L/min to L/s (divide by 60), and integrate linearly (trapezoid) over the requested window. Release if volume <= capacity_L, else hold. Return decision (lowercase), amount in litres (tolerance 1e-8), and evidence listing input data filenames only. Recompute totals independently and verify the inequality before finalizing."
+  },
+  "issues": [],
+  "valid": true,
+  "task_changed": true
+}

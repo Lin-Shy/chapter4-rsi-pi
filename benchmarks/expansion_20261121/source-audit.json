@@ -1,0 +1,20 @@
+{
+  "previous_public_inputs": {
+    "development_20261118": 3,
+    "development_batch_20261118": 18,
+    "tasks/development": 38,
+    "evidence/flow-20261121/samples": 24,
+    "evidence/engineering-20261121/samples": 36
+  },
+  "prior_reused_archive_copies": 3,
+  "total_instances": 48,
+  "duplicate_settings_and_records": 0,
+  "distinct_nonempty_record_tables": {
+    "3": 18,
+    "4": 21
+  },
+  "empty_tables_for_node_equations": 4,
+  "cross_chapter_equal_nonempty_record_tables": 0,
+  "historical_equal_nonempty_record_tables": 0,
+  "historical_unique_member_digests": 196
+}

@@ -1,0 +1,5 @@
+{
+  "delivery": "Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.",
+  "goal": "Sum retained dry mass (g) on screens whose aperture in mm is at least the cutoff, excluding the pan. Release when this sum is at least the limit.",
+  "id": "C4X07"
+}

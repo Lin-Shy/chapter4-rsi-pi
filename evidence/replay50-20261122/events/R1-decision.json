@@ -1,0 +1,29 @@
+{
+  "parent": "07b48ac2f13527406d01167ad6b652603116e551563be8094b7f92483f75479f",
+  "candidate": "71c0cf1c86eb6e9a5df32fefb4833e6ed764f08b585df76544ddc489dbe6a906",
+  "before": [
+    [
+      0,
+      0
+    ],
+    [
+      1,
+      0
+    ]
+  ],
+  "after": [
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ]
+  ],
+  "joint": false,
+  "accepted": false,
+  "reasons": [
+    "joint retention/acquisition failed"
+  ]
+}

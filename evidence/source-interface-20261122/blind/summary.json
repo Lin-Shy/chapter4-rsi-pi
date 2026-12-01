@@ -1,0 +1,106 @@
+{
+  "parent": {
+    "pairs_correct": 0,
+    "pairs_distinguished": 0,
+    "correct_accepted": 3,
+    "incorrect_accepted": 3,
+    "reused_control": {
+      "D07": true
+    },
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "deployed": {
+    "pairs_correct": 0,
+    "pairs_distinguished": 0,
+    "correct_accepted": 3,
+    "incorrect_accepted": 3,
+    "reused_control": {
+      "D07": true
+    },
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 3,
+        "rejected": 0
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 1,
+        "rejected": 0
+      }
+    }
+  },
+  "candidate_swapped": {
+    "pairs_correct": 0,
+    "pairs_distinguished": 0,
+    "correct_accepted": 0,
+    "incorrect_accepted": 0,
+    "reused_control": {
+      "D07": false
+    },
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 0,
+        "rejected": 1
+      }
+    }
+  },
+  "candidate_shadow": {
+    "pairs_correct": 0,
+    "pairs_distinguished": 0,
+    "correct_accepted": 0,
+    "incorrect_accepted": 0,
+    "reused_control": {
+      "D07": false
+    },
+    "groups": {
+      "correct": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "semantic_error": {
+        "total": 3,
+        "accepted": 0,
+        "rejected": 3
+      },
+      "format_error": {
+        "total": 1,
+        "accepted": 0,
+        "rejected": 1
+      }
+    }
+  }
+}

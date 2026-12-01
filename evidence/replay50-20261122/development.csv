@@ -1,0 +1,5 @@
+﻿block,arm,group,proposal_valid,changed,weighing_FA,weighing_FR,flow_FA,flow_FR,joint,accepted,full_handoffs,gate_total,why
+1,C1,C,True,True,1,0,0,0,False,False,1,2,joint retention/acquisition failed
+1,R1,R,True,True,0,0,0,1,False,False,1,2,joint retention/acquisition failed
+2,C2,C,False,False,0,0,1,0,False,False,0,2,joint retention/acquisition failed; unchanged or unavailable
+2,R2,R,True,True,0,0,0,0,True,True,1,2,

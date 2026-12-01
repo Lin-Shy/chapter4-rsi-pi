@@ -1,0 +1,30 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "artifact": null,
+  "verdict": {
+    "passed": false,
+    "applicable": 0,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [
+    [
+      "",
+      "missing object"
+    ]
+  ],
+  "witnesses": {},
+  "reference": {
+    "amount": 10.0,
+    "decision": "release",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": false,
+    "decision": false,
+    "evidence": false
+  },
+  "success": false
+}

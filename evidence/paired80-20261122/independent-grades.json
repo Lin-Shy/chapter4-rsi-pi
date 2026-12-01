@@ -1,0 +1,465 @@
+{
+  "format": "paired-grades-v1",
+  "release": "85dce173de3b98a3eab5ac26bb34a3c2",
+  "version": "1.0.0",
+  "versions_sha256": "c9c34020166f5ee4225d1b26442821a127165031c56a0834dcf73db5f286923f",
+  "seal_sha256": "2c7d3e022667f823b3bed64069447de01e6e9f2c4ffea13c301ac9be71c44c52",
+  "rows": [
+    {
+      "slot": 1,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "bcc580c637438dd40ff4747cc09fca7d3d3633f815c61dc7e82e3e781432a4d7"
+    },
+    {
+      "slot": 1,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "c017108d037e303dd0086ea65c19e7e4edaf11812b26f7fa2268eb7f2977aa76"
+    },
+    {
+      "slot": 1,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "bcc580c637438dd40ff4747cc09fca7d3d3633f815c61dc7e82e3e781432a4d7"
+    },
+    {
+      "slot": 2,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "366223075f5ee780cfeb704fb10f72eedc6a3f6cc31e2b7d190dbfe0f8f68821"
+    },
+    {
+      "slot": 2,
+      "arm": "A",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "366223075f5ee780cfeb704fb10f72eedc6a3f6cc31e2b7d190dbfe0f8f68821"
+    },
+    {
+      "slot": 2,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "366223075f5ee780cfeb704fb10f72eedc6a3f6cc31e2b7d190dbfe0f8f68821"
+    },
+    {
+      "slot": 3,
+      "arm": "base",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 3,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 3,
+      "arm": "B",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 4,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "bcc580c637438dd40ff4747cc09fca7d3d3633f815c61dc7e82e3e781432a4d7"
+    },
+    {
+      "slot": 4,
+      "arm": "A",
+      "status": "missing",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": false
+      },
+      "sha256": "20e94fe891ca1a10a9ef2687e5e49194a9775a4e6d85b0d18a56df1c7cd2756e"
+    },
+    {
+      "slot": 4,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "9fff2bd3ad5464eddd7e616b585469837c020dc890121e534bc88a7f66e82021"
+    },
+    {
+      "slot": 5,
+      "arm": "base",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "4ffee3ce8a24d0d91a8dc107e9cf0c2978236e397d4829b72602cce1fa560625"
+    },
+    {
+      "slot": 5,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "4ffee3ce8a24d0d91a8dc107e9cf0c2978236e397d4829b72602cce1fa560625"
+    },
+    {
+      "slot": 5,
+      "arm": "B",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "4ffee3ce8a24d0d91a8dc107e9cf0c2978236e397d4829b72602cce1fa560625"
+    },
+    {
+      "slot": 6,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 6,
+      "arm": "A",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 6,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 7,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "c017108d037e303dd0086ea65c19e7e4edaf11812b26f7fa2268eb7f2977aa76"
+    },
+    {
+      "slot": 7,
+      "arm": "A",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8784ea7fd3791b380c095b755df2abbda1aca6dac8bfbe7c4abffce3c404de79"
+    },
+    {
+      "slot": 7,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "bcc580c637438dd40ff4747cc09fca7d3d3633f815c61dc7e82e3e781432a4d7"
+    },
+    {
+      "slot": 8,
+      "arm": "base",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "d2a3761136e01f3a8e9d877ad5048322abcd5056965df622f163934975dd2367"
+    },
+    {
+      "slot": 8,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "d2a3761136e01f3a8e9d877ad5048322abcd5056965df622f163934975dd2367"
+    },
+    {
+      "slot": 8,
+      "arm": "B",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "d2a3761136e01f3a8e9d877ad5048322abcd5056965df622f163934975dd2367"
+    },
+    {
+      "slot": 9,
+      "arm": "base",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 9,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 9,
+      "arm": "B",
+      "status": "invalid",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": false
+      },
+      "sha256": "927122ec93085ef9170b71a740e29fd7c7c258edcc728bfaf27907f28403ba24"
+    },
+    {
+      "slot": 10,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8784ea7fd3791b380c095b755df2abbda1aca6dac8bfbe7c4abffce3c404de79"
+    },
+    {
+      "slot": 10,
+      "arm": "A",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8784ea7fd3791b380c095b755df2abbda1aca6dac8bfbe7c4abffce3c404de79"
+    },
+    {
+      "slot": 10,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "8784ea7fd3791b380c095b755df2abbda1aca6dac8bfbe7c4abffce3c404de79"
+    },
+    {
+      "slot": 11,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "e156d96b392f22d0f420237b37506e81156d7a37016331846c64a84007940803"
+    },
+    {
+      "slot": 11,
+      "arm": "A",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "e156d96b392f22d0f420237b37506e81156d7a37016331846c64a84007940803"
+    },
+    {
+      "slot": 11,
+      "arm": "B",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": false,
+        "evidence": true
+      },
+      "sha256": "e156d96b392f22d0f420237b37506e81156d7a37016331846c64a84007940803"
+    },
+    {
+      "slot": 12,
+      "arm": "base",
+      "status": "submitted",
+      "passed": false,
+      "fields": {
+        "decision": false,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "8e90ea7dcba179f23085a390714f84dc65f0799dcfcf9a32e33322912c7b134e"
+    },
+    {
+      "slot": 12,
+      "arm": "A",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "b7a2fb7267d3cf6e75d5f0f3eab52aa7834db832ec76b6a934311a2a97cb6cd6"
+    },
+    {
+      "slot": 12,
+      "arm": "B",
+      "status": "submitted",
+      "passed": true,
+      "fields": {
+        "decision": true,
+        "amount": true,
+        "evidence": true
+      },
+      "sha256": "b7a2fb7267d3cf6e75d5f0f3eab52aa7834db832ec76b6a934311a2a97cb6cd6"
+    }
+  ],
+  "arms": {
+    "base": {
+      "denominator": 12,
+      "passed": 4,
+      "missing": 0,
+      "invalid": 0
+    },
+    "A": {
+      "denominator": 12,
+      "passed": 6,
+      "missing": 1,
+      "invalid": 0
+    },
+    "B": {
+      "denominator": 12,
+      "passed": 4,
+      "missing": 0,
+      "invalid": 1
+    }
+  },
+  "overall": {
+    "denominator": 36,
+    "passed": 14
+  }
+}

@@ -1,0 +1,6 @@
+engine=scipy.solve_ivp RK45 scipy=1.11.1
+run=flow-A22
+integrator_success=True nfev=122
+requested_end_s=10
+export_status=INCOMPLETE
+quantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.

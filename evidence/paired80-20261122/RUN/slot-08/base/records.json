@@ -1,0 +1,41 @@
+[
+  {
+    "closed": true,
+    "ends": [
+      "N",
+      "P"
+    ],
+    "kind": "link"
+  },
+  {
+    "closed": false,
+    "ends": [
+      "P",
+      "Q"
+    ],
+    "kind": "link"
+  },
+  {
+    "closed": true,
+    "ends": [
+      "P",
+      "R"
+    ],
+    "kind": "link"
+  },
+  {
+    "at": "P",
+    "kW": 2,
+    "kind": "load"
+  },
+  {
+    "at": "Q",
+    "kW": 5,
+    "kind": "load"
+  },
+  {
+    "at": "R",
+    "kW": 4,
+    "kind": "load"
+  }
+]

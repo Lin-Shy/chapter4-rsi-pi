@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "experiment_completed": false,
+  "status": "stopped after connection timeout; no resumption or additional calls",
+  "results_sha256": "107dc143438573ddba06e3979ed6733a475d4afa86f51844183c01bce3a74249",
+  "evidence_lock_sha256": "9d314ec09934c2786e4f08ab9c2f1dc8a33462948a8f0d169368415f045ab35e",
+  "review_sha256": "b6ac98b3dd435d258f5f2e9e41bc9330eed39915a5f82dcdd3798794977e9622",
+  "runtime_exposure_sha256": "a4fd96711188efaec36145804ee2487eb4e0c1966be3391f0b57ed3c8507b8e0",
+  "locked_files": 75,
+  "model_calls_by_auditor": 0,
+  "local_solver_calls": 0
+}

@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-22T13:15:44.676283+00:00",
+  "batch": "locked-checkpoint64-20261122",
+  "resume_paid_execution": true,
+  "hard_limit": 64,
+  "allocated_budget_band": 100,
+  "execute_only_frozen_64": true,
+  "plan_sha256": "f112ce7dba82419f2e8e38d45483090ef46544d06c63362e8786cb362a88f148",
+  "pi_host_preflight_sha256": "8028a2cba27682eb101b3fef08680b10dbee3a98ef573baeaa2e39955ad4f87d",
+  "independent_preflight_sha256": "27f78a19aa0cafe441025efa8b0d8597f9fd489c80b9d80f38a887446cf290fd",
+  "immediate_memory_sha256": "c250b08e33c27e09e77473b8d6b01d6209fbf874c29e1c87fcbce0462a40eff6",
+  "authorization_evidence": {
+    "source_thread": "01a1f7e4-bb4a-7aa2-a37f-d38e443af948",
+    "instruction": "Explicit resume of new locked-checkpoint64 wave bound to frozen plan; execute only 64 scheduled requests within allocated 100 band, no retries/fill, serial, 16GiB thresholds and 2-second monitoring, preserve old25/STOP, halt persistently on failure. Chapter3 no concurrent new paid work."
+  },
+  "recovery_scope": "Current short-window health only, not proof of root-cause resolution"
+}

@@ -1,0 +1,40 @@
+{
+  "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 5.069999995,
+    "density_kg_L": 0.98
+  },
+  "resolved_artifact": {
+    "decision": "release",
+    "amount": 5.070000000000001,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "evaluated_expressions": {
+    "/amount": "=(6705.6000-1737)/0.98/1000"
+  },
+  "evaluated_witnesses": {
+    "/amount": 5.070000000000001
+  },
+  "calculator_errors": [],
+  "required_field_issues": [],
+  "optional_witness_issues": [],
+  "decision_analysis": {
+    "status": "ambiguous",
+    "compatible_decisions": [
+      "release",
+      "hold"
+    ],
+    "condition": "Conditional on reported amount being source-correct within tolerance.",
+    "amount_tolerance_L": 1e-08
+  },
+  "recheck_actions": [
+    {
+      "code": "resolve_threshold_from_source",
+      "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+    }
+  ],
+  "internal_consistency_issues": [],
+  "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+}

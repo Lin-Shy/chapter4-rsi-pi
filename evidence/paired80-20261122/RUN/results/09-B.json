@@ -1,0 +1,37 @@
+Let me work through this step by step.
+
+**Settings:**
+- kerf_per_piece_dm = 0
+- max_bars = 2
+- usable_length_dm = 10
+
+**Records (required only):**
+- Al, piece 4 dm, qty 2 → 2 pieces of 4 dm
+- Al, piece 2 dm, qty 6 → 6 pieces of 2 dm
+- Al, piece 6 dm, qty 1, required=false → excluded
+
+**Effective length per piece** = piece_dm + kerf = piece_dm + 0 = piece_dm.
+
+**Total demand for Al:**
+- 2 × 4 = 8 dm
+- 6 × 2 = 12 dm
+- Total = 20 dm
+
+**Bar capacity** = 10 dm each.
+
+**Minimum bars (bin packing):**
+Pieces: 4,4,2,2,2,2,2,2 (total 20 dm).
+
+Try packing into 2 bars of 10:
+- Bar 1: 4+4+2 = 10 ✓
+- Bar 2: 2+2+2+2+2 = 10 ✓
+
+All 8 pieces fit into 2 bars exactly. Minimum bars = 2 (since total 20 dm / 10 = 2, and it's achievable).
+
+**Decision:** 2 bars needed ≤ max_bars (2) → **release**.
+
+**Amount** = 2 (minimum bars).
+
+Let me verify with a witness expression: total demand = 2*4 + 6*2 = 20; bars = ceil(20/10) = 2, and packing confirms feasibility.
+
+{"artifact": {"decision": "release", "amount": 2, "evidence": ["settings.json", "records.json"]}, "witnesses": {"amount": "=ceil((2*4+6*2)/10)"}}

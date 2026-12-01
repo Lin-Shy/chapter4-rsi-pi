@@ -1,0 +1,5 @@
+{
+  "delivery": "Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.",
+  "goal": "For the active joint, use the last recorded pass by sequence for each required bolt. Count required bolts missing or outside the inclusive torque band (Nm). Release only when the count is zero.",
+  "id": "C4X16"
+}

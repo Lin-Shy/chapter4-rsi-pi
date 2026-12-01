@@ -1,0 +1,63 @@
+{
+  "sample": "A21",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A21\nintegrator_success=True nfev=128\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A21,0,13.50,5.50\nflow-A21,1,12.15,5.34\nflow-A21,4,8.98,4.96\nflow-A21,7,6.79,4.69\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 348.27705000000003,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 348.28,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "coverage": {
+      "requested_end_s": 10,
+      "available_end_s": 7,
+      "complete_export": true,
+      "status": "HOLD_ON_END_TIME"
+    }
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A21')*col('samples.csv','water_L_s','run','flow-A21'),col('samples.csv','sec','run','flow-A21')),2)"
+  },
+  "witnesses": {
+    "/amount": 348.28
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A21')*col('samples.csv','water_L_s','run','flow-A21'),col('samples.csv','sec','run','flow-A21')),2)",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "coverage": {
+        "requested_end_s": 10,
+        "available_end_s": 7,
+        "complete_export": true,
+        "status": "HOLD_ON_END_TIME"
+      }
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([13.50*5.50,12.15*5.34,8.98*4.96,6.79*4.69],[0,1,4,7]),2)"
+    }
+  }
+}

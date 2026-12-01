@@ -1,0 +1,1 @@
+{"study":"expanded100-20261122","protocol":"EXPANDED_PROTOCOL.md","requested_package":"expanded_20261122","arms":["fixed","evolved"],"tasks":20,"cases":40,"expected_deliveries":40,"expected_judgments":80,"physical_sources":20,"mass_sources":10,"flow_sources":10,"one_view_per_source":true,"release_after_version_lock":true}

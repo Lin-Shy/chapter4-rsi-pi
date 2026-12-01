@@ -1,0 +1,33 @@
+{
+  "session": "01a1fcc1-934d-70c9-a52c-9612da3715bd",
+  "sent": {
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Complete the water laboratory handoff accurately from the supplied files."
+      },
+      {
+        "role": "user",
+        "content": "{\"delivery\": \"Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.\", \"goal\": \"For the active joint, use the last recorded pass by sequence for each required bolt. Count required bolts missing or outside the inclusive torque band (Nm). Release only when the count is zero.\", \"id\": \"C4X15\"}\nReturn the requested JSON deliverable inside {\"artifact\":..., \"witnesses\":{...}}. In any numeric field, a string starting with = is a calculator expression executed before delivery. Arithmetic +,-,*,/ is elementwise on vectors; [1,2,3] forms a vector. Functions: col('file.csv','column' [, 'filterColumn','filterValue']), first(x), last(x), total(x), mean(x), low(x), high(x), abs(x), sqrt(x), trapz(y,t), round(x,digits). Use exact CSV filename/headers; direct expressions with numeric operands from any file also work. Optional witnesses map JSON pointers such as /amount to separately written arithmetic expressions (=...) for checking that field. A witness can share source measurements but should recalculate the quantity. Preserve requested filenames and output schema inside artifact.\n{\"records.json\": \"[\\n  {\\n    \\\"bolt\\\": \\\"c\\\",\\n    \\\"joint\\\": \\\"J\\\",\\n    \\\"sequence\\\": 4,\\n    \\\"torque_Nm\\\": 14\\n  },\\n  {\\n    \\\"bolt\\\": \\\"c\\\",\\n    \\\"joint\\\": \\\"K\\\",\\n    \\\"sequence\\\": 8,\\n    \\\"torque_Nm\\\": 11\\n  },\\n  {\\n    \\\"bolt\\\": \\\"a\\\",\\n    \\\"joint\\\": \\\"J\\\",\\n    \\\"sequence\\\": 3,\\n    \\\"torque_Nm\\\": 12\\n  },\\n  {\\n    \\\"bolt\\\": \\\"b\\\",\\n    \\\"joint\\\": \\\"J\\\",\\n    \\\"sequence\\\": 2,\\n    \\\"torque_Nm\\\": 9\\n  },\\n  {\\n    \\\"bolt\\\": \\\"a\\\",\\n    \\\"joint\\\": \\\"J\\\",\\n    \\\"sequence\\\": 1,\\n    \\\"torque_Nm\\\": 3\\n  }\\n]\\n\", \"settings.json\": \"{\\n  \\\"band\\\": [\\n    9,\\n    12\\n  ],\\n  \\\"joint\\\": \\\"J\\\",\\n  \\\"required\\\": [\\n    \\\"a\\\",\\n    \\\"b\\\",\\n    \\\"c\\\"\\n  ]\\n}\\n\"}"
+      }
+    ],
+    "max_tokens": 1200,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "httpStatus": 200,
+  "calls": 1,
+  "transportError": null,
+  "ms": 2201,
+  "stop": "stop",
+  "usage": {
+    "input": 574,
+    "output": 41,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "output": "{\"artifact\": {\"decision\": \"hold\", \"amount\": 1, \"evidence\": [\"records.json\", \"settings.json\"]}, \"witnesses\": {\"amount\": \"=1\"}}"
+}

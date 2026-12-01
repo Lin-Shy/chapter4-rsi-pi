@@ -1,0 +1,26 @@
+[
+  {
+    "filter": "F",
+    "inlet_kPa": 99,
+    "outlet_kPa": 0,
+    "valid": false
+  },
+  {
+    "filter": "G",
+    "inlet_kPa": 40,
+    "outlet_kPa": 12,
+    "valid": true
+  },
+  {
+    "filter": "F",
+    "inlet_kPa": 30,
+    "outlet_kPa": 20,
+    "valid": false
+  },
+  {
+    "filter": "F",
+    "inlet_kPa": 20,
+    "outlet_kPa": 15,
+    "valid": true
+  }
+]

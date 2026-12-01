@@ -1,0 +1,28 @@
+{
+  "G1": {
+    "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+    "files": {
+      "balance.csv": "item,grams\nloaded,9763\ntare,2117\n"
+    },
+    "settings": {
+      "density_kg_L": 1,
+      "capacity_L": 7.346
+    }
+  },
+  "G2": {
+    "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+    "settings": {
+      "run": "water",
+      "window_s": [
+        0,
+        5
+      ],
+      "max_gap_s": 5,
+      "requested_unit": "L",
+      "capacity_L": 40.325
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nwater,5,337,L/min\nprior,0,50,L/min\nwater,2,644,L/min\nwater,0,322,L/min\n"
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "model_calls": 0,
+  "accepted_rounds": [
+    true,
+    false
+  ],
+  "changed_policy_fields": [
+    "task"
+  ],
+  "gate_complete_counts": [
+    {
+      "parent": 1,
+      "candidate": 2
+    },
+    {
+      "parent": 2,
+      "candidate": 1
+    }
+  ],
+  "gate_denominator_per_round": 2,
+  "wave_complete_counts": [
+    {
+      "fixed": 16,
+      "evolved": 17
+    },
+    {
+      "fixed": 14,
+      "evolved": 13
+    }
+  ],
+  "physical_sources": 20,
+  "source_wave_positions": 40,
+  "status_flips": {
+    "fixed": 4,
+    "evolved": 6
+  },
+  "independent_learning_trajectories_for_this_comparison": 1,
+  "improvement_instruction_changed": false,
+  "references": {
+    "expanded100-20261122": {
+      "versions_sha256": "aa746ef6a793b55d15106fd0157f68bb4f82a8150184c3b039e18290ab96d7db",
+      "grades_sha256": "f7964e33f03d90455848999e8faeca02f0acf4929d9ebd8cb444b4e771dd247f"
+    },
+    "repeat100-20261122": {
+      "versions_sha256": "aa746ef6a793b55d15106fd0157f68bb4f82a8150184c3b039e18290ab96d7db",
+      "grades_sha256": "9595868fbe20f848ba9f92f8a719d99545ea1ffaa619493d0702a134f23ad5bd"
+    }
+  }
+}

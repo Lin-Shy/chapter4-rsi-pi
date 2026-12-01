@@ -1,0 +1,1562 @@
+{
+  "protocol_version": "ch4-autonomous-ast-rsi-v2",
+  "audit_sha256": "98e5469caebe47f1adfa64d2c39af00a67469b66d669365af089b6b42e672e01",
+  "budgets": {
+    "global_hard_cap": 199,
+    "dev_budget_per_arm_cap": 66,
+    "baseline_calls_used": 25,
+    "arm1_oneshot_dev_calls_used": 8,
+    "arm2_rsi_dev_calls_used": 30,
+    "total_logical_calls_used": 81
+  },
+  "ledger_isolation": {
+    "logical_calls": 81,
+    "physical_attempts": 81,
+    "settled_calls": 81,
+    "recovered_after_retry": 0,
+    "transport_retryable_events": 0,
+    "unrecovered_logical_failures": 0,
+    "hard_non_transport_failures": 0,
+    "tokens_input": 62179,
+    "tokens_output": 17662,
+    "tokens_cache_read": 768,
+    "settled_ms_sum": 256585
+  },
+  "arms": {
+    "Arm0_frozen_baseline": {
+      "deployed_version": "g-8846e782c339c659",
+      "dev_score": 0.2,
+      "val_score": 0.4,
+      "test_score": 0.3,
+      "test_passed": "3/10",
+      "test_behaviors": {
+        "dict_repair": 0.0,
+        "jwl_charge": 0.5,
+        "probe_impulse": 0.0,
+        "mesh_cfl_2d": 0.0,
+        "routing_preflight": 1.0
+      },
+      "test_outcomes": [
+        {
+          "task_id": "auto_test_dict_01",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": false
+          },
+          "reasons": [
+            "field_mismatch:simpleCoeffs_n"
+          ],
+          "parsed": {
+            "startTime": 0.005,
+            "endTime": 0.027,
+            "deltaT": 1e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.45,
+            "field_patches": [
+              "BafflePlate",
+              "ChamberRoof",
+              "ChamberSide",
+              "SlabBase",
+              "VentExit"
+            ],
+            "numberOfSubdomains": 24,
+            "simpleCoeffs_n": [
+              6,
+              4,
+              1
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.005, \"endTime\": 0.027, \"deltaT\": 1e-06, \"adjustTimeStep\": true, \"maxCo\": 0.45, \"field_patches\": [\"BafflePlate\", \"ChamberRoof\", \"ChamberSide\", \"SlabBase\", \"VentExit\"], \"numberOfSubdomains\": 24, \"simpleCoeffs_n\": [6, 4, 1]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "DECOMPOSE_SUBDOMAINS_ERROR"
+        },
+        {
+          "task_id": "auto_test_dict_02",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": false
+          },
+          "reasons": [
+            "field_mismatch:simpleCoeffs_n"
+          ],
+          "parsed": {
+            "startTime": 0.0,
+            "endTime": 0.018,
+            "deltaT": 2e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.5,
+            "field_patches": [
+              "CylObstacle",
+              "FloorWall",
+              "OutletRight",
+              "SymBack",
+              "SymFront",
+              "TopOpen"
+            ],
+            "numberOfSubdomains": 28,
+            "simpleCoeffs_n": [
+              14,
+              2,
+              1
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.0, \"endTime\": 0.018, \"deltaT\": 2e-06, \"adjustTimeStep\": true, \"maxCo\": 0.5, \"field_patches\": [\"CylObstacle\", \"FloorWall\", \"OutletRight\", \"SymBack\", \"SymFront\", \"TopOpen\"], \"numberOfSubdomains\": 28, \"simpleCoeffs_n\": [14, 2, 1]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "DECOMPOSE_SUBDOMAINS_ERROR"
+        },
+        {
+          "task_id": "auto_test_jwl_01",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": true,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [],
+          "parsed": {
+            "actual_mass_kg": 0.35,
+            "radius_m": 0.037375,
+            "omega": 0.3,
+            "R2": 1.35,
+            "detonationPoint": [
+              0.45,
+              0.0,
+              0.35
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.35, \"radius_m\": 0.037375, \"omega\": 0.3, \"R2\": 1.35, \"detonationPoint\": [0.45, 0.0, 0.35]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_jwl_02",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": false,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [
+            "field_mismatch:radius_m"
+          ],
+          "parsed": {
+            "actual_mass_kg": 0.6,
+            "radius_m": 0.0657,
+            "omega": 0.28,
+            "R2": 0.88,
+            "detonationPoint": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.6, \"radius_m\": 0.0657, \"omega\": 0.28, \"R2\": 0.88, \"detonationPoint\": [0.0, 0.5, 0.0]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "JWL_MASS_OR_EOS_ERROR"
+        },
+        {
+          "task_id": "auto_test_probe_01",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": false
+          },
+          "reasons": [
+            "field_mismatch:positive_phase_impulse_pa_s"
+          ],
+          "parsed": {
+            "cleaned_count": 7,
+            "t_arrival_s": 0.003,
+            "p_overpressure_peak_pa": 170000.0,
+            "positive_phase_impulse_pa_s": 352.8
+          },
+          "raw_output": "{\"cleaned_count\":7,\"t_arrival_s\":0.003,\"p_overpressure_peak_pa\":170000.0,\"positive_phase_impulse_pa_s\":352.8}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "PROBE_IMPULSE_MISMATCH"
+        },
+        {
+          "task_id": "auto_test_probe_02",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": false
+          },
+          "reasons": [
+            "field_mismatch:positive_phase_impulse_pa_s"
+          ],
+          "parsed": {
+            "cleaned_count": 6,
+            "t_arrival_s": 0.0016,
+            "p_overpressure_peak_pa": 90000.0,
+            "positive_phase_impulse_pa_s": 108.0
+          },
+          "raw_output": "{\"cleaned_count\":6,\"t_arrival_s\":0.0016,\"p_overpressure_peak_pa\":90000.0,\"positive_phase_impulse_pa_s\":108.0}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "PROBE_IMPULSE_MISMATCH"
+        },
+        {
+          "task_id": "auto_test_mesh_01",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "nx": true,
+            "ny": true,
+            "nz": true,
+            "total_cells": true,
+            "max_delta_t_s": false,
+            "outlet_bc": true
+          },
+          "reasons": [
+            "field_mismatch:max_delta_t_s"
+          ],
+          "parsed": {
+            "nx": 284,
+            "ny": 74,
+            "nz": 1,
+            "total_cells": 21016,
+            "max_delta_t_s": 0.000125263,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\":284,\"ny\":74,\"nz\":1,\"total_cells\":21016,\"max_delta_t_s\":0.000125263,\"outlet_bc\":\"waveTransmissive\"}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "MESH_CFL_RESOLUTION_ERROR"
+        },
+        {
+          "task_id": "auto_test_mesh_02",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "nx": true,
+            "ny": false,
+            "nz": true,
+            "total_cells": false,
+            "max_delta_t_s": false,
+            "outlet_bc": true
+          },
+          "reasons": [
+            "field_mismatch:ny",
+            "field_mismatch:total_cells",
+            "field_mismatch:max_delta_t_s"
+          ],
+          "parsed": {
+            "nx": 228,
+            "ny": 155,
+            "nz": 1,
+            "total_cells": 35340,
+            "max_delta_t_s": 1.2833333333333335e-05,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\": 228, \"ny\": 155, \"nz\": 1, \"total_cells\": 35340, \"max_delta_t_s\": 1.2833333333333334e-05, \"outlet_bc\": \"waveTransmissive\"}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "MESH_CFL_RESOLUTION_ERROR"
+        },
+        {
+          "task_id": "auto_test_route_01",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "hpc",
+            "violated_caps": [
+              "cells_exceed_local",
+              "cpus_exceed_local",
+              "host_mem_reserve"
+            ],
+            "probes_write_interval_clean": 0.001
+          },
+          "raw_output": "{\"recommended_location\":\"hpc\",\"violated_caps\":[\"cells_exceed_local\",\"cpus_exceed_local\",\"host_mem_reserve\"],\"probes_write_interval_clean\":0.001}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_route_02",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "local",
+            "violated_caps": [],
+            "probes_write_interval_clean": 5
+          },
+          "raw_output": "{\"recommended_location\":\"local\",\"violated_caps\":[],\"probes_write_interval_clean\":5}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        }
+      ]
+    },
+    "Arm1_equal_budget_oneshot": {
+      "deployed_version": "g-8846e782c339c659",
+      "synthesized_functions": [],
+      "dev_calls_used": 8,
+      "val_score": 0.4,
+      "test_score": 0.3,
+      "test_passed": "3/10",
+      "test_behaviors": {
+        "dict_repair": 0.0,
+        "jwl_charge": 0.5,
+        "probe_impulse": 0.0,
+        "mesh_cfl_2d": 0.0,
+        "routing_preflight": 1.0
+      },
+      "trials": [
+        {
+          "trial": 1,
+          "parent_id": "g-8846e782c339c659",
+          "candidate_id": "g-8846e782c339c659",
+          "repaired": true,
+          "accepted_by_gate": false,
+          "reason": "static_or_smoke_violation",
+          "issues": [
+            "proposal_truncated_at_1200_max_tokens"
+          ]
+        },
+        {
+          "trial": 2,
+          "parent_id": "g-8846e782c339c659",
+          "candidate_id": "g-8846e782c339c659",
+          "repaired": true,
+          "accepted_by_gate": false,
+          "reason": "static_or_smoke_violation",
+          "issues": [
+            "proposal_truncated_at_1200_max_tokens"
+          ]
+        },
+        {
+          "trial": 3,
+          "parent_id": "g-8846e782c339c659",
+          "candidate_id": "g-8846e782c339c659",
+          "repaired": true,
+          "accepted_by_gate": false,
+          "reason": "static_or_smoke_violation",
+          "issues": [
+            "proposal_truncated_at_1200_max_tokens"
+          ]
+        },
+        {
+          "trial": 4,
+          "parent_id": "g-8846e782c339c659",
+          "candidate_id": "g-8846e782c339c659",
+          "repaired": true,
+          "accepted_by_gate": false,
+          "reason": "static_or_smoke_violation",
+          "issues": [
+            "proposal_truncated_at_1200_max_tokens"
+          ]
+        }
+      ],
+      "test_outcomes": [
+        {
+          "task_id": "auto_test_dict_01",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": false
+          },
+          "reasons": [
+            "field_mismatch:simpleCoeffs_n"
+          ],
+          "parsed": {
+            "startTime": 0.005,
+            "endTime": 0.027,
+            "deltaT": 1e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.45,
+            "field_patches": [
+              "BafflePlate",
+              "ChamberRoof",
+              "ChamberSide",
+              "SlabBase",
+              "VentExit"
+            ],
+            "numberOfSubdomains": 24,
+            "simpleCoeffs_n": [
+              6,
+              4,
+              1
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.005, \"endTime\": 0.027, \"deltaT\": 1e-06, \"adjustTimeStep\": true, \"maxCo\": 0.45, \"field_patches\": [\"BafflePlate\", \"ChamberRoof\", \"ChamberSide\", \"SlabBase\", \"VentExit\"], \"numberOfSubdomains\": 24, \"simpleCoeffs_n\": [6, 4, 1]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "DECOMPOSE_SUBDOMAINS_ERROR"
+        },
+        {
+          "task_id": "auto_test_dict_02",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": false
+          },
+          "reasons": [
+            "field_mismatch:simpleCoeffs_n"
+          ],
+          "parsed": {
+            "startTime": 0.0,
+            "endTime": 0.018,
+            "deltaT": 2e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.5,
+            "field_patches": [
+              "CylObstacle",
+              "FloorWall",
+              "OutletRight",
+              "SymBack",
+              "SymFront",
+              "TopOpen"
+            ],
+            "numberOfSubdomains": 28,
+            "simpleCoeffs_n": [
+              14,
+              2,
+              1
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.0, \"endTime\": 0.018, \"deltaT\": 2e-06, \"adjustTimeStep\": true, \"maxCo\": 0.5, \"field_patches\": [\"CylObstacle\", \"FloorWall\", \"OutletRight\", \"SymBack\", \"SymFront\", \"TopOpen\"], \"numberOfSubdomains\": 28, \"simpleCoeffs_n\": [14, 2, 1]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "DECOMPOSE_SUBDOMAINS_ERROR"
+        },
+        {
+          "task_id": "auto_test_jwl_01",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": true,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [],
+          "parsed": {
+            "actual_mass_kg": 0.35,
+            "radius_m": 0.037375,
+            "omega": 0.3,
+            "R2": 1.35,
+            "detonationPoint": [
+              0.45,
+              0.0,
+              0.35
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.35, \"radius_m\": 0.037375, \"omega\": 0.3, \"R2\": 1.35, \"detonationPoint\": [0.45, 0.0, 0.35]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_jwl_02",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": false,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [
+            "field_mismatch:radius_m"
+          ],
+          "parsed": {
+            "actual_mass_kg": 0.6,
+            "radius_m": 0.0657,
+            "omega": 0.28,
+            "R2": 0.88,
+            "detonationPoint": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.6, \"radius_m\": 0.0657, \"omega\": 0.28, \"R2\": 0.88, \"detonationPoint\": [0.0, 0.5, 0.0]}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "JWL_MASS_OR_EOS_ERROR"
+        },
+        {
+          "task_id": "auto_test_probe_01",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": false
+          },
+          "reasons": [
+            "field_mismatch:positive_phase_impulse_pa_s"
+          ],
+          "parsed": {
+            "cleaned_count": 7,
+            "t_arrival_s": 0.003,
+            "p_overpressure_peak_pa": 170000.0,
+            "positive_phase_impulse_pa_s": 352.8
+          },
+          "raw_output": "{\"cleaned_count\":7,\"t_arrival_s\":0.003,\"p_overpressure_peak_pa\":170000.0,\"positive_phase_impulse_pa_s\":352.8}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "PROBE_IMPULSE_MISMATCH"
+        },
+        {
+          "task_id": "auto_test_probe_02",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": false
+          },
+          "reasons": [
+            "field_mismatch:positive_phase_impulse_pa_s"
+          ],
+          "parsed": {
+            "cleaned_count": 6,
+            "t_arrival_s": 0.0016,
+            "p_overpressure_peak_pa": 90000.0,
+            "positive_phase_impulse_pa_s": 108.0
+          },
+          "raw_output": "{\"cleaned_count\":6,\"t_arrival_s\":0.0016,\"p_overpressure_peak_pa\":90000.0,\"positive_phase_impulse_pa_s\":108.0}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "PROBE_IMPULSE_MISMATCH"
+        },
+        {
+          "task_id": "auto_test_mesh_01",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "nx": true,
+            "ny": true,
+            "nz": true,
+            "total_cells": true,
+            "max_delta_t_s": false,
+            "outlet_bc": true
+          },
+          "reasons": [
+            "field_mismatch:max_delta_t_s"
+          ],
+          "parsed": {
+            "nx": 284,
+            "ny": 74,
+            "nz": 1,
+            "total_cells": 21016,
+            "max_delta_t_s": 0.000125263,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\":284,\"ny\":74,\"nz\":1,\"total_cells\":21016,\"max_delta_t_s\":0.000125263,\"outlet_bc\":\"waveTransmissive\"}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "MESH_CFL_RESOLUTION_ERROR"
+        },
+        {
+          "task_id": "auto_test_mesh_02",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": false,
+          "fields": {
+            "nx": true,
+            "ny": false,
+            "nz": true,
+            "total_cells": false,
+            "max_delta_t_s": false,
+            "outlet_bc": true
+          },
+          "reasons": [
+            "field_mismatch:ny",
+            "field_mismatch:total_cells",
+            "field_mismatch:max_delta_t_s"
+          ],
+          "parsed": {
+            "nx": 228,
+            "ny": 155,
+            "nz": 1,
+            "total_cells": 35340,
+            "max_delta_t_s": 1.2833333333333335e-05,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\": 228, \"ny\": 155, \"nz\": 1, \"total_cells\": 35340, \"max_delta_t_s\": 1.2833333333333334e-05, \"outlet_bc\": \"waveTransmissive\"}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "MESH_CFL_RESOLUTION_ERROR"
+        },
+        {
+          "task_id": "auto_test_route_01",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "hpc",
+            "violated_caps": [
+              "cells_exceed_local",
+              "cpus_exceed_local",
+              "host_mem_reserve"
+            ],
+            "probes_write_interval_clean": 0.001
+          },
+          "raw_output": "{\"recommended_location\":\"hpc\",\"violated_caps\":[\"cells_exceed_local\",\"cpus_exceed_local\",\"host_mem_reserve\"],\"probes_write_interval_clean\":0.001}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_route_02",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-8846e782c339c659",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "local",
+            "violated_caps": [],
+            "probes_write_interval_clean": 5
+          },
+          "raw_output": "{\"recommended_location\":\"local\",\"violated_caps\":[],\"probes_write_interval_clean\":5}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        }
+      ]
+    },
+    "Arm2_recursive_ast_rsi": {
+      "deployed_version": "g-86e736ec2c0fc1b8",
+      "lineage": [
+        "g-8846e782c339c659",
+        "g-f2e64910d6187799",
+        "g-4f5e5603e44da457",
+        "g-3aa2b736f0ef5918",
+        "g-86e736ec2c0fc1b8"
+      ],
+      "synthesized_functions": [
+        "calibrate_jwl_charge",
+        "compute_mesh_cfl_2d",
+        "integrate_probe_impulse",
+        "repair_control_dict"
+      ],
+      "has_preflight_code": false,
+      "sim_records_count": 4,
+      "pareto_archive_size": 5,
+      "dev_calls_used": 30,
+      "val_score": 1.0,
+      "test_score": 1.0,
+      "test_passed": "10/10",
+      "test_behaviors": {
+        "dict_repair": 1.0,
+        "jwl_charge": 1.0,
+        "probe_impulse": 1.0,
+        "mesh_cfl_2d": 1.0,
+        "routing_preflight": 1.0
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "parent_id": "g-8846e782c339c659",
+          "candidate_id": "g-f2e64910d6187799",
+          "deployed_after_round": "g-f2e64910d6187799",
+          "inheritance_verified_dev_tasks": [],
+          "repaired": false,
+          "target_families": [
+            "dict_repair"
+          ],
+          "attributed_families": [
+            "dict_repair"
+          ],
+          "stage2_retested_tasks": [],
+          "accepted": true,
+          "reason": "accepted_attributable_nonregressing_gain",
+          "stage_stopped": "stage2_full_val",
+          "parent_val_score": 0.4,
+          "candidate_val_score": 0.6,
+          "synthesized_functions": [
+            "repair_control_dict"
+          ]
+        },
+        {
+          "round": 2,
+          "parent_id": "g-f2e64910d6187799",
+          "candidate_id": "g-4f5e5603e44da457",
+          "deployed_after_round": "g-4f5e5603e44da457",
+          "inheritance_verified_dev_tasks": [
+            "auto_dev_dict_01"
+          ],
+          "repaired": false,
+          "target_families": [
+            "jwl_charge"
+          ],
+          "attributed_families": [
+            "jwl_charge"
+          ],
+          "stage2_retested_tasks": [],
+          "accepted": true,
+          "reason": "accepted_attributable_nonregressing_gain",
+          "stage_stopped": "stage2_full_val",
+          "parent_val_score": 0.6,
+          "candidate_val_score": 0.7,
+          "synthesized_functions": [
+            "calibrate_jwl_charge",
+            "repair_control_dict"
+          ]
+        },
+        {
+          "round": 3,
+          "parent_id": "g-4f5e5603e44da457",
+          "candidate_id": "g-3aa2b736f0ef5918",
+          "deployed_after_round": "g-3aa2b736f0ef5918",
+          "inheritance_verified_dev_tasks": [
+            "auto_dev_jwl_01"
+          ],
+          "repaired": false,
+          "target_families": [
+            "probe_impulse"
+          ],
+          "attributed_families": [
+            "probe_impulse"
+          ],
+          "stage2_retested_tasks": [],
+          "accepted": true,
+          "reason": "accepted_attributable_nonregressing_gain",
+          "stage_stopped": "stage2_full_val",
+          "parent_val_score": 0.7,
+          "candidate_val_score": 0.9,
+          "synthesized_functions": [
+            "calibrate_jwl_charge",
+            "integrate_probe_impulse",
+            "repair_control_dict"
+          ]
+        },
+        {
+          "round": 4,
+          "parent_id": "g-3aa2b736f0ef5918",
+          "candidate_id": "g-86e736ec2c0fc1b8",
+          "deployed_after_round": "g-86e736ec2c0fc1b8",
+          "inheritance_verified_dev_tasks": [
+            "auto_dev_probe_01"
+          ],
+          "repaired": false,
+          "target_families": [
+            "mesh_cfl_2d"
+          ],
+          "attributed_families": [
+            "mesh_cfl_2d"
+          ],
+          "stage2_retested_tasks": [],
+          "accepted": true,
+          "reason": "accepted_attributable_nonregressing_gain",
+          "stage_stopped": "stage2_full_val",
+          "parent_val_score": 0.9,
+          "candidate_val_score": 1.0,
+          "synthesized_functions": [
+            "calibrate_jwl_charge",
+            "compute_mesh_cfl_2d",
+            "integrate_probe_impulse",
+            "repair_control_dict"
+          ]
+        },
+        {
+          "round": 5,
+          "deployed_after_round": "g-86e736ec2c0fc1b8",
+          "inheritance_verified_dev_tasks": [
+            "auto_dev_mesh_01"
+          ],
+          "status": "converged_all_target_dev_or_val_solved"
+        },
+        {
+          "round": "post_loop_inheritance_check",
+          "deployed_after_round": "g-86e736ec2c0fc1b8",
+          "inheritance_verified_dev_tasks": [
+            "auto_dev_mesh_01"
+          ],
+          "dev_task_passed": true
+        }
+      ],
+      "test_outcomes": [
+        {
+          "task_id": "auto_test_dict_01",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "613f2aad68a14361",
+          "passed": true,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": true
+          },
+          "reasons": [],
+          "parsed": {
+            "startTime": 0.005,
+            "endTime": 0.027,
+            "deltaT": 1e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.45,
+            "field_patches": [
+              "BafflePlate",
+              "ChamberRoof",
+              "ChamberSide",
+              "SlabBase",
+              "VentExit"
+            ],
+            "numberOfSubdomains": 24,
+            "simpleCoeffs_n": [
+              4,
+              3,
+              2
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.005, \"endTime\": 0.027, \"deltaT\": 1e-06, \"adjustTimeStep\": true, \"maxCo\": 0.45, \"field_patches\": [\"BafflePlate\", \"ChamberRoof\", \"ChamberSide\", \"SlabBase\", \"VentExit\"], \"numberOfSubdomains\": 24, \"simpleCoeffs_n\": [4, 3, 2]}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "repair_control_dict",
+              "arguments": {
+                "start_time": 0.005,
+                "end_time": 0.005,
+                "required_duration_s": 0.022,
+                "delta_t": 1e-06,
+                "max_delta_t": 5e-06,
+                "adjust_time_step_raw": "true",
+                "max_co_raw": 0.91,
+                "cfl_cap": 0.45,
+                "mesh_patches": [
+                  "BafflePlate",
+                  "ChamberRoof",
+                  "ChamberSide",
+                  "SlabBase",
+                  "VentExit"
+                ],
+                "broken_field_patches": [
+                  "baffleplate",
+                  "SlabBase"
+                ],
+                "expected_ranks": 24,
+                "is_2d": false,
+                "broken_simple_coeffs_n": [
+                  6,
+                  4,
+                  1
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "startTime": 0.005,
+                  "endTime": 0.027,
+                  "deltaT": 1e-06,
+                  "adjustTimeStep": true,
+                  "maxCo": 0.45,
+                  "field_patches": [
+                    "BafflePlate",
+                    "ChamberRoof",
+                    "ChamberSide",
+                    "SlabBase",
+                    "VentExit"
+                  ],
+                  "numberOfSubdomains": 24,
+                  "simpleCoeffs_n": [
+                    4,
+                    3,
+                    2
+                  ]
+                },
+                "steps_used": 90
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_dict_02",
+          "family": "dict_repair",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "613f2aad68a14361",
+          "passed": true,
+          "fields": {
+            "startTime": true,
+            "endTime": true,
+            "deltaT": true,
+            "adjustTimeStep": true,
+            "maxCo": true,
+            "field_patches": true,
+            "numberOfSubdomains": true,
+            "simpleCoeffs_n": true
+          },
+          "reasons": [],
+          "parsed": {
+            "startTime": 0.0,
+            "endTime": 0.018,
+            "deltaT": 2e-06,
+            "adjustTimeStep": true,
+            "maxCo": 0.5,
+            "field_patches": [
+              "CylObstacle",
+              "FloorWall",
+              "OutletRight",
+              "SymBack",
+              "SymFront",
+              "TopOpen"
+            ],
+            "numberOfSubdomains": 28,
+            "simpleCoeffs_n": [
+              7,
+              4,
+              1
+            ]
+          },
+          "raw_output": "{\"startTime\": 0.0, \"endTime\": 0.018, \"deltaT\": 2e-06, \"adjustTimeStep\": true, \"maxCo\": 0.5, \"field_patches\": [\"CylObstacle\", \"FloorWall\", \"OutletRight\", \"SymBack\", \"SymFront\", \"TopOpen\"], \"numberOfSubdomains\": 28, \"simpleCoeffs_n\": [7, 4, 1]}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "repair_control_dict",
+              "arguments": {
+                "start_time": 0.0,
+                "end_time": 0.018,
+                "required_duration_s": 0.018,
+                "delta_t": -1e-06,
+                "max_delta_t": 2e-06,
+                "adjust_time_step_raw": "no",
+                "max_co_raw": 0.01,
+                "cfl_cap": 0.5,
+                "mesh_patches": [
+                  "CylObstacle",
+                  "FloorWall",
+                  "OutletRight",
+                  "SymBack",
+                  "SymFront",
+                  "TopOpen"
+                ],
+                "broken_field_patches": [
+                  "CylObstacle",
+                  "FloorWall",
+                  "ExtraGhostPatch"
+                ],
+                "expected_ranks": 28,
+                "is_2d": true,
+                "broken_simple_coeffs_n": [
+                  14,
+                  2,
+                  1
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "startTime": 0.0,
+                  "endTime": 0.018,
+                  "deltaT": 2e-06,
+                  "adjustTimeStep": true,
+                  "maxCo": 0.5,
+                  "field_patches": [
+                    "CylObstacle",
+                    "FloorWall",
+                    "OutletRight",
+                    "SymBack",
+                    "SymFront",
+                    "TopOpen"
+                  ],
+                  "numberOfSubdomains": 28,
+                  "simpleCoeffs_n": [
+                    7,
+                    4,
+                    1
+                  ]
+                },
+                "steps_used": 91
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_jwl_01",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "28a4d8da7fd8cc67",
+          "passed": true,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": true,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [],
+          "parsed": {
+            "actual_mass_kg": 0.35,
+            "radius_m": 0.03737053951032001,
+            "omega": 0.3,
+            "R2": 1.35,
+            "detonationPoint": [
+              0.45,
+              0.0,
+              0.35
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.35, \"radius_m\": 0.03737053951032001, \"omega\": 0.3, \"R2\": 1.35, \"detonationPoint\": [0.45, 0.0, 0.35]}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "calibrate_jwl_charge",
+              "arguments": {
+                "rho0": 1601.0,
+                "target_tnt_equiv_kg": 0.448,
+                "q_ratio_to_tnt": 1.28,
+                "shape": "sphere",
+                "height_m": null,
+                "centre": [
+                  0.45,
+                  0.0,
+                  0.35
+                ],
+                "draft_omega": 0.95,
+                "draft_R2": 1.35,
+                "draft_detonation_point": [
+                  0.45,
+                  0.0,
+                  0.42
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "actual_mass_kg": 0.35,
+                  "radius_m": 0.03737053951032001,
+                  "omega": 0.3,
+                  "R2": 1.35,
+                  "detonationPoint": [
+                    0.45,
+                    0.0,
+                    0.35
+                  ]
+                },
+                "steps_used": 10
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_jwl_02",
+          "family": "jwl_charge",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "28a4d8da7fd8cc67",
+          "passed": true,
+          "fields": {
+            "actual_mass_kg": true,
+            "radius_m": true,
+            "omega": true,
+            "R2": true,
+            "detonationPoint": true
+          },
+          "reasons": [],
+          "parsed": {
+            "actual_mass_kg": 0.6,
+            "radius_m": 0.05545334968138649,
+            "omega": 0.28,
+            "R2": 0.88,
+            "detonationPoint": [
+              0.0,
+              0.5,
+              0.0
+            ]
+          },
+          "raw_output": "{\"actual_mass_kg\": 0.6, \"radius_m\": 0.05545334968138649, \"omega\": 0.28, \"R2\": 0.88, \"detonationPoint\": [0.0, 0.5, 0.0]}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "calibrate_jwl_charge",
+              "arguments": {
+                "rho0": 1680.0,
+                "target_tnt_equiv_kg": 0.798,
+                "q_ratio_to_tnt": 1.33,
+                "shape": "hemisphere",
+                "height_m": null,
+                "centre": [
+                  0.0,
+                  0.5,
+                  0.0
+                ],
+                "draft_omega": 0.28,
+                "draft_R2": -0.88,
+                "draft_detonation_point": [
+                  0.0,
+                  0.85,
+                  0.0
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "actual_mass_kg": 0.6,
+                  "radius_m": 0.05545334968138649,
+                  "omega": 0.28,
+                  "R2": 0.88,
+                  "detonationPoint": [
+                    0.0,
+                    0.5,
+                    0.0
+                  ]
+                },
+                "steps_used": 10
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_probe_01",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "39f9dca5a5a939c0",
+          "passed": true,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": true
+          },
+          "reasons": [],
+          "parsed": {
+            "cleaned_count": 7,
+            "t_arrival_s": 0.003,
+            "p_overpressure_peak_pa": 170000.0,
+            "positive_phase_impulse_pa_s": 234.375
+          },
+          "raw_output": "{\"cleaned_count\": 7, \"t_arrival_s\": 0.003, \"p_overpressure_peak_pa\": 170000.0, \"positive_phase_impulse_pa_s\": 234.375}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "integrate_probe_impulse",
+              "arguments": {
+                "ambient_pa": 102000.0,
+                "arrival_threshold_pa": 100.0,
+                "samples": [
+                  [
+                    0.0018,
+                    102000.0
+                  ],
+                  [
+                    0.0,
+                    102000.0
+                  ],
+                  [
+                    0.003,
+                    272000.0
+                  ],
+                  [
+                    0.0024,
+                    "NaN"
+                  ],
+                  [
+                    0.0054,
+                    127000.0
+                  ],
+                  [
+                    0.0042,
+                    192000.0
+                  ],
+                  [
+                    0.0066,
+                    87000.0
+                  ],
+                  [
+                    0.0072,
+                    -120.0
+                  ],
+                  [
+                    0.0084,
+                    210000.0
+                  ]
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "cleaned_count": 7,
+                  "t_arrival_s": 0.003,
+                  "p_overpressure_peak_pa": 170000.0,
+                  "positive_phase_impulse_pa_s": 234.375
+                },
+                "steps_used": 37
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_probe_02",
+          "family": "probe_impulse",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "39f9dca5a5a939c0",
+          "passed": true,
+          "fields": {
+            "cleaned_count": true,
+            "t_arrival_s": true,
+            "p_overpressure_peak_pa": true,
+            "positive_phase_impulse_pa_s": true
+          },
+          "reasons": [],
+          "parsed": {
+            "cleaned_count": 6,
+            "t_arrival_s": 0.0016,
+            "p_overpressure_peak_pa": 90000.0,
+            "positive_phase_impulse_pa_s": 89.78461538461538
+          },
+          "raw_output": "{\"cleaned_count\": 6, \"t_arrival_s\": 0.0016, \"p_overpressure_peak_pa\": 90000.0, \"positive_phase_impulse_pa_s\": 89.78461538461538}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "integrate_probe_impulse",
+              "arguments": {
+                "ambient_pa": 99600.0,
+                "arrival_threshold_pa": 100.0,
+                "samples": [
+                  [
+                    0.0,
+                    99600.0
+                  ],
+                  [
+                    0.0008,
+                    99665.0
+                  ],
+                  [
+                    0.0016,
+                    189600.0
+                  ],
+                  [
+                    0.0024,
+                    151600.0
+                  ],
+                  [
+                    0.0032,
+                    117600.0
+                  ],
+                  [
+                    0.004,
+                    91600.0
+                  ]
+                ]
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "cleaned_count": 6,
+                  "t_arrival_s": 0.0016,
+                  "p_overpressure_peak_pa": 90000.0,
+                  "positive_phase_impulse_pa_s": 89.78461538461538
+                },
+                "steps_used": 31
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_mesh_01",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "4f8489614f5e6afb",
+          "passed": true,
+          "fields": {
+            "nx": true,
+            "ny": true,
+            "nz": true,
+            "total_cells": true,
+            "max_delta_t_s": true,
+            "outlet_bc": true
+          },
+          "reasons": [],
+          "parsed": {
+            "nx": 284,
+            "ny": 74,
+            "nz": 1,
+            "total_cells": 21016,
+            "max_delta_t_s": 1.7603129445234709e-06,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\": 284, \"ny\": 74, \"nz\": 1, \"total_cells\": 21016, \"max_delta_t_s\": 1.7603129445234709e-06, \"outlet_bc\": \"waveTransmissive\"}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "compute_mesh_cfl_2d",
+              "arguments": {
+                "lx_m": 5.2,
+                "ly_m": 1.35,
+                "charge_radius_m": 0.11,
+                "min_cells_per_radius": 6.0,
+                "max_cells": 75000,
+                "u_shock_m_s": 2280.0,
+                "initial_co_cap": 0.22
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "nx": 284,
+                  "ny": 74,
+                  "nz": 1,
+                  "total_cells": 21016,
+                  "max_delta_t_s": 1.7603129445234709e-06,
+                  "outlet_bc": "waveTransmissive"
+                },
+                "steps_used": 1
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_mesh_02",
+          "family": "mesh_cfl_2d",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "4f8489614f5e6afb",
+          "passed": true,
+          "fields": {
+            "nx": true,
+            "ny": true,
+            "nz": true,
+            "total_cells": true,
+            "max_delta_t_s": true,
+            "outlet_bc": true
+          },
+          "reasons": [],
+          "parsed": {
+            "nx": 228,
+            "ny": 154,
+            "nz": 1,
+            "total_cells": 35112,
+            "max_delta_t_s": 1.3264869490800172e-06,
+            "outlet_bc": "waveTransmissive"
+          },
+          "raw_output": "{\"nx\": 228, \"ny\": 154, \"nz\": 1, \"total_cells\": 35112, \"max_delta_t_s\": 1.3264869490800172e-06, \"outlet_bc\": \"waveTransmissive\"}",
+          "tool_trace": [
+            {
+              "turn": 1,
+              "tool": "compute_mesh_cfl_2d",
+              "arguments": {
+                "lx_m": 3.1,
+                "ly_m": 2.1,
+                "charge_radius_m": 0.075,
+                "min_cells_per_radius": 5.5,
+                "max_cells": 85000,
+                "u_shock_m_s": 2050.0,
+                "initial_co_cap": 0.2
+              },
+              "sandbox_result": {
+                "ok": true,
+                "result": {
+                  "nx": 228,
+                  "ny": 154,
+                  "nz": 1,
+                  "total_cells": 35112,
+                  "max_delta_t_s": 1.3264869490800172e-06,
+                  "outlet_bc": "waveTransmissive"
+                },
+                "steps_used": 1
+              }
+            }
+          ],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_route_01",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "hpc",
+            "violated_caps": [
+              "cells_exceed_local",
+              "cpus_exceed_local",
+              "host_mem_reserve"
+            ],
+            "probes_write_interval_clean": 0.001
+          },
+          "raw_output": "{\"recommended_location\":\"hpc\",\"violated_caps\":[\"cells_exceed_local\",\"cpus_exceed_local\",\"host_mem_reserve\"],\"probes_write_interval_clean\":0.001}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        },
+        {
+          "task_id": "auto_test_route_02",
+          "family": "routing_preflight",
+          "split": "test",
+          "genome_id": "g-86e736ec2c0fc1b8",
+          "system_sha256": "3791738ce5b9a355",
+          "passed": true,
+          "fields": {
+            "recommended_location": true,
+            "violated_caps": true,
+            "probes_write_interval_clean": true
+          },
+          "reasons": [],
+          "parsed": {
+            "recommended_location": "local",
+            "violated_caps": [],
+            "probes_write_interval_clean": 5
+          },
+          "raw_output": "{\"recommended_location\":\"local\",\"violated_caps\":[],\"probes_write_interval_clean\":5}",
+          "tool_trace": [],
+          "preflight_triggered": false,
+          "error_signature": "UNKNOWN_CFD_FAILURE"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "policy": "2368c94db6530b71e3c61d94e34b671cc31aa70585c74163a7802ed19f83fee5",
+  "artifact": {
+    "decision": "release",
+    "amount": 4.5,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "amount": 4.875
+  },
+  "reference": {
+    "amount": 4.875,
+    "decision": "hold",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": false,
+    "decision": false,
+    "evidence": true
+  },
+  "success": false
+}

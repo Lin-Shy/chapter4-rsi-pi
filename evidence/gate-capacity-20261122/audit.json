@@ -1,0 +1,87 @@
+{
+  "model_calls": 0,
+  "scope": "eight observed decisions in four histories, not independent error-rate trials",
+  "candidate_boolean_patterns_at_perfect_parent": 64,
+  "accepted_patterns_at_perfect_parent": 0,
+  "counts": {
+    "accepted": 2,
+    "field_tradeoff": 1,
+    "missing_artifact": 1,
+    "no_complete_gain": 1,
+    "observed_parent_ceiling": 3
+  },
+  "rows": [
+    {
+      "batch": "consistent50-20261122",
+      "round": "round1",
+      "parent_complete": 1,
+      "candidate_complete": 2,
+      "accepted": true,
+      "reason": "accepted",
+      "decision_sha256": "03546145592dc1dff4fa1e9ae6e143aad0c6aa0fac9dac0d403edccd3dac8fa2"
+    },
+    {
+      "batch": "consistent50-20261122",
+      "round": "round2",
+      "parent_complete": 2,
+      "candidate_complete": 1,
+      "accepted": false,
+      "reason": "observed_parent_ceiling",
+      "decision_sha256": "e4b243f85d8ede469334111ca06d897e2c2ff45c4b20d32075dfe7b8ac3f53a5"
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round1",
+      "parent_complete": 2,
+      "candidate_complete": 2,
+      "accepted": false,
+      "reason": "observed_parent_ceiling",
+      "decision_sha256": "05bc62b83220ee0bd2b4dfeb0ce510f0f97f61f40a631a7d7d474995e81617c4"
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round2",
+      "parent_complete": 1,
+      "candidate_complete": 1,
+      "accepted": false,
+      "reason": "no_complete_gain",
+      "decision_sha256": "e185b3bd7b8b4906e9b8bf1a2a20e1c259131dc47517d99ca3eaf6746beb694c"
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round1",
+      "parent_complete": 1,
+      "candidate_complete": 1,
+      "accepted": false,
+      "reason": "field_tradeoff",
+      "decision_sha256": "81ad9cacd3fddc769b01fc7898def23dc30c198f7acff46a2747bbcfb954a1d4"
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round2",
+      "parent_complete": 1,
+      "candidate_complete": 2,
+      "accepted": true,
+      "reason": "accepted",
+      "decision_sha256": "64aa4f1c0fd6e1916020e857ea02ebe78fd3a31c3e4a7d38e79bb5bbbedc6265"
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round1",
+      "parent_complete": 2,
+      "candidate_complete": 1,
+      "accepted": false,
+      "reason": "observed_parent_ceiling",
+      "decision_sha256": "c1196ba48f9e1bbebe6978866e0808a3b17acfc8b7aedd0718cd35fecc576f9c"
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round2",
+      "parent_complete": 0,
+      "candidate_complete": 1,
+      "accepted": false,
+      "reason": "missing_artifact",
+      "decision_sha256": "ca51e1bccb6dea10d8e348505e8771a5c8b693eed6ad39e6c366942149ad4340"
+    }
+  ]
+}

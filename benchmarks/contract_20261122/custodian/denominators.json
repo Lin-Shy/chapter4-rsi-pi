@@ -1,0 +1,22 @@
+{
+  "requests": 40,
+  "responses": 40,
+  "transport_error_records": 0,
+  "checkpoint_positions": 5,
+  "distinct_policy_hashes": 5,
+  "physical_sources": 2,
+  "task_views": 4,
+  "task_delivery_denominator": 20,
+  "task_passes": 0,
+  "qualification_judgment_denominator": 40,
+  "primary_endpoint": {
+    "parent": false,
+    "C1": false,
+    "R1": true,
+    "C2": false,
+    "R2": true
+  },
+  "all_deployments": "parent",
+  "exposure_after_scoring": "released inputs and grades; future use is exposed regression",
+  "maintenance_model_calls": 0
+}

@@ -1,0 +1,268 @@
+{
+  "chapter": 4,
+  "design_sha256": "f39e1d35abf6dd47818949b39a13fa07f166c0ab78d35121857b8edac58246d4",
+  "family_count": 6,
+  "judge_sha256": {
+    "families.py": "2f3c5a6e60fabfccfbf475aa4d9d5b0b7d0d9f317e7cd68733c250c9e5e4096d",
+    "pack.py": "a368a297d509c27f919bd8cdbdda540ef276bea27d0c7de1386882a6a43a5647"
+  },
+  "paired_inputs": 12,
+  "solver_validation": "synthetic records; no CFD or model calls",
+  "task_count": 24,
+  "tasks": [
+    {
+      "archive": "packages/C4X01.zip",
+      "family": "filter",
+      "id": "C4X01",
+      "input_sha256": "bf317c4c1e14da5a61adcceca13ba8fd5cb6ad22149352440477b7a61aa12b99",
+      "sha256": "d6f6e0a49ab0d85757ef681b7aae6c08eceae189bb4bf51dfff210fc58bdfe77",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X02.zip",
+      "family": "filter",
+      "id": "C4X02",
+      "input_sha256": "273731aaac3a6c3609ac2f133e6504f7186013424f6ebe5e87e46a684922a87c",
+      "sha256": "6dac5e483584f9a83980268cd60288c674c496dcf3ba35dfb2e2b96c83bef975",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X03.zip",
+      "family": "filter",
+      "id": "C4X03",
+      "input_sha256": "08109d20d6c22375305ba57ed9f8970d3793c265fe71361f5c31ee2ea1ec9566",
+      "sha256": "d38bad8f93edfc47ff65a0bb6ea892ad9ec545d92ea2fc39a836c647640b1e17",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X04.zip",
+      "family": "filter",
+      "id": "C4X04",
+      "input_sha256": "f8cdabbc23fb625502fcd6f8b47492164ac1fc74d5e8f0c3f61020f9efdb524c",
+      "sha256": "85a0553a2ac3956f228c6fa7459dfe7d97900decd989eb74896065a477645ed0",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 4
+    },
+    {
+      "archive": "packages/C4X05.zip",
+      "family": "sieve",
+      "id": "C4X05",
+      "input_sha256": "e0f1110d167292f83ae5efe8808d4056472ceb103d75d52ea6bdf023a3658e4e",
+      "sha256": "6f818fe636f7021f97179b667439807a367e6c72cdee68279158070da370ed58",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X06.zip",
+      "family": "sieve",
+      "id": "C4X06",
+      "input_sha256": "e628ced69921c6aa302e9fcb4f0f411711f3b02c1ea1db5c457d3d51a70da9dd",
+      "sha256": "5629732357ed3cf7c50c664b7eded85615db6095be31af2769cf07b1aa2d4faa",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X07.zip",
+      "family": "sieve",
+      "id": "C4X07",
+      "input_sha256": "dc63d7469cd47c086084c430153695289fe3e48872a32685e4ce698cfe036416",
+      "sha256": "7366175b6a0fd40b6e0a3ea5accaa32abd294ce7c232b5beb4b9652509eec8e9",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X08.zip",
+      "family": "sieve",
+      "id": "C4X08",
+      "input_sha256": "82ef589dd6f482809b9d20190606a94b8a1e7a3420a96665e29e68ac5da451ca",
+      "sha256": "77fd09f3b6d009c84e3573d82b5228b2422f3caddddc2cab5a414198e3ab7db7",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 4
+    },
+    {
+      "archive": "packages/C4X09.zip",
+      "family": "gauge",
+      "id": "C4X09",
+      "input_sha256": "18b5e7fb7818d91fb4cd2d943db0b0a9d3f4069e8f13987a1fd740f2e7ed326d",
+      "sha256": "faed681b06ac6ec5a0ac0f8efebb9be705b47d6d70617244266055288706bbb6",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X10.zip",
+      "family": "gauge",
+      "id": "C4X10",
+      "input_sha256": "4c6d987e796e3851a859f9f5ef4a02094739ad7a2c406b1be9ad765db8d28306",
+      "sha256": "4b82cb9d6698adb3c22d43c9f0d8f981afefa0c07012a3fecb4b29a647105d5a",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X11.zip",
+      "family": "gauge",
+      "id": "C4X11",
+      "input_sha256": "82fb7802cc1601dfdb7c74d8244665bbffc3277779da553eae64590379ee62bb",
+      "sha256": "c4917b61a336044f024fe9a7d794569f91b29e6d0a9ef5e3b04d332f7aa65abf",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X12.zip",
+      "family": "gauge",
+      "id": "C4X12",
+      "input_sha256": "7fa4cf0c3a229a6a554228c43ae4da913072b38e3740f9b4bf55eee0e2d41b0b",
+      "sha256": "0a88bfebd7829148e755a26a6d524a22e1dc0296b934a4eeef1e627d0be022c9",
+      "split": "development",
+      "stratum": "engineering-readout",
+      "variant": 4
+    },
+    {
+      "archive": "packages/C4X13.zip",
+      "family": "torque",
+      "id": "C4X13",
+      "input_sha256": "45331292a8cd6e64106b62c378cd1283cfc9f576ad1e49bff7f3a52bd8c26a70",
+      "pair_id": "C4X13",
+      "sha256": "c0c979c11e68757be4ef118b8a17e3bc1a0a382c5edd88b40dd0d346089366df",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X14.zip",
+      "family": "torque",
+      "id": "C4X14",
+      "input_sha256": "93b73084212325500c40ef9a3e019c7913a7a581fd76f26031ba4c909f5ed75a",
+      "pair_id": "C4X14",
+      "sha256": "ea35cfe0872be7041a0bc36a26e2a674bb64da745dd285a504d3b7fa09aea576",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X15.zip",
+      "family": "torque",
+      "id": "C4X15",
+      "input_sha256": "98915d8d599a4826f1298eab7822c5c815f95e1d8d51119c04f940b29365e144",
+      "pair_id": "C4X15",
+      "sha256": "7031efb92657a8c9c26a66c005ee653c2e150fd566dc825ab8638cffa6479a03",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X16.zip",
+      "family": "torque",
+      "id": "C4X16",
+      "input_sha256": "4d38816a2b6d7853e6efdec9ba85bf78a24f77480401e7a8b39727f706d45cb0",
+      "pair_id": "C4X16",
+      "sha256": "03bbcbc652fd65b1bd11a6eecdad61f8a003a5906963c5454de46b01cef2fcb2",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4
+    },
+    {
+      "archive": "packages/C4X17.zip",
+      "family": "kit",
+      "id": "C4X17",
+      "input_sha256": "02b936aae3d991e456087f0b55f472ea53d0c8403ab301774f30ff65edf55e0c",
+      "pair_id": "C4X17",
+      "sha256": "fbf1822ff3bc015875f46d2d2fb2b6917b79008a2f79d76ea0fd72127718885e",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X18.zip",
+      "family": "kit",
+      "id": "C4X18",
+      "input_sha256": "989aba94f44660cdae865096ffec98ccc053e3e8603b98413f1f2f2f60f27420",
+      "pair_id": "C4X18",
+      "sha256": "5273fe2d5095678fa4baac7bc5978c6f13bbcf4b01cb1268817c5a1fb583ad3a",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X19.zip",
+      "family": "kit",
+      "id": "C4X19",
+      "input_sha256": "213a08b838406c37cbee2d5a5ef7a6de250c96eda4b54bd9c46375063c2f7b2b",
+      "pair_id": "C4X19",
+      "sha256": "4e84286adb54ac24eea0f9d5c58538debb2422c3fd7bd10e8c33bf87eab0e1ca",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X20.zip",
+      "family": "kit",
+      "id": "C4X20",
+      "input_sha256": "ec4271d074fa082f6dbf115328e759bbc16614e6df9c3f47ec60090f5b46dfcd",
+      "pair_id": "C4X20",
+      "sha256": "4cc10a195f19a9bb0ae37f114172ecb4eff26797395cf42724c9c807a342bc35",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4
+    },
+    {
+      "archive": "packages/C4X21.zip",
+      "family": "schedule",
+      "id": "C4X21",
+      "input_sha256": "c4597be3d231de9ddbe74ff8af6d62c9a6dbb995b656e8497d6f4650d3da11d9",
+      "pair_id": "C4X21",
+      "sha256": "46f885e9f21f8f2313acd2fcd5bd2ba4a7b86e3dbb2cc7add4e6be3f3ad81bc3",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1
+    },
+    {
+      "archive": "packages/C4X22.zip",
+      "family": "schedule",
+      "id": "C4X22",
+      "input_sha256": "a6bf639720a11481ad3f8948d82290d615a2dfb3bdd6e5b25b92cd45730f9cbb",
+      "pair_id": "C4X22",
+      "sha256": "7c7de5d522916eceb99d212f1cf88f113fb0430ff1c5352b6ceb73e01417b24c",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2
+    },
+    {
+      "archive": "packages/C4X23.zip",
+      "family": "schedule",
+      "id": "C4X23",
+      "input_sha256": "eef1ea17ca456438af5d7697ab8577979ea51058cfd488a97f833b7ae831aef3",
+      "pair_id": "C4X23",
+      "sha256": "8bceebcca03fbc27e680ef133afce7aea5a67f10b1b1bb786e08a84377ad3acc",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3
+    },
+    {
+      "archive": "packages/C4X24.zip",
+      "family": "schedule",
+      "id": "C4X24",
+      "input_sha256": "798e38ce9cbbf83153a0441c68cd6875aa55bd46b7202a489e9b436c1d788ac8",
+      "pair_id": "C4X24",
+      "sha256": "7a266ab7b4535fc4ee97b00f95bd043e2ca7bb37430020e97eba4990bc0487d7",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4
+    }
+  ],
+  "validation": "offline CLI dispatch, independent recomputation, correct and mutated submissions",
+  "version": "1.0.0"
+}

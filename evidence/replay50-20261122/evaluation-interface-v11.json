@@ -1,0 +1,18 @@
+{
+  "adapter_sha256": "8cf0ba36d965924c8b407aa7cf1df686e216645c0219ab4f01509e462e5f1cc8",
+  "prior_adapter": {
+    "adapter_sha256": "b0d16e7f5bff9dd342c1e052bf067f40558e30da205b9062faee75f2d0e02e12",
+    "versions_sha256": "1013d9d66e7e3975a9d88dffd0d6f9ee183b8e61433678ed7189f4a92711c112",
+    "source_inputs": 4,
+    "positions": 8,
+    "expected_task_calls": 20,
+    "score_order": "seal 20 artifacts and 5 x 8 decisions before independent review",
+    "family_scope": "same-family only"
+  },
+  "versions_sha256": "1013d9d66e7e3975a9d88dffd0d6f9ee183b8e61433678ed7189f4a92711c112",
+  "release": "1.1.0",
+  "source_inputs": 6,
+  "positions": 12,
+  "expected_task_calls": 30,
+  "reason": "custodian expanded to original protocol target before first evaluation request"
+}

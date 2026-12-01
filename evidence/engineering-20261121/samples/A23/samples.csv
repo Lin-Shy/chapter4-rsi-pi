@@ -1,0 +1,7 @@
+run,sec,outlet_mg_L,water_L_s
+previous,10,15,16
+flow-A23,0,14.40,6.40
+flow-A23,1,13.10,6.17
+flow-A23,4,9.95,5.61
+flow-A23,7,7.70,5.19
+flow-A23,10,6.08,4.88

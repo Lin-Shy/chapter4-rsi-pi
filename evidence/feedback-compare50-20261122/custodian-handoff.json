@@ -1,0 +1,10 @@
+{
+  "plan_sha256": "c4fb6ae69a37e66a8fd0593973f3dee35b67e2825ac397bf33b2685c6fb6b0c7",
+  "seal_sha256": "55d740e4df34aeeec7ea1244575a0c71715b3afcf73a42b7bc41a9a9ce05d14a",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\feedback-compare50-20261122\\deliveries",
+  "pattern": "TID-draft.json and TID-{old1,old2,new1,new2}.json",
+  "physical_sources": 10,
+  "drafts": 10,
+  "finals": 40,
+  "model_request_slots": 50
+}

@@ -1,0 +1,101 @@
+{
+  "passed": false,
+  "tests": [
+    {
+      "case": "success",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 2,
+      "persistent_stop": false
+    },
+    {
+      "case": "low_memory",
+      "passed": true,
+      "first_dispatches": 0,
+      "total_dispatches": 0,
+      "persistent_stop": true
+    },
+    {
+      "case": "sample_failure",
+      "passed": true,
+      "first_dispatches": 0,
+      "total_dispatches": 0,
+      "persistent_stop": true
+    },
+    {
+      "case": "existing_stop",
+      "passed": true,
+      "first_dispatches": 0,
+      "total_dispatches": 0,
+      "persistent_stop": true
+    },
+    {
+      "case": "background_stop",
+      "passed": true,
+      "first_dispatches": 0,
+      "total_dispatches": 0,
+      "persistent_stop": true
+    },
+    {
+      "case": "after_low",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 1,
+      "persistent_stop": true
+    },
+    {
+      "case": "missing_response",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 1,
+      "persistent_stop": true
+    },
+    {
+      "case": "host_error",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 1,
+      "persistent_stop": true
+    },
+    {
+      "case": "stop_error",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 1,
+      "persistent_stop": true
+    },
+    {
+      "case": "stderr_allocation",
+      "passed": true,
+      "first_dispatches": 1,
+      "total_dispatches": 1,
+      "persistent_stop": true
+    },
+    {
+      "case": "write_memory_error",
+      "passed": true,
+      "first_dispatches": 0,
+      "total_dispatches": 0,
+      "persistent_stop": true
+    },
+    {
+      "case": "stderr_virtualalloc",
+      "passed": false,
+      "first_dispatches": 1,
+      "total_dispatches": 2,
+      "persistent_stop": false
+    },
+    {
+      "case": "transport_error",
+      "passed": false,
+      "first_dispatches": 1,
+      "total_dispatches": 2,
+      "persistent_stop": false
+    }
+  ],
+  "actual_guarded_and_inherited_driver_used": true,
+  "network_transport_replaced": true,
+  "model_calls": 0,
+  "node_processes": 0,
+  "local_solver_calls": 0
+}

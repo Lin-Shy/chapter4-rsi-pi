@@ -1,0 +1,23 @@
+{
+  "approved_for_offline_preparation": true,
+  "execution_authorized": false,
+  "hard_budget": 100,
+  "development_sources": 1,
+  "evaluation_sources": 8,
+  "unchanged_historical_gate_sources": 2,
+  "new_signals": 9,
+  "historical_duplicate_matches": 0,
+  "scanned_inventory_files": 30,
+  "historical_signals": 127,
+  "physical_independence_scope": "Distinct normalized synthetic records within declared archived inventories, not independent empirical datasets or unseen families",
+  "exact_fraction_decimal_reference_checks": 11,
+  "task_schema_has_no_references": true,
+  "scoring_separate": true,
+  "model_calls": 0,
+  "node_jobs": 0,
+  "node_processes": 0,
+  "numpy_imports": 0,
+  "source_pack_sha256": "0313d15502e55aa995eb93ebd6f5f9606631e3322bdb1fe51a3418ac26550c79",
+  "lock_sha256": "e9033799cd2c421d27186760c0b36e3ee59f11e44dbfca482515e43e8cb3ee14",
+  "verifier_sha256": "5b0584bf2d460cc5fcb70e510d9b4a035728df04064dde0451878bcb06693410"
+}

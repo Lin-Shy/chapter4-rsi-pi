@@ -1,0 +1,32 @@
+[
+  {
+    "bolt": "c",
+    "joint": "J",
+    "sequence": 4,
+    "torque_Nm": 14
+  },
+  {
+    "bolt": "c",
+    "joint": "K",
+    "sequence": 8,
+    "torque_Nm": 11
+  },
+  {
+    "bolt": "a",
+    "joint": "J",
+    "sequence": 3,
+    "torque_Nm": 12
+  },
+  {
+    "bolt": "b",
+    "joint": "J",
+    "sequence": 2,
+    "torque_Nm": 9
+  },
+  {
+    "bolt": "a",
+    "joint": "J",
+    "sequence": 1,
+    "torque_Nm": 3
+  }
+]

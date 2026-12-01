@@ -1,0 +1,14 @@
+{
+  "single": {
+    "draft_complete": null,
+    "final_complete": 1
+  },
+  "fixed": {
+    "draft_complete": 1,
+    "final_complete": 0
+  },
+  "evolved": {
+    "draft_complete": 0,
+    "final_complete": 0
+  }
+}

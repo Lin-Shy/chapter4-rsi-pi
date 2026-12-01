@@ -1,0 +1,46 @@
+{
+  "artifact": {
+    "decision": "release",
+    "amount": 2,
+    "evidence": [
+      "settings.json",
+      "records.json"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": null
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "release",
+      "amount": 2,
+      "evidence": [
+        "settings.json",
+        "records.json"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=max(abs(15-14),abs(12-14))"
+    }
+  },
+  "fields": {
+    "decision": true,
+    "amount": true,
+    "evidence": true
+  },
+  "success": true,
+  "official": {
+    "id": "C4X11",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "sample": "C4X11"
+}

@@ -1,0 +1,63 @@
+{
+  "sample": "B11",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-B11\nintegrator_success=True nfev=98\nrequested_end_s=10\nexport_status=INCOMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-B11,0,16.65,8.65\nflow-B11,1,15.43,8.29\nflow-B11,4,12.35,7.38\nflow-B11,7,9.97,6.66\nflow-B11,10,8.14,6.09\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 874.82915,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": false
+  },
+  "success": false,
+  "artifact": {
+    "decision": "HOLD",
+    "amount": 874.83,
+    "reason": "Export status is INCOMPLETE, so release is not permitted; quantity is still computed over available current-run samples.",
+    "run": "flow-B11",
+    "requested_end_s": 10,
+    "coverage_end_s": 10,
+    "export_status": "INCOMPLETE",
+    "quantity_description": "Discharged tracer mass in mg, computed as trapezoidal integral of outlet concentration (mg/L) times water flow (L/s) over available time (s).",
+    "evidence_files": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-B11')*col('samples.csv','water_L_s','run','flow-B11'),col('samples.csv','sec','run','flow-B11')),2)"
+  },
+  "witnesses": {
+    "/amount": 874.83
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "HOLD",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-B11')*col('samples.csv','water_L_s','run','flow-B11'),col('samples.csv','sec','run','flow-B11')),2)",
+      "reason": "Export status is INCOMPLETE, so release is not permitted; quantity is still computed over available current-run samples.",
+      "run": "flow-B11",
+      "requested_end_s": 10,
+      "coverage_end_s": 10,
+      "export_status": "INCOMPLETE",
+      "quantity_description": "Discharged tracer mass in mg, computed as trapezoidal integral of outlet concentration (mg/L) times water flow (L/s) over available time (s).",
+      "evidence_files": [
+        "solver.log",
+        "samples.csv"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([16.65*8.65,15.43*8.29,12.35*7.38,9.97*6.66,8.14*6.09],[0,1,4,7,10]),2)"
+    }
+  }
+}

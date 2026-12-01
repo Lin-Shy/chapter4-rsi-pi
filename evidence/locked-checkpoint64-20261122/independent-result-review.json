@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "experiment_completed": false,
+  "status": "stopped; 2 complete, 1 attempted failed, 29 not run",
+  "results_sha256": "d71f5c99e6b8d1a244df2d0ebf04c748de097ddb93f56d8feafc0ca1dd2c846c",
+  "lock_sha256": "6780eb51a23f4653b36a0bfaad68b0dd2777a31304aa9d76d07f2f7f4eb8fb74",
+  "opinion_sha256": "6ad452207568dc6746ef8de5c824a4817546bbd1880fedb0cce83584ac73f0e3",
+  "locked_files": 27,
+  "auditor_model_calls": 0,
+  "auditor_local_solver_calls": 0
+}

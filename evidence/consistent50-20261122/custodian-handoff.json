@@ -1,0 +1,14 @@
+{
+  "versions_sha256": "e86bca1063b90544328eb3edb74d940a8c6dfbef3a417e3b75710862c15e51fd",
+  "seal_sha256": "57c8277ea193da6989ac0384f06f7ef56ad34fd6b1ec863ef8a8e1bd398fb856",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\consistent50-20261122\\consistent-results",
+  "deployed": {
+    "previous": "previous",
+    "fixed": "fixed",
+    "evolved": "evolved"
+  },
+  "source_variants": 4,
+  "qualification_positions": 8,
+  "qualification": "ARM-decisions.json",
+  "deliveries": "TID-ARM.json"
+}

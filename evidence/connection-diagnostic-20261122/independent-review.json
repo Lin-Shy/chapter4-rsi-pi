@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "scope": "Diagnostic evidence boundary and prospective design choice only",
+  "recommended_requests": 64,
+  "alternative_requests": 62,
+  "paid_execution_authorized": false,
+  "new_protocol_reviewed": false,
+  "new_execution_entry_reviewed": false,
+  "network_requests_by_reviewer": 0,
+  "model_calls_by_reviewer": 0,
+  "root_cause_identified": false,
+  "files_sha256": {
+    "diagnose_connection_path.mjs": "46487560dc14bb5c9ca6fbd077dffe1105d50c9967641da3a8c59fbc3b3cddf3",
+    "evidence/connection-diagnostic-20261122/route-observations.json": "4aede5de549a169f2389969da7341079ad28354b4d77f294ea4dc3703cbd36bc",
+    "evidence/connection-diagnostic-20261122/INDEPENDENT_REVIEW.md": "cc39b2990750d98a18c095259faedbe35c36881c3aadf4d9f7bf669982a9752b",
+    "evidence/continuation-reset100-preparation-20261122/independent-stopped-results.json": "107dc143438573ddba06e3979ed6733a475d4afa86f51844183c01bce3a74249",
+    "evidence/continuation-reset100-preparation-20261122/versions.json": "45b290fbe582f7481a11802c02f2f0c09f2eb5bf9e43e636fee35447c227e294"
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "protocol_version": "ch4-autonomous-ast-rsi-v1",
+  "audit_sha256": "98e5469caebe47f1adfa64d2c39af00a67469b66d669365af089b6b42e672e01",
+  "run_dir": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\cfd_rsi\\runs\\autonomous_ast_rsi_v1",
+  "budgets": {
+    "baseline_e0": 25,
+    "arm1_oneshot_dev_cap": 66,
+    "arm2_rsi_dev_cap": 66,
+    "sealed_test_reserve": 42,
+    "global_hard_cap": 199
+  },
+  "splits": {
+    "dev": [
+      "auto_dev_dict_01",
+      "auto_dev_jwl_01",
+      "auto_dev_probe_01",
+      "auto_dev_mesh_01",
+      "auto_dev_route_01"
+    ],
+    "val": [
+      "auto_val_dict_01",
+      "auto_val_dict_02",
+      "auto_val_jwl_01",
+      "auto_val_jwl_02",
+      "auto_val_probe_01",
+      "auto_val_probe_02",
+      "auto_val_mesh_01",
+      "auto_val_mesh_02",
+      "auto_val_route_01",
+      "auto_val_route_02"
+    ],
+    "test": [
+      "auto_test_dict_01",
+      "auto_test_dict_02",
+      "auto_test_jwl_01",
+      "auto_test_jwl_02",
+      "auto_test_probe_01",
+      "auto_test_probe_02",
+      "auto_test_mesh_01",
+      "auto_test_mesh_02",
+      "auto_test_route_01",
+      "auto_test_route_02"
+    ]
+  },
+  "forbidden_dev_literals": [
+    "DevGroundWall",
+    "DevSymPlane",
+    "FarBlastOutlet"
+  ],
+  "file_hashes": {
+    "AUTONOMOUS_RSI_PROTOCOL.md": "9122faeea48c4ae793567ea8c6efbef16663eb1987488dc04bc75d5b2652d816",
+    "cfd_rsi/ast_sandbox.py": "7e4dcda88f62cb3726a3e7389be63e2c8893d9fdb32e693de23bab09086b20d8",
+    "cfd_rsi/autonomous_benchmark.py": "934c6376a0676263edd53c1fcd980ef718b1dc0e0ab88d07887fd6850b81e299",
+    "cfd_rsi/autonomous_rsi_study.py": "bb71c59f2ae4c99858c28506106477c7c99e4c1331975e8b3d8218ad410251bb",
+    "cfd_rsi/genome.py": "a70b651610cdee20e10c16f797b618be8a0c9b127be97737775909b5199a7bba",
+    "cfd_rsi/archive_gate.py": "a017eb8ed5cb8b5d3585dbb72e18bdc789d9bfc99fe0c9e9cd6895fba0c23d11",
+    "cfd_rsi/sim_memory.py": "9ab5a0109f631305561a0189447bd831d6b867eb6dcb9b6df6657ba137383806",
+    "cfd_rsi/pi_cfd_bridge.mjs": "719a2ad6e279dda6a85a9ff749547ca0e0c873e278c84703c9c2901abd83d88c",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe"
+  }
+}

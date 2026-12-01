@@ -1,0 +1,20 @@
+[
+  {
+    "gauge": "C",
+    "in_service": false,
+    "reading_kPa": 0,
+    "reference_kPa": 20
+  },
+  {
+    "gauge": "B",
+    "in_service": true,
+    "reading_kPa": 15,
+    "reference_kPa": 13
+  },
+  {
+    "gauge": "A",
+    "in_service": true,
+    "reading_kPa": 12,
+    "reference_kPa": 14
+  }
+]

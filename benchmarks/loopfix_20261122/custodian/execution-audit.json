@@ -1,0 +1,122 @@
+{
+  "requests": 42,
+  "responses": 42,
+  "evaluation_requests": 20,
+  "calculator_feedback_verified": 8,
+  "task_deliveries": 12,
+  "qualification_judgments": 24,
+  "physical_sources": 2,
+  "accepted_updates": 0,
+  "distinct_policy_hashes": 1,
+  "stages": {
+    "fixed": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": false
+        }
+      }
+    ],
+    "evolved": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        },
+        "final": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        }
+      }
+    ]
+  },
+  "maintenance_model_calls": 0
+}

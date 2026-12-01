@@ -1,0 +1,453 @@
+{
+  "parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": [
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+        },
+        "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      }
+    ]
+  },
+  "parent_id": "07b48ac2f13527406d01167ad6b652603116e551563be8094b7f92483f75479f",
+  "ledger": {
+    "engineering-20261121": {
+      "dev-A-1-A12-child-1.request.json": "c931536516f3feac5c276482f729cc68160162fff6eaabee79a143c1d9fc00d2",
+      "dev-A-1-A12-parent-1.request.json": "6865bfd808e6f77fe01eda401162bf109a724f71b976c26683cc55fbee8a386e",
+      "dev-A-1-A13-child-1.request.json": "ae4ad3fafc46638ac918b6fcc529d530c6a918e1b9f57460f144e3f7cad5abb6",
+      "dev-A-1-A13-parent-1.request.json": "623e64d6e9918dc4c696aa0d01419bcd8c09401060fabcbbff3ea3e2c945df19",
+      "dev-A-1-development-1.request.json": "bb70887803e679485fd594b89fbef9d6e0092722803f100fbba51967a66de80c",
+      "dev-A-1-proposal-1.request.json": "d3a504de6fdf91638051493454f2083bd734907635f35fd37e7e50c4faf3f914",
+      "dev-A-2-A22-child-1.request.json": "39a4f14948e09ca22ad94f91636931b33ae23111d9088bdbcfceabe48cc8e5d7",
+      "dev-A-2-A22-parent-1.request.json": "7ca314d905f177eac2a14ad866dd09c5fe17b7f2dceff3eba9c1d8221a0c3c5e",
+      "dev-A-2-A23-child-1.request.json": "27b1ff0833172c8808206b27f7f71e1afbca6c63e149bb195f6d851b18183837",
+      "dev-A-2-A23-parent-1.request.json": "4487b630a4436d4c8d7b7c85182294df3983ae44fdbe3423c7cb97d09736b9ca",
+      "dev-A-2-development-1.request.json": "15fcca3f9155da7da30e3108f1a6d672690b215308179a0f7cfcb3bb0a28f188",
+      "dev-A-2-proposal-1.request.json": "92a8c983417dd05c59267ebdb17c05a21b0631f4d98fd87b7627f8de3ec49a27",
+      "dev-A-3-A32-child-1.request.json": "9f369c80ed5bbf3e3d42a138e4bf5d6d427fbf23df893ee89937be6363c22b73",
+      "dev-A-3-A32-parent-1.request.json": "a20a5a9e847b0f5a355315df6720ac7a2ce04e0fe6bc040177376bec0f774ac5",
+      "dev-A-3-A33-child-1.request.json": "40f7792d7c79fa08525b33260dd620015a1aff49274b219e96e787cbb6191310",
+      "dev-A-3-A33-parent-1.request.json": "8b473dbe67982c651a199ce6465a79560af64818ffe56e674bdece60a44eef07",
+      "dev-A-3-development-1.request.json": "a865a7d7e18d1b7bd9ed10dc7c8147e3f8552850e59aed70fdda7e9177d6e31b",
+      "dev-A-3-proposal-1.request.json": "47a3f8da6cc86208f8c7527b2cf156b387d494aebe4ea2945cce485067ed0ff9",
+      "dev-B-1-B12-child-1.request.json": "cf753e019a48fab3bb26847bb924cce4c41f1b90fb6263d5748968b704b6caeb",
+      "dev-B-1-B12-parent-1.request.json": "ff84c8f7296a047af3549fc2322df59a72e2bc291c711f5dcfa475d5331028b5",
+      "dev-B-1-B13-child-1.request.json": "e532786b33d49074d9f57cc7f300d6e7636e6bcfaf0700e058c57b0effecae0f",
+      "dev-B-1-B13-parent-1.request.json": "85d1fcea71eb47a8db4969d61f72d45cb813e3b79ce3316a4a8a99eb06902ecb",
+      "dev-B-1-development-1.request.json": "db3cc9196de06b3823b0726c06f0c5c992198635e1f8850c1dcde551c9d1330d",
+      "dev-B-1-proposal-1.request.json": "f33db06b740a5c4d4f1f6118dcabd221686e633daa13edd0858b8c243faa3f2a",
+      "dev-B-2-B22-child-1.request.json": "a2b6a047365269a012757995bf8760fcb9f53563e0199658e74cecb399a41600",
+      "dev-B-2-B22-parent-1.request.json": "b181842289b9348d6d7f7dcdbf6e8cd6d871a310344ff71dd6fcacbfe5eff07e",
+      "dev-B-2-B23-child-1.request.json": "0db1f6f8d8b61b8199d6c357ee0e8c8249137f455c92052f459b179f0e96ae74",
+      "dev-B-2-B23-parent-1.request.json": "c9e640c0d33bfc5626304debfbf78d84284123441676f01b584dad3caa9a6fc5",
+      "dev-B-2-development-1.request.json": "187ead08d6be334d95ff855fdce7be14b531e35b50cf94308f570c6d9ad0608e",
+      "dev-B-2-proposal-1.request.json": "606b869e0e23468f791fa9877623b6cc0b0947cf0985bc5482203707d9b26250",
+      "dev-B-3-development-1.request.json": "25dee90c7097ac23983d14fd7a16ec4c7e531fcef313272ff6d3a709cff3f4e8",
+      "dev-B-3-development-2.request.json": "25dee90c7097ac23983d14fd7a16ec4c7e531fcef313272ff6d3a709cff3f4e8",
+      "dev-B-3-proposal-1.request.json": "3a7b943df84f5b1c7a56d73b5ab41dc2c5c38e7cdc8940e0c92061d9d4164651",
+      "dev-B-3-proposal-2.request.json": "3a7b943df84f5b1c7a56d73b5ab41dc2c5c38e7cdc8940e0c92061d9d4164651",
+      "dev-pilot-D01-0-1.request.json": "05d623143ad0fe24ef126ca6f062471c6b68862efafa6206723066a445e9fc2c",
+      "dev-pilot-D01-1-1.request.json": "f4bd88c424b625a2318a164457683048f8fdcda7b0b134c28130235afbfdbc79",
+      "dev-pilot-D02-0-1.request.json": "7546f073662c513cbfa54e02c869e50d23a47acfcd5f4ee134f261756ef4386a",
+      "dev-pilot-D02-1-1.request.json": "5bf6ec9e521246d8e6a08cf52728e20935d2cac77acafb13f808f981671d1a5c",
+      "dev-S-1-development-1.request.json": "0707e6fc2c0d38703d50910bd68d5926b1220f341b01b385d038254f04c934f7",
+      "dev-S-1-development-2.request.json": "0707e6fc2c0d38703d50910bd68d5926b1220f341b01b385d038254f04c934f7",
+      "dev-S-1-proposal-1.request.json": "1cda97b29ef062238a0b07083dfcf22fdf627ae00d7b13c98cc91314d67f5934",
+      "dev-S-2-development-1.request.json": "74587abb63be59264b85d9a35128ee89422b1bf5419d15ba6ce7c08935512fc2",
+      "dev-S-2-proposal-1.request.json": "16fd7ab4aff1be9e114588754a83d86b94bc56aac16425e18ff1169fd067773c",
+      "final-C4X13-A-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-B-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-base-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-S-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X14-A-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-B-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-base-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-S-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X15-A-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-B-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-base-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-S-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X16-A-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-B-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-base-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-S-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X17-A-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-B-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-base-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-S-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X18-A-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-B-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-base-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-S-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X19-A-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-B-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-base-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-S-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X20-A-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-B-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-base-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-S-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X21-A-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-B-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-base-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-S-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X22-A-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-B-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-base-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-S-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X23-A-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-B-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-base-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-S-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X24-A-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-B-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-base-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-S-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+    },
+    "pack-dev-stage2": {
+      "base-C4X01-retry.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "base-C4X01.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "base-C4X02.request.json": "864b3987ef95fcbac48929890e498426abbd516695f6dc6c90255de21e4c6624",
+      "base-C4X03.request.json": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+      "base-C4X04.request.json": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+      "base-C4X05.request.json": "0a1ad0f7638187c6d2ff95439aa735877a04e6b5d7c5927f8a5adddaddb2a7e9",
+      "base-C4X06.request.json": "8737c51d58db6e5c0bdf166530bc47cc0789216934fa9b2ca4afe67c8128186f",
+      "base-C4X07.request.json": "fcfc727722a48afbaa568bb0d63b3968d4f506f79c85f87d8009f2997d5363ed",
+      "base-C4X08.request.json": "eb9abd6b611ab7b83a7b88974d29d79badbe19b6c2b498704e5e25fe139daa03",
+      "base-C4X09.request.json": "595d8b4b17b49ba064ec30f64477a5e1b29ff9e2cddf773a3764515a7a210d98",
+      "base-C4X10.request.json": "fc389d4fe0c0b1376a9ab144021dcbc2abc42f7058cd7f3af8c40a459cccbb20",
+      "base-C4X11.request.json": "448642b0be60d3732b75908c5daf7faadf17d5edf29eda6a8f8333a311f81f58",
+      "base-C4X12.request.json": "463b7f757493733a9dcdc8029c6ba85b6c227a5fa97c92217933132bafa40995",
+      "missing-C4X01.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "round1-child-C4X03.request.json": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+      "round1-child-C4X04.request.json": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+      "round1-proposal.request.json": "b7a83cba3231aaaa62bb1475dd8b59cacce2d16e64727b4f4240e0c8971f6ea8",
+      "round2-proposal.request.json": "76bbb87620670058b02b85d7abec1712b3b958cd1e8d0cba6ea075859932f325",
+      "round3-proposal.request.json": "c0a720c2895002e01d685c841949c76a157194ca2290bdd868edf116bfe8aa4a"
+    },
+    "qual-round-20261121": {
+      "continuation-deployed.request.json": "4675e793ce0bda0d1bc50908891388ef88fcc6df6a2649d0d64fb2cf9e3d61cb",
+      "continuation-parent.request.json": "4675e793ce0bda0d1bc50908891388ef88fcc6df6a2649d0d64fb2cf9e3d61cb",
+      "development-parent.request.json": "a2120bf491b621a8bb25f8bfbda4bc728ef4f7275d668bb266cd7f955407c70e",
+      "gate1-child.request.json": "980643fbd8c8e44233dceede14d6d9d9b58ed0087b3446639404ac887dd2a272",
+      "gate1-parent.request.json": "980643fbd8c8e44233dceede14d6d9d9b58ed0087b3446639404ac887dd2a272",
+      "gate2-child.request.json": "f0f76bc76d0cc31f4dea9c3c1abf53c175bd88bc83adceec23b4259f0748b4b9",
+      "gate2-parent.request.json": "f0f76bc76d0cc31f4dea9c3c1abf53c175bd88bc83adceec23b4259f0748b4b9",
+      "proposal.request.json": "f81b3c14f3ace5593e0b3dc00ad2b0ece358ccb81cc38cc874dae89dc728ce2f"
+    },
+    "source-interface-20261122": {
+      "1.request.json": "583e787c0f965ff06786d5ac241ba40532a4260ab7345cb164fa97c9e4cce881",
+      "2.request.json": "116ac58b63e7aee0d35e1d52791b9aecb253b91c33d4ff67c4fdcccf4676c6ab"
+    },
+    "paired80-20261122": {
+      "dev-A1-g1-candidate.request.json": "ac8928ec197eaa7e0f06213da0ec6a5dfcd943f180b5cea58f33e9a5d9bd77e9",
+      "dev-A1-g1-parent.request.json": "ac8928ec197eaa7e0f06213da0ec6a5dfcd943f180b5cea58f33e9a5d9bd77e9",
+      "dev-A1-g2-candidate.request.json": "27f16f07399cc78e5230ecd07714736a5abd7389097f346f21c5684c69e0734f",
+      "dev-A1-g2-parent.request.json": "27f16f07399cc78e5230ecd07714736a5abd7389097f346f21c5684c69e0734f",
+      "dev-A1-proposal.request.json": "ff5962683a73e23203e9a2eb1441795fb02540db7f09b60d7e82a700a9267c66",
+      "dev-A1-task.request.json": "27c0fc2c23f88060f40fd4ab1dbc44b06a761310597adf2e774196ac2c141163",
+      "dev-A2-g1-candidate.request.json": "1678164b958074061c460788c7b47e23fb01f049efa4f0c3aabfa95a8ed017c7",
+      "dev-A2-g1-parent.request.json": "1678164b958074061c460788c7b47e23fb01f049efa4f0c3aabfa95a8ed017c7",
+      "dev-A2-g2-candidate.request.json": "c15ae9f46d67d01b57629d62a6f228130422f641bffe3c44834133a9a073f6a5",
+      "dev-A2-g2-parent.request.json": "c15ae9f46d67d01b57629d62a6f228130422f641bffe3c44834133a9a073f6a5",
+      "dev-A2-proposal.request.json": "a81fd34e9ce082285abda654fa70e183b92594d78f4e2f85a41032c3ae8bcaba",
+      "dev-A2-task.request.json": "a76710fcd67216bb467aa30ebbd77deacf010941f95f15c4b006995e53907081",
+      "dev-A3-g1-candidate.request.json": "1a2fa790869f29c7138d90aeea1bbe5b61febc41c124c5c62eb8c5b10574f5ea",
+      "dev-A3-g1-parent.request.json": "1a2fa790869f29c7138d90aeea1bbe5b61febc41c124c5c62eb8c5b10574f5ea",
+      "dev-A3-g2-candidate.request.json": "ec0a1f24cabb693991623dad7c693a232d064f5613dac28dd5d790594711cfa3",
+      "dev-A3-g2-parent.request.json": "ec0a1f24cabb693991623dad7c693a232d064f5613dac28dd5d790594711cfa3",
+      "dev-A3-proposal.request.json": "210963f0a1616fa0e3ba0945b387be2a7a64b4e0bf993f61a8d7c9b0b9306002",
+      "dev-A3-task.request.json": "4300beb1885581ffdb4839e7b7f3449518596add3644208aa7e34b44d1d25872",
+      "dev-B1-g1-candidate.request.json": "5746b1070eca87b29905f9be53a3c461993bc90d7493b0e83582caf87de6d523",
+      "dev-B1-g1-parent.request.json": "5746b1070eca87b29905f9be53a3c461993bc90d7493b0e83582caf87de6d523",
+      "dev-B1-g2-candidate.request.json": "be2823d913fb5ef9358c0f47c608991c21d4881af350f69d2805df6501b1af77",
+      "dev-B1-g2-parent.request.json": "be2823d913fb5ef9358c0f47c608991c21d4881af350f69d2805df6501b1af77",
+      "dev-B1-proposal.request.json": "4a616d09b5e45c8882d2d8519f84cc8d5f964cd01d5af2081e826e59f302071b",
+      "dev-B1-task.request.json": "7b6d471c2ead9072db9c00c2b2fb6311203709b083b4d4520400e5a595375246",
+      "dev-B2-g1-candidate.request.json": "f77f553297aff254fbde1c55bf5c9dbeb353c3ae712c0fd545567b1f7128c010",
+      "dev-B2-g1-parent.request.json": "f77f553297aff254fbde1c55bf5c9dbeb353c3ae712c0fd545567b1f7128c010",
+      "dev-B2-g2-candidate.request.json": "3712c390a5fcdb782dea03c10f31dc51ef7de5de79132e2ed1e37e196b448ea9",
+      "dev-B2-g2-parent.request.json": "3712c390a5fcdb782dea03c10f31dc51ef7de5de79132e2ed1e37e196b448ea9",
+      "dev-B2-proposal.request.json": "6fc6119fc61c5779b9c725b0af49fbc191418f914d6c717592e5c225375c3811",
+      "dev-B2-task.request.json": "dabe0f0a0619315d677dbdea9663ff464f68da7716211930343fe088e49b71dc",
+      "dev-B3-g1-candidate.request.json": "ef29c622e05eee6b01bf4b4cefd75c7b0a40de7a774eac443900bca5b7371745",
+      "dev-B3-g1-parent.request.json": "ef29c622e05eee6b01bf4b4cefd75c7b0a40de7a774eac443900bca5b7371745",
+      "dev-B3-g2-candidate.request.json": "9b805a88d0c459fef3b862d7a1cbafe103a1bed11d83fdc08f9fe9326653996b",
+      "dev-B3-g2-parent.request.json": "9b805a88d0c459fef3b862d7a1cbafe103a1bed11d83fdc08f9fe9326653996b",
+      "dev-B3-proposal-retry.request.json": "ff23a4d4030a23751ca4f7cfe8bd1d0c027a8c888c0bc4e3a97677d13fe09a06",
+      "dev-B3-proposal.request.json": "c2a48dd08b6efed553124a59660f9ae440fd6f482a2c1ce746eb054ea5e6b9e9",
+      "dev-B3-task.request.json": "ebf185f9b266bae565063bf410a27e75cd6d08c895649b94b2a6532a70b57667",
+      "final-01-A.request.json": "7ba88b59554715457f0662c8994222797b3539cc23a49b88d68e9ca6ff195d22",
+      "final-01-B.request.json": "7ba88b59554715457f0662c8994222797b3539cc23a49b88d68e9ca6ff195d22",
+      "final-01-base.request.json": "7ba88b59554715457f0662c8994222797b3539cc23a49b88d68e9ca6ff195d22",
+      "final-02-A.request.json": "58e615fcbf27ca4bc04e770a285e87c2039c0526e532e96f5098ae6a247177ff",
+      "final-02-B.request.json": "58e615fcbf27ca4bc04e770a285e87c2039c0526e532e96f5098ae6a247177ff",
+      "final-02-base.request.json": "58e615fcbf27ca4bc04e770a285e87c2039c0526e532e96f5098ae6a247177ff",
+      "final-03-A.request.json": "f104f165f292331ab66206fa883d07548e540c2b9a97db060ccc86388e32a933",
+      "final-03-B.request.json": "f104f165f292331ab66206fa883d07548e540c2b9a97db060ccc86388e32a933",
+      "final-03-base-retry.request.json": "f104f165f292331ab66206fa883d07548e540c2b9a97db060ccc86388e32a933",
+      "final-03-base.request.json": "f104f165f292331ab66206fa883d07548e540c2b9a97db060ccc86388e32a933",
+      "final-04-A-retry.request.json": "a1b6d415b18f326cf9f7ba9cb9686ddae94632898aa96776d5c78c76d876b6ea",
+      "final-04-A.request.json": "a1b6d415b18f326cf9f7ba9cb9686ddae94632898aa96776d5c78c76d876b6ea",
+      "final-04-B.request.json": "a1b6d415b18f326cf9f7ba9cb9686ddae94632898aa96776d5c78c76d876b6ea",
+      "final-04-base.request.json": "a1b6d415b18f326cf9f7ba9cb9686ddae94632898aa96776d5c78c76d876b6ea",
+      "final-05-A.request.json": "ed438e0f98f43ea289f85d148947a7e25ed3fb3ba56554584843e950fb5e8e87",
+      "final-05-B.request.json": "ed438e0f98f43ea289f85d148947a7e25ed3fb3ba56554584843e950fb5e8e87",
+      "final-05-base.request.json": "ed438e0f98f43ea289f85d148947a7e25ed3fb3ba56554584843e950fb5e8e87",
+      "final-06-A.request.json": "b5b064279bffa8568439b5342944967c4c3f88f859b3d4fb860ff658e7ecdac8",
+      "final-06-B.request.json": "b5b064279bffa8568439b5342944967c4c3f88f859b3d4fb860ff658e7ecdac8",
+      "final-06-base.request.json": "b5b064279bffa8568439b5342944967c4c3f88f859b3d4fb860ff658e7ecdac8",
+      "final-07-A.request.json": "c1a503c35d693cc8fdcf24a72a855b23d9077e33675a58a2d4f5b4422b506fca",
+      "final-07-B.request.json": "c1a503c35d693cc8fdcf24a72a855b23d9077e33675a58a2d4f5b4422b506fca",
+      "final-07-base.request.json": "c1a503c35d693cc8fdcf24a72a855b23d9077e33675a58a2d4f5b4422b506fca",
+      "final-08-A.request.json": "c3bec633acc24feb5773245b1c78253f2ae93802e7b0970e93c3009e5ffca721",
+      "final-08-B.request.json": "c3bec633acc24feb5773245b1c78253f2ae93802e7b0970e93c3009e5ffca721",
+      "final-08-base.request.json": "c3bec633acc24feb5773245b1c78253f2ae93802e7b0970e93c3009e5ffca721",
+      "final-09-A.request.json": "b935db2cd4c2e13e9b15e23dc0ca776aa5a74b3bb3a748f6af95f04f0e2cf978",
+      "final-09-B.request.json": "b935db2cd4c2e13e9b15e23dc0ca776aa5a74b3bb3a748f6af95f04f0e2cf978",
+      "final-09-base.request.json": "b935db2cd4c2e13e9b15e23dc0ca776aa5a74b3bb3a748f6af95f04f0e2cf978",
+      "final-10-A.request.json": "8857bcab7afac051e3c89415940afd90fda6fe82b0cbb3fc2c5103fad98426d3",
+      "final-10-B.request.json": "8857bcab7afac051e3c89415940afd90fda6fe82b0cbb3fc2c5103fad98426d3",
+      "final-10-base.request.json": "8857bcab7afac051e3c89415940afd90fda6fe82b0cbb3fc2c5103fad98426d3",
+      "final-11-A.request.json": "48ec59c80a1aa6c33812f20f9585466a1b6347682d13e36c6ef036a99745690f",
+      "final-11-B.request.json": "48ec59c80a1aa6c33812f20f9585466a1b6347682d13e36c6ef036a99745690f",
+      "final-11-base.request.json": "48ec59c80a1aa6c33812f20f9585466a1b6347682d13e36c6ef036a99745690f",
+      "final-12-A.request.json": "0073ac8af832da80a9932628fdb3e4a5c961b9f5016690357a835e8e37736dac",
+      "final-12-B.request.json": "0073ac8af832da80a9932628fdb3e4a5c961b9f5016690357a835e8e37736dac",
+      "final-12-base.request.json": "0073ac8af832da80a9932628fdb3e4a5c961b9f5016690357a835e8e37736dac"
+    }
+  },
+  "blocks": [
+    {
+      "current": {
+        "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            5
+          ],
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "capacity_L": 15.325
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,5,137,L/min\nprior,0,50,L/min\nwater,2,244,L/min\nwater,0,122,L/min\n"
+        }
+      },
+      "gates": [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,3625\ntare,731\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 2.594
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 15.575
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,139,L/min\nprior,0,50,L/min\nwater,2,248,L/min\nwater,0,124,L/min\n"
+          }
+        }
+      ],
+      "replay": {
+        "case": {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,192\nloaded,1238\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.646
+          }
+        },
+        "feedback": {
+          "policy": "07b48ac2f13527406d01167ad6b652603116e551563be8094b7f92483f75479f",
+          "artifact": {
+            "decision": "release",
+            "amount": 1.046,
+            "evidence": [
+              "balance.csv"
+            ]
+          },
+          "verdict": {
+            "passed": true,
+            "applicable": 1,
+            "error": null
+          },
+          "expressions": {},
+          "errors": [],
+          "witnesses": {
+            "amount": 1.046
+          },
+          "reference": {
+            "amount": 1.046,
+            "decision": "release",
+            "evidence": [
+              "balance.csv"
+            ]
+          },
+          "fields": {
+            "amount": true,
+            "decision": true,
+            "evidence": true
+          },
+          "success": true
+        }
+      }
+    },
+    {
+      "current": {
+        "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+        "settings": {
+          "run": "water",
+          "window_s": [
+            0,
+            5
+          ],
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "capacity_L": 17.6
+        },
+        "files": {
+          "meter.csv": "run,time_s,flow,unit\nwater,0,133,L/min\nprior,0,50,L/min\nwater,2,266,L/min\nwater,5,148,L/min\n"
+        }
+      },
+      "gates": [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,808\nloaded,3966\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 3.758
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 17.85
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,0,135,L/min\nprior,0,50,L/min\nwater,2,270,L/min\nwater,5,150,L/min\n"
+          }
+        }
+      ],
+      "replay": {
+        "case": {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,1269\ntare,199\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.77
+          }
+        },
+        "feedback": {
+          "policy": "07b48ac2f13527406d01167ad6b652603116e551563be8094b7f92483f75479f",
+          "artifact": {
+            "decision": "hold",
+            "amount": 1.07,
+            "evidence": [
+              "balance.csv"
+            ]
+          },
+          "verdict": {
+            "passed": true,
+            "applicable": 1,
+            "error": null
+          },
+          "expressions": {},
+          "errors": [],
+          "witnesses": {
+            "/amount": 1.07
+          },
+          "reference": {
+            "amount": 1.07,
+            "decision": "hold",
+            "evidence": [
+              "balance.csv"
+            ]
+          },
+          "fields": {
+            "amount": true,
+            "decision": true,
+            "evidence": true
+          },
+          "success": true
+        }
+      }
+    }
+  ],
+  "retrospective": [
+    [
+      [
+        0,
+        0
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    [
+      [
+        3,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  ],
+  "model": "deepseek-v4.1-flash",
+  "limit": 50,
+  "eval_primary": 30,
+  "dev_primary": 18,
+  "hashes": {
+    "replay50.py": "e8f4e1a0577c0b97e59747f32adb55d1ea862e9d04a28d7571d9caa2b47cebca",
+    "REPLAY_PROTOCOL.md": "2fe51d533d0a09cf05e0040d902fb6d67a385276df39f03bb99cf1d974c894b2",
+    "paired80.py": "d8fddd3160dd722c552dadfd8a3e4ebd19a84094fca0d8bc1ef2c570c711f1fb",
+    "source_rules_dev.py": "fa5ad4653c79df683c6efbd18abd0864d3bfe92295750f75ee0d2fc33d6c4250",
+    "source_view.py": "4bd23ca10dd6dec96e5b14ed49606d9d3928ee2d7d311466fb3d883d7c80f9d5",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "source_trial.py": "43d3311de4d685651850dd2b4a4ebc38fcd826e537dadda6d46f8fd87275edd5",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  },
+  "external_eval": "old weighing and new flow: first 3 per family"
+}

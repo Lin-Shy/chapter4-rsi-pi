@@ -1,0 +1,9 @@
+{
+  "role": "Companion design-version record; no frozen-plan change or execution authorization",
+  "plan_sha256": "f112ce7dba82419f2e8e38d45483090ef46544d06c63362e8786cb362a88f148",
+  "design_files_sha256": {
+    "graduation-thesis-materials/graduation-research/README.md": "a29700f979809f9f81e228a9232a8d13e6dc923e3767ac9720cccf7d0f49cee0",
+    "graduation-thesis-materials/graduation-research/OVERVIEW.md": "de5aa0a5916857ab872370465b19289752b7841596dedf67ecce46f1e050fd7a",
+    "graduation-thesis-materials/graduation-research/chapters/chapter04.md": "1ebc485543f3b9337e9074284c1f5534a3c7d05463fe9ce0aab01970c3eb7260"
+  }
+}

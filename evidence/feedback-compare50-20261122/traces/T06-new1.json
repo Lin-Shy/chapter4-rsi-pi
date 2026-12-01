@@ -1,0 +1,52 @@
+{
+  "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 16.8,
+    "max_gap_s": 5,
+    "requested_unit": "L",
+    "run": "B",
+    "window_s": [
+      0,
+      8
+    ]
+  },
+  "resolved_artifact": {
+    "decision": "release",
+    "amount": 16.8,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "evaluated_expressions": {
+    "/amount": "=trapz([138.0,84.0,186.0],[0,3,8])/60"
+  },
+  "evaluated_witnesses": {
+    "/amount": 14.7
+  },
+  "calculator_errors": [],
+  "required_field_issues": [],
+  "optional_witness_issues": [
+    "reported amount disagrees with optional witness; neither is a reference answer"
+  ],
+  "decision_analysis": {
+    "status": "ambiguous",
+    "compatible_decisions": [
+      "release",
+      "hold"
+    ],
+    "condition": "Conditional on reported amount being source-correct within tolerance.",
+    "amount_tolerance_L": 1e-08
+  },
+  "recheck_actions": [
+    {
+      "code": "resolve_threshold_from_source",
+      "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+    },
+    {
+      "code": "check_optional_witness",
+      "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+    }
+  ],
+  "internal_consistency_issues": [],
+  "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+}

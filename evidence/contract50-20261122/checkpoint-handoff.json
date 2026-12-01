@@ -1,0 +1,13 @@
+{
+  "study": "contract50-20261122",
+  "versions_sha256": "5964f3419bd9e50877a6b604182fb3ca3ec2caba943eb723c059544073e3698e",
+  "plan_sha256": "ff339c6d697af70fba351d4035f06e5c8d954ae469065106a75ef460e497d03c",
+  "arms": [
+    "parent",
+    "C1",
+    "R1",
+    "C2",
+    "R2"
+  ],
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\contract50-20261122\\contract-public"
+}

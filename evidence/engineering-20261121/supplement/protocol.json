@@ -1,0 +1,46 @@
+{
+  "source": "6ed0fac2fd5accb44113be7cf98dd4a6d9384bcfea7dd3910fc1d751c6afe19c",
+  "samples": {
+    "samples\\S11\\samples.csv": "cb94daf1c540b921b135ebf850b143756a32b1bc6cc15421b2e582f17ef6dbd1",
+    "samples\\S11\\solver.log": "551fa9723e94e31f3d9ba73c9626e1303965649c49dd58574b6898cfb82b7fad",
+    "samples\\S12\\samples.csv": "59580191428ebdbf402b6dca498465534b340ab8769550514ea4505a89019b51",
+    "samples\\S12\\solver.log": "dd527cf2ee03d59e9eb0fe30e95b02b11ebeffb3032fa0ad747789030c7576b3",
+    "samples\\S13\\samples.csv": "59341d1883c23adf90e97406656e3c9e06128a35a9a3b5f5cd324ba3bf1f8b14",
+    "samples\\S13\\solver.log": "34f71118c058175d1e5539003be12b800fa35538df4f62144a89ad5e3557c4a1",
+    "samples\\S21\\samples.csv": "f009f3728381e05073f68070e21d5f55e4cd79f34356e4aecb99342a352be15c",
+    "samples\\S21\\solver.log": "6655eb0d83059a44f2dcb93619a698809dae73af4f3f0402627e8c3fbf5e1c77",
+    "samples\\S22\\samples.csv": "c2ff0ff6fde72cc1741aee8bf0daa90759b600cfce864ca2b8d62f7e4a7cf1ce",
+    "samples\\S22\\solver.log": "6346f9ca5f207a67077dbcc189f59dba6f3e1cfad15adba49563a3b79cd3b95d",
+    "samples\\S23\\samples.csv": "8dbb65d9d896afb087bfd2351c878888a50b1d85dec2dd547f1365874fcaef18",
+    "samples\\S23\\solver.log": "ba33c37b4bb647ceddb86f3315a283386510a436aef1fc844f6f291c95d9973e"
+  },
+  "design": "After A/B development and before any blind calls or scores. Continue A from its deployed policy with individual development counterexamples; same gate. Two opportunities if at least twelve dev attempts remain before each. This follow-on is not a third independent trajectory.",
+  "final": "Original three arms keep their schedule. Seal up to twelve supplementary paired deliveries on the identical twelve instances before grading any arm. Run all twelve if at least twelve remaining final slots, allow a single retry only if future first attempts are reserved. Order after original arms is a limitation.",
+  "counterexamples": [
+    {
+      "artifact": {
+        "amount": 4
+      },
+      "witnesses": {},
+      "audit": "Correct submission; witnesses optional in the delivery contract."
+    },
+    {
+      "artifact": {
+        "amount": 15
+      },
+      "witnesses": {
+        "/amount": 20
+      },
+      "audit": "Incorrect number; independent calculation gives 20."
+    },
+    {
+      "artifact": {
+        "amount": 18
+      },
+      "witnesses": {
+        "/amount": 18
+      },
+      "audit": "Incorrect number and mutually consistent wrong witness."
+    }
+  ]
+}

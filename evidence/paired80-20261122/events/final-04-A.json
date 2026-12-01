@@ -1,0 +1,17 @@
+{
+  "policy": "c42397c82c76476d12f71d23a69ad6f7b66654f272c2a19f8837f54b0140cba1",
+  "artifact": null,
+  "verdict": {
+    "passed": false,
+    "applicable": 0,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [
+    [
+      "",
+      "missing object"
+    ]
+  ],
+  "witnesses": {}
+}

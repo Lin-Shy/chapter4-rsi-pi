@@ -1,0 +1,69 @@
+{
+  "policy": "775007a1dedbcf6e4002e5587aafa9783eb1ab4659d59a3d9e8e22c178bcd2f1",
+  "trace": {
+    "draft": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.586
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 7.886,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 7.886
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "scope": "These checks do not establish the correct volume from source data."
+    },
+    "final": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.586
+      },
+      "resolved_artifact": {
+        "decision": "hold",
+        "amount": 7.886,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 7.886
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [],
+      "scope": "These checks do not establish the correct volume from source data."
+    }
+  },
+  "artifact": {
+    "decision": "hold",
+    "amount": 7.886,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "reference": {
+    "amount": 7.886,
+    "decision": "hold",
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "fields": {
+    "amount": true,
+    "decision": true,
+    "evidence": true
+  },
+  "success": true
+}

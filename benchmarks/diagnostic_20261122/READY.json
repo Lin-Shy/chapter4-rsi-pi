@@ -1,0 +1,33 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "instances": 7,
+  "source_tables": 7,
+  "pairs": [
+    [
+      "D01",
+      "D06"
+    ],
+    [
+      "D02",
+      "D04"
+    ],
+    [
+      "D03",
+      "D05"
+    ]
+  ],
+  "reused": {
+    "D07": "qualification_20261121/Q06"
+  },
+  "new_pairs": 3,
+  "pi_adapter_target_sha256": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+  "sha256": {
+    "public/cases.json": "ced0957052d39c6d8c64d5b442239590e92c34580d5970148f50913b477376f0",
+    "public/pi_entry.py": "f64307cff3be9424f3d0d78c643d94289e156e6bd9840b5030ecf8153c08d364",
+    "qualify.py": "ad7bfb437a7718e462d8dc76c133334a3aba7599426034763d23786271116624",
+    "research/labels.json": "ba60b3d9df9c7a4ac0a1ce894a644182298ea44a1a3759c8e046bd8258bb1d04",
+    "research/reference.py": "7aeac0f5da6079ad8686fcac53ae76c9ed97573651293b6ee8776fb0ddf436b0",
+    "research/build.py": "ea4dda45b41a3f7f05c01acb1ab72897b564270a7f9da1c7418a4be5ec1e8300"
+  }
+}

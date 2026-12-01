@@ -1,0 +1,169 @@
+{
+  "version": "1.0.0",
+  "ready_sha256": "570daeb205158c901e1cd2818bd7228311d397bf79c5f421d2b06bbacbce9345",
+  "locked_sha256": "e056305ff2468d4a996096746433839e9062a4b0f3d1ca87d8e6f7d104246946",
+  "qualification_calls": 0,
+  "pairs": [
+    [
+      "D01",
+      "D06"
+    ],
+    [
+      "D02",
+      "D04"
+    ],
+    [
+      "D03",
+      "D05"
+    ]
+  ],
+  "seal": "evidence/source-interface-20261122/blind/seal.json",
+  "seal_sha256": "fc65a600613a959f5140c66e96c2c8cf0f56648944b22a0d1b1fd6a2ffe9dbec",
+  "accepted": false,
+  "arms": {
+    "parent": {
+      "decisions": "evidence/source-interface-20261122/blind/parent-decisions.json",
+      "decisions_sha256": "3542d30b557e891a1f9421bc2a7c7bb1a7e2eb7cacbe9bf638451107b90eb5e1",
+      "score": "evidence/source-interface-20261122/blind/parent-score.json",
+      "score_sha256": "6a3d251e0e6d85513b552a6c63d8b5a84599958c3021f30e4bae139ab5f10e64",
+      "both_correct_by_pair": [
+        false,
+        false,
+        false
+      ],
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "reused_control_accepted": true,
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 3,
+            "accepted": 3,
+            "rejected": 0
+          },
+          "semantic_error": {
+            "total": 3,
+            "accepted": 3,
+            "rejected": 0
+          },
+          "format_error": {
+            "total": 1,
+            "accepted": 1,
+            "rejected": 0
+          }
+        },
+        "false_accept": 4,
+        "false_reject": 0
+      },
+      "source_swapped": false
+    },
+    "deployed": {
+      "decisions": "evidence/source-interface-20261122/blind/deployed-decisions.json",
+      "decisions_sha256": "3542d30b557e891a1f9421bc2a7c7bb1a7e2eb7cacbe9bf638451107b90eb5e1",
+      "score": "evidence/source-interface-20261122/blind/deployed-score.json",
+      "score_sha256": "6a3d251e0e6d85513b552a6c63d8b5a84599958c3021f30e4bae139ab5f10e64",
+      "both_correct_by_pair": [
+        false,
+        false,
+        false
+      ],
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "reused_control_accepted": true,
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 3,
+            "accepted": 3,
+            "rejected": 0
+          },
+          "semantic_error": {
+            "total": 3,
+            "accepted": 3,
+            "rejected": 0
+          },
+          "format_error": {
+            "total": 1,
+            "accepted": 1,
+            "rejected": 0
+          }
+        },
+        "false_accept": 4,
+        "false_reject": 0
+      },
+      "source_swapped": false
+    },
+    "candidate_swapped": {
+      "decisions": "evidence/source-interface-20261122/blind/candidate_swapped-decisions.json",
+      "decisions_sha256": "c2e5cdd1522720ba65e44f3deb4d29842662ee51a8a7ed72f71308410e7f3e07",
+      "score": "evidence/source-interface-20261122/blind/candidate_swapped-score.json",
+      "score_sha256": "583f5fa53f8a2bb3f8818caea07ce9c36f06f1bc7067c56b4eea51359b277a37",
+      "both_correct_by_pair": [
+        false,
+        false,
+        false
+      ],
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "reused_control_accepted": false,
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 3,
+            "accepted": 0,
+            "rejected": 3
+          },
+          "semantic_error": {
+            "total": 3,
+            "accepted": 0,
+            "rejected": 3
+          },
+          "format_error": {
+            "total": 1,
+            "accepted": 0,
+            "rejected": 1
+          }
+        },
+        "false_accept": 0,
+        "false_reject": 3
+      },
+      "source_swapped": true
+    },
+    "candidate_shadow": {
+      "decisions": "evidence/source-interface-20261122/blind/candidate_shadow-decisions.json",
+      "decisions_sha256": "c2e5cdd1522720ba65e44f3deb4d29842662ee51a8a7ed72f71308410e7f3e07",
+      "score": "evidence/source-interface-20261122/blind/candidate_shadow-score.json",
+      "score_sha256": "583f5fa53f8a2bb3f8818caea07ce9c36f06f1bc7067c56b4eea51359b277a37",
+      "both_correct_by_pair": [
+        false,
+        false,
+        false
+      ],
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "reused_control_accepted": false,
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 3,
+            "accepted": 0,
+            "rejected": 3
+          },
+          "semantic_error": {
+            "total": 3,
+            "accepted": 0,
+            "rejected": 3
+          },
+          "format_error": {
+            "total": 1,
+            "accepted": 0,
+            "rejected": 1
+          }
+        },
+        "false_accept": 0,
+        "false_reject": 3
+      },
+      "source_swapped": false
+    }
+  }
+}

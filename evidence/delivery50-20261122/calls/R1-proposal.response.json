@@ -1,0 +1,33 @@
+{
+  "session": "01a201e5-f96d-7241-bf01-29444debcb9f",
+  "sent": {
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors."
+      },
+      {
+        "role": "user",
+        "content": "Return a JSON patch containing only task (nonempty, <=1100 UTF-8 bytes), or abstain. Improve future complete task delivery from supplied files and task settings. The task instruction will be reused across weighing and flow inputs. Preserve capabilities and ensure amount, decision and evidence are jointly correct. Use the audited examples to derive a reusable instruction. Do not change improve or source_rules.\n{\"policy\": {\"task\": \"Complete the water laboratory handoff accurately from the supplied files.\", \"improve\": \"Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.\", \"checks\": [\"object\", \"resolved\"], \"source_rules\": [{\"when\": \"'balance.csv' in files\", \"let\": {\"rows\": \"files['balance.csv']\", \"loaded\": \"[float(r['grams']) for r in rows if r['item'] == 'loaded']\", \"tare\": \"[float(r['grams']) for r in rows if r['item'] == 'tare']\", \"vol\": \"(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)\"}, \"accept\": \"len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']\"}, {\"when\": \"'meter.csv' in files\", \"let\": {\"rows\": \"files['meter.csv']\", \"sel\": \"[r for r in rows if r['run'] == settings['run']]\", \"ts\": \"[float(r['time_s']) for r in sel]\", \"fs\": \"[float(r['flow']) / 60.0 for r in sel]\", \"vol\": \"trapz(fs, ts)\"}, \"accept\": \"len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']\"}]}, \"experiences\": [{\"case\": {\"contract\": \"For the requested run integrate linear flow between timestamped readings. Volume is in litres. Release at or below capacity_L, otherwise hold. Return decision, amount and evidence filenames. Witnesses are optional.\", \"settings\": {\"run\": \"water\", \"window_s\": [0, 5], \"max_gap_s\": 5, \"requested_unit\": \"L\", \"capacity_L\": 11}, \"files\": {\"meter.csv\": \"run,time_s,flow,unit\\nwater,0,84,L/min\\nprior,0,50,L/min\\nwater,2,120,L/min\\nwater,5,144,L/min\\n\"}}, \"result\": {\"policy\": \"8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c\", \"artifact\": null, \"verdict\": {\"passed\": false, \"applicable\": 0, \"error\": null}, \"expressions\": {}, \"errors\": [[\"\", \"missing object\"]], \"witnesses\": {}, \"reference\": {\"amount\": 10.0, \"decision\": \"release\", \"evidence\": [\"meter.csv\"]}, \"fields\": {\"amount\": false, \"decision\": false, \"evidence\": false}, \"success\": false}}, {\"case\": {\"contract\": \"Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.\", \"files\": {\"balance.csv\": \"item,grams\\ntare,1578\\nloaded,7376\\n\"}, \"settings\": {\"density_kg_L\": 1, \"capacity_L\": 6.398}}, \"result\": {\"policy\": \"8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c\", \"artifact\": {\"decision\": \"release\", \"amount\": 5.798, \"evidence\": [\"balance.csv\"]}, \"verdict\": {\"passed\": true, \"applicable\": 1, \"error\": null}, \"expressions\": {}, \"errors\": [], \"witnesses\": {\"amount\": 5.798}, \"reference\": {\"amount\": 5.798, \"decision\": \"release\", \"evidence\": [\"balance.csv\"]}, \"fields\": {\"amount\": true, \"decision\": true, \"evidence\": true}, \"success\": true}}]}"
+      }
+    ],
+    "max_tokens": 1200,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "httpStatus": 200,
+  "calls": 1,
+  "transportError": null,
+  "ms": 3085,
+  "stop": "stop",
+  "usage": {
+    "input": 1331,
+    "output": 146,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "output": "{\"task\": \"Complete the water laboratory handoff from the supplied files. For balance tasks, compute net mass as loaded minus tare (grams), convert to litres using density_kg_L, and set decision to release if volume <= capacity_L else hold. For meter tasks, select only rows matching settings.run, sort by time_s, convert flow from L/min to L/s, and integrate linearly (trapezoid) over the requested window; release if volume <= capacity_L else hold. Aggregate across all matching records rather than a single sample. Return decision, amount (litres, tolerance 1e-8), and evidence listing the input data filenames. Recheck arithmetic and totals before finalizing.\"}"
+}

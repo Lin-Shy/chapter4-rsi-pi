@@ -1,0 +1,37 @@
+{
+  "D01": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D02": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D03": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D04": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D05": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D06": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  },
+  "D07": {
+    "passed": false,
+    "applicable": 1,
+    "error": "ValueError"
+  }
+}

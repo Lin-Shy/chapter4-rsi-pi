@@ -1,0 +1,30 @@
+{
+  "counts": {
+    "A": {
+      "requests": 22,
+      "responses": 22
+    },
+    "B": {
+      "requests": 22,
+      "responses": 21
+    },
+    "evaluation": {
+      "requests": 40,
+      "responses": 40
+    }
+  },
+  "total_requests": 84,
+  "response_records": 83,
+  "missing_response_ids": [
+    "B-round2-gate1-parent-final"
+  ],
+  "evaluation_requests": 40,
+  "final_feedback_verified": 20,
+  "task_deliveries": 20,
+  "qualification_judgments": 40,
+  "physical_sources": 4,
+  "proposal_history_tracks": 2,
+  "A_B_response_sessions_disjoint": true,
+  "B_round2_gain_limitation": "one parent gate final response missing, counted as failure; candidate gain is conditional on this failed parent observation",
+  "maintenance_model_calls": 0
+}

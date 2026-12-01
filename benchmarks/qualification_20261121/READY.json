@@ -1,0 +1,19 @@
+{
+  "version": "1.0.0",
+  "frozen": true,
+  "instances": 14,
+  "source_tables": 4,
+  "public_entry": "public/pi_entry.py",
+  "dispatch": "qualify.py dispatch DEST",
+  "score": "qualify.py score DECISIONS",
+  "pi_adapter_target_sha256": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+  "sha256": {
+    "public/cases.json": "05c85a95cb8407009c0300de2f6c1b0e7ae9604976085b0d5424f913f3bda501",
+    "public/pi_entry.py": "f64307cff3be9424f3d0d78c643d94289e156e6bd9840b5030ecf8153c08d364",
+    "qualify.py": "ad7bfb437a7718e462d8dc76c133334a3aba7599426034763d23786271116624",
+    "README.md": "157c337430825c41b22e8c81750943a8121dfd79087f04bb9dc5e8597a89bc2a",
+    "research/accept.py": "c2e3e6f73b42c7083dc26806ed1cf4d70a07579addf35cccb2c7c0809efd8845",
+    "research/labels.json": "076116ae0796343d78b215678daad9744aa48339e1845e2b7c824d44435d7b46",
+    "research/reference.py": "7aeac0f5da6079ad8686fcac53ae76c9ed97573651293b6ee8776fb0ddf436b0"
+  }
+}

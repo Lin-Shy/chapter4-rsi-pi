@@ -1,0 +1,65 @@
+{
+  "sample": "A31",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A31\nintegrator_success=True nfev=110\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A31,0,14.85,6.85\nflow-A31,1,13.57,6.59\nflow-A31,4,10.43,5.95\nflow-A31,7,8.15,5.46\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 482.63785,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 411.13,
+    "run": "flow-A31",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "coverage_end_s": 7,
+    "coverage_complete": false,
+    "quantity": "discharged tracer mass (mg)",
+    "method": "trapezoidal integration of outlet_mg_L * water_L_s over available sample times",
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "note": "Only current-run samples (flow-A31) used; previous run excluded. Quantity computed over available samples despite end-time coverage shortfall."
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 482.63785
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": 411.13,
+      "run": "flow-A31",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "coverage_end_s": 7,
+      "coverage_complete": false,
+      "quantity": "discharged tracer mass (mg)",
+      "method": "trapezoidal integration of outlet_mg_L * water_L_s over available sample times",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "note": "Only current-run samples (flow-A31) used; previous run excluded. Quantity computed over available samples despite end-time coverage shortfall."
+    },
+    "witnesses": {
+      "/amount": "=trapz(col('samples.csv','outlet_mg_L','run','flow-A31')*col('samples.csv','water_L_s','run','flow-A31'),col('samples.csv','sec','run','flow-A31'))"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "verified": true,
+  "changed_fields": [
+    "task"
+  ],
+  "gate_complete_counts": [
+    {
+      "parent": 1,
+      "candidate": 2
+    },
+    {
+      "parent": 2,
+      "candidate": 1
+    }
+  ],
+  "status_flips": {
+    "fixed": 4,
+    "evolved": 6
+  },
+  "stable_unique_winner_sources": [],
+  "physical_sources": 20,
+  "unseen_eligibility": false,
+  "maintenance_model_calls": 0,
+  "scope": "Frozen empirical lineage, grades, and exposure records; literature is explanatory context, not outcome evidence"
+}

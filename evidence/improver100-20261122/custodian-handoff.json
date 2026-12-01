@@ -1,0 +1,16 @@
+{
+  "versions_sha256": "baebafda1e2d49fb64718f0de3b1d562f23e3a1971d91875145945dc03310bfd",
+  "seal_sha256": "14dec1fff0cd983584259caf75c7c5edd4b54fc56b9fd2886e9ad419a494cc7f",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\improver100-20261122\\improver-results",
+  "deployed": {
+    "parent": "parent",
+    "early1": "parent",
+    "later1": "parent",
+    "early2": "parent",
+    "later2": "parent"
+  },
+  "source_variants": 8,
+  "qualification_positions": 16,
+  "qualification": "ARM-decisions.json",
+  "deliveries": "TID-ARM.json"
+}

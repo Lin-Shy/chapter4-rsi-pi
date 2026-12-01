@@ -1,0 +1,14 @@
+{
+  "study": "order50-20261122",
+  "versions_sha256": "fc739515ff052b58cb70d890bbc1bab6d60396113ea5a575fe10aa00339a342b",
+  "plan_sha256": "3f1b8ef373f9cc88452207ddcfa8413c29beed0aec3ae1688d6f65e34b498724",
+  "arms": [
+    "parent",
+    "C1",
+    "R1",
+    "C2",
+    "R2"
+  ],
+  "ready_sha256": "bdbc221ff3c3d7e3cda1734f2d1e64d64fc9813748cd52e709faaa80c8307844",
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\order50-20261122\\equivariance-public"
+}

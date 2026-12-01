@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "plan_sha256": "f112ce7dba82419f2e8e38d45483090ef46544d06c63362e8786cb362a88f148",
+  "paid_execution_authorized": false,
+  "hard_limit": 64,
+  "positions": 32,
+  "source_count": 8,
+  "independent_execution_review_sha256": "58a4fbcfca72c5375290e0b534c48b5343f6211c3b5942461834ab4918b5477e",
+  "checker_sha256": "fd24fabe1e35c20e1391f92aae741b31285174627c535f0fa35d39b61c804f65",
+  "opinion_sha256": "20781b2cabf1037dce9640bb3e3164d80a630bee893b9565e11b99fe4fc1e87c",
+  "design_binding_sha256": "61df995fce02c3ea2de1f631ef60e87a00eb2e6e018891df2894bd69f6ed3a60",
+  "pi_host_preflight_sha256": "8028a2cba27682eb101b3fef08680b10dbee3a98ef573baeaa2e39955ad4f87d",
+  "requires_separate_new_wave_authorization": true,
+  "model_calls": 0,
+  "node_processes": 0
+}

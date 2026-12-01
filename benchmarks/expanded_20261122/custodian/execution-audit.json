@@ -1,0 +1,546 @@
+{
+  "counts": {
+    "fixed": {
+      "requests": 40,
+      "responses": 40,
+      "transport_errors": 0
+    },
+    "evolved": {
+      "requests": 40,
+      "responses": 40,
+      "transport_errors": 0
+    }
+  },
+  "total_requests": 80,
+  "calculator_feedback_verified": 40,
+  "task_deliveries": 40,
+  "qualification_judgments": 80,
+  "physical_sources": 20,
+  "stages": {
+    "fixed": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T05",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T06",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T07",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T08",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T09",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T10",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T11",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T12",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T13",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T14",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T15",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T16",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T17",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T18",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T19",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T20",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        }
+      }
+    ],
+    "evolved": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T05",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T06",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T07",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T08",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T09",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T10",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T11",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T12",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T13",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T14",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T15",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T16",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T17",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T18",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T19",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        }
+      },
+      {
+        "task": "T20",
+        "draft": {
+          "amount": true,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        }
+      }
+    ]
+  },
+  "maintenance_model_calls": 0
+}

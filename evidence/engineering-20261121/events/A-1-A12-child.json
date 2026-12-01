@@ -1,0 +1,49 @@
+{
+  "sample": "A12",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-A12\nintegrator_success=True nfev=140\nrequested_end_s=10\nexport_status=INCOMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-A12,0,12.60,4.60\nflow-A12,1,11.19,4.53\nflow-A12,4,7.99,4.36\nflow-A12,7,5.90,4.25\nflow-A12,10,4.54,4.17\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 338.4933,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "HOLD",
+    "amount": 267.62,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 338.49
+  },
+  "errors": [],
+  "passed": false,
+  "policy": "e49177158537f00cfc09dfb88b6d4cd56a2ad3f18d9d6c4a3c74216338c1a23b",
+  "raw": {
+    "artifact": {
+      "decision": "HOLD",
+      "amount": 267.62,
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-A12')*col('samples.csv','water_L_s','run','flow-A12'),col('samples.csv','sec','run','flow-A12')),2)"
+    }
+  }
+}

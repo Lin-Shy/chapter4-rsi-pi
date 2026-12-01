@@ -1,0 +1,10 @@
+{
+  "versions_sha256": "e86bca1063b90544328eb3edb74d940a8c6dfbef3a417e3b75710862c15e51fd",
+  "plan_sha256": "aeac4cf93e70f8a330871de4e729352936302465cc9d8c5c2da2c7b5e8b2af3e",
+  "arms": [
+    "previous",
+    "fixed",
+    "evolved"
+  ],
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\consistent50-20261122\\consistent-public"
+}

@@ -1,0 +1,29 @@
+{
+  "raw": {
+    "source_rules": [
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "ts": "[float(r['time_s']) for r in sel]",
+          "fs": "[float(r['flow']) / 60.0 for r in sel]",
+          "vol": "trapz(fs, ts)"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+      },
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+        },
+        "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      }
+    ]
+  },
+  "issues": [],
+  "version": "82e2840ce4f8d7403b73b097b7f2490778fba5e7f1e144b80b0958efd912c0af"
+}

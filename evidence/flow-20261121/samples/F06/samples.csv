@@ -1,0 +1,7 @@
+run,sec,water_L_s,delta_K
+previous,10,15,16
+flow-F06,0,3.25,11.25
+flow-F06,1,3.21,10.50
+flow-F06,4,3.12,8.84
+flow-F06,7,3.07,7.79
+flow-F06,10,3.04,7.13

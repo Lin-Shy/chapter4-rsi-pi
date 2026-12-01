@@ -1,0 +1,82 @@
+{
+  "audit_sha256": "6a4dffc08d618b301476f6a17a05cbc290340883dd49f4b01ca60ade9f20adef",
+  "csv_sha256": "4fcb61d1250306339e4fbf43c081b207c87abea237788482d115f5e83e627c2c",
+  "independent_check_sha256": "82d168de725e275a2b4a66a80ca7679c19105aff5c4ced3cb2293942b66bf0d2",
+  "input_hashes_verified": 212,
+  "stage_feedback_replayed": 80,
+  "final_feedback_transport_verified": 40,
+  "independent_decimal_arithmetic_verified": true,
+  "final_fields_match_frozen_grades": true,
+  "physical_sources": 8,
+  "paired_executions": 40,
+  "stats": {
+    "draft_pass": 16,
+    "final_pass": 25,
+    "transitions": {
+      "pass_to_pass": 15,
+      "fail_to_fail": 14,
+      "pass_to_fail": 1,
+      "fail_to_pass": 10
+    },
+    "warning_correctness_table": {
+      "draft": {
+        "warned=False,correct=True": 13,
+        "warned=True,correct=False": 24,
+        "warned=True,correct=True": 3
+      },
+      "final": {
+        "warned=False,correct=True": 25,
+        "warned=True,correct=False": 14,
+        "warned=False,correct=False": 1
+      }
+    },
+    "warning_cleared": 14,
+    "correct_warned_drafts": [
+      {
+        "arm": "early1",
+        "source": "T07",
+        "issues": [
+          "reported amount disagrees with evaluated witness"
+        ],
+        "calculator_errors": [],
+        "final_pass": true
+      },
+      {
+        "arm": "early2",
+        "source": "T07",
+        "issues": [
+          "reported amount disagrees with evaluated witness"
+        ],
+        "calculator_errors": [],
+        "final_pass": true
+      },
+      {
+        "arm": "later2",
+        "source": "T07",
+        "issues": [
+          "reported amount disagrees with evaluated witness"
+        ],
+        "calculator_errors": [],
+        "final_pass": true
+      }
+    ],
+    "warning_cleared_and_task_repaired": 10,
+    "projection": {
+      "passed": 33,
+      "gains": 8,
+      "losses": 0
+    },
+    "final_failure_signals": {
+      "decision_conflict": 8,
+      "witness_conflict": 4,
+      "calculator_error": 2,
+      "silent": 1
+    }
+  },
+  "maintenance_model_calls": 0,
+  "vault_opened": false,
+  "frozen_grades_unchanged": true,
+  "reviewed_report_sha256": "348fd301f91623cd56de205e352353f8d586bd0c8bb70e80bfa6cf893f7f9e83",
+  "tolerance_counterexample_verified": true,
+  "counterexample_is_separate_from_40_model_pairs": true
+}

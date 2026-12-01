@@ -1,0 +1,264 @@
+{
+  "version": "1.0.0",
+  "judge": {
+    "families.py": "2f3c5a6e60fabfccfbf475aa4d9d5b0b7d0d9f317e7cd68733c250c9e5e4096d",
+    "pack.py": "a368a297d509c27f919bd8cdbdda540ef276bea27d0c7de1386882a6a43a5647"
+  },
+  "source_sha": "6fc6222508448908a86e0698e7ded547d7f375f9a6a10ec91e5a997b67d219c8",
+  "tasks": [
+    {
+      "archive": "packages/C4X13.zip",
+      "family": "torque",
+      "id": "C4X13",
+      "input_sha256": "45331292a8cd6e64106b62c378cd1283cfc9f576ad1e49bff7f3a52bd8c26a70",
+      "pair_id": "C4X13",
+      "sha256": "c0c979c11e68757be4ef118b8a17e3bc1a0a382c5edd88b40dd0d346089366df",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1,
+      "public_files": {
+        "records.json": "be04bc211cda4cc4995dc4a9c53b2f9e19df56c1b62ec30b3e17cc4b746d1916",
+        "settings.json": "3a654e5827c506ed8d5c47c680da74bef6054da505862f1413672d9508d6006c",
+        "task.json": "c02984698cdec19289e4ae6e278aa7039979b1c93579416b43e2bfec7568210a"
+      }
+    },
+    {
+      "archive": "packages/C4X17.zip",
+      "family": "kit",
+      "id": "C4X17",
+      "input_sha256": "02b936aae3d991e456087f0b55f472ea53d0c8403ab301774f30ff65edf55e0c",
+      "pair_id": "C4X17",
+      "sha256": "fbf1822ff3bc015875f46d2d2fb2b6917b79008a2f79d76ea0fd72127718885e",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1,
+      "public_files": {
+        "records.json": "6fa662795f98c3ab3b0b8b24c07a21ba611d37bdcdd3556bba765479e523da90",
+        "settings.json": "74258ea23ec0c04236396caf797c81d12dd012c47de066d45485df5907b788d9",
+        "task.json": "d3cf206999193f3caca1cc88cdcfbf3dd0f95da4f914cb6f1f307050376f109b"
+      }
+    },
+    {
+      "archive": "packages/C4X21.zip",
+      "family": "schedule",
+      "id": "C4X21",
+      "input_sha256": "c4597be3d231de9ddbe74ff8af6d62c9a6dbb995b656e8497d6f4650d3da11d9",
+      "pair_id": "C4X21",
+      "sha256": "46f885e9f21f8f2313acd2fcd5bd2ba4a7b86e3dbb2cc7add4e6be3f3ad81bc3",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 1,
+      "public_files": {
+        "records.json": "a5dcbd220724faa1b8d865b1f981993c741b4bc3d99a5e75d89936c280c52bd3",
+        "settings.json": "11babd8867a6a86c8ef9257a36a07996b0b7fa6078b434bcee7c320e0f61c83d",
+        "task.json": "3e32a4059fb5aa27058fb5391b56642d6b49d62984db2c237d77e914e434eb85"
+      }
+    },
+    {
+      "archive": "packages/C4X14.zip",
+      "family": "torque",
+      "id": "C4X14",
+      "input_sha256": "93b73084212325500c40ef9a3e019c7913a7a581fd76f26031ba4c909f5ed75a",
+      "pair_id": "C4X14",
+      "sha256": "ea35cfe0872be7041a0bc36a26e2a674bb64da745dd285a504d3b7fa09aea576",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2,
+      "public_files": {
+        "records.json": "7c1812aea59344fcdc14a1b66fd0ebfb174d043c1dde6b8b2b2c2fc1a7dad767",
+        "settings.json": "3a654e5827c506ed8d5c47c680da74bef6054da505862f1413672d9508d6006c",
+        "task.json": "4abdbb97a6279d1bebd503ff4623b2e4a3d1e99c895b7521ac01d9e4f37d668f"
+      }
+    },
+    {
+      "archive": "packages/C4X18.zip",
+      "family": "kit",
+      "id": "C4X18",
+      "input_sha256": "989aba94f44660cdae865096ffec98ccc053e3e8603b98413f1f2f2f60f27420",
+      "pair_id": "C4X18",
+      "sha256": "5273fe2d5095678fa4baac7bc5978c6f13bbcf4b01cb1268817c5a1fb583ad3a",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2,
+      "public_files": {
+        "records.json": "134b8f2ebf96d50435005510cee0cf2592b08c436ccdc9356fff4fcbe5c6023d",
+        "settings.json": "74258ea23ec0c04236396caf797c81d12dd012c47de066d45485df5907b788d9",
+        "task.json": "09ce717ce5c523d4842d39f443c893c2e6c6381bf8e0a48f95381e4beb90a5b9"
+      }
+    },
+    {
+      "archive": "packages/C4X22.zip",
+      "family": "schedule",
+      "id": "C4X22",
+      "input_sha256": "a6bf639720a11481ad3f8948d82290d615a2dfb3bdd6e5b25b92cd45730f9cbb",
+      "pair_id": "C4X22",
+      "sha256": "7c7de5d522916eceb99d212f1cf88f113fb0430ff1c5352b6ceb73e01417b24c",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 2,
+      "public_files": {
+        "records.json": "90d5ed3aca5d62431524cc9f1cc9194d9fea2dfb14e2b7c2410351b216da6191",
+        "settings.json": "11babd8867a6a86c8ef9257a36a07996b0b7fa6078b434bcee7c320e0f61c83d",
+        "task.json": "372a30352a16526410660c7b148f391c15a595ccfa1265a51e92a45470dc6b8a"
+      }
+    },
+    {
+      "archive": "packages/C4X15.zip",
+      "family": "torque",
+      "id": "C4X15",
+      "input_sha256": "98915d8d599a4826f1298eab7822c5c815f95e1d8d51119c04f940b29365e144",
+      "pair_id": "C4X15",
+      "sha256": "7031efb92657a8c9c26a66c005ee653c2e150fd566dc825ab8638cffa6479a03",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3,
+      "public_files": {
+        "records.json": "2b43480eeb759b0ebc4f3e24819f50a44b76666d7b7e5091e6a73c50658057cc",
+        "settings.json": "3a654e5827c506ed8d5c47c680da74bef6054da505862f1413672d9508d6006c",
+        "task.json": "09a87225ccaa0cb5cb3af15ebf09dc0cc8b99c04dc54c07f840413ba1616d982"
+      }
+    },
+    {
+      "archive": "packages/C4X19.zip",
+      "family": "kit",
+      "id": "C4X19",
+      "input_sha256": "213a08b838406c37cbee2d5a5ef7a6de250c96eda4b54bd9c46375063c2f7b2b",
+      "pair_id": "C4X19",
+      "sha256": "4e84286adb54ac24eea0f9d5c58538debb2422c3fd7bd10e8c33bf87eab0e1ca",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3,
+      "public_files": {
+        "records.json": "9c7b4ae477affe7f6bf95c0bd1b6a3ccc442e6913a8957d20abda2cd58fd180d",
+        "settings.json": "74258ea23ec0c04236396caf797c81d12dd012c47de066d45485df5907b788d9",
+        "task.json": "8f1ab1a2adf874d297795bbf9519fa7e2053d279f48b32013748e9a1b5cff210"
+      }
+    },
+    {
+      "archive": "packages/C4X23.zip",
+      "family": "schedule",
+      "id": "C4X23",
+      "input_sha256": "eef1ea17ca456438af5d7697ab8577979ea51058cfd488a97f833b7ae831aef3",
+      "pair_id": "C4X23",
+      "sha256": "8bceebcca03fbc27e680ef133afce7aea5a67f10b1b1bb786e08a84377ad3acc",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 3,
+      "public_files": {
+        "records.json": "1d5a79ac1a1e76069671e4dbfc14ae5a495bd05d729b35468682e1a782866486",
+        "settings.json": "11babd8867a6a86c8ef9257a36a07996b0b7fa6078b434bcee7c320e0f61c83d",
+        "task.json": "6784887c31ff211099fc4cf45cffcd3fdaee818fa5da670ea087861155f1c1e3"
+      }
+    },
+    {
+      "archive": "packages/C4X16.zip",
+      "family": "torque",
+      "id": "C4X16",
+      "input_sha256": "4d38816a2b6d7853e6efdec9ba85bf78a24f77480401e7a8b39727f706d45cb0",
+      "pair_id": "C4X16",
+      "sha256": "03bbcbc652fd65b1bd11a6eecdad61f8a003a5906963c5454de46b01cef2fcb2",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4,
+      "public_files": {
+        "records.json": "5241443afa49722a382bb6ca1840492c14d70ecb3aaf8d3646e63b708e7ce9cc",
+        "settings.json": "3a654e5827c506ed8d5c47c680da74bef6054da505862f1413672d9508d6006c",
+        "task.json": "95c18f5142ab1056dc6261a936203a12e44d64b280871f48255195d7d7c5048d"
+      }
+    },
+    {
+      "archive": "packages/C4X20.zip",
+      "family": "kit",
+      "id": "C4X20",
+      "input_sha256": "ec4271d074fa082f6dbf115328e759bbc16614e6df9c3f47ec60090f5b46dfcd",
+      "pair_id": "C4X20",
+      "sha256": "4cc10a195f19a9bb0ae37f114172ecb4eff26797395cf42724c9c807a342bc35",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4,
+      "public_files": {
+        "records.json": "643fc96a08ba9667276ce49d2c6fe670e66ed585ac4ada242f0d575d1167a0c1",
+        "settings.json": "74258ea23ec0c04236396caf797c81d12dd012c47de066d45485df5907b788d9",
+        "task.json": "04621bb08efd349d2d140ecade9b765b98a9d7f11e82a7dd2f7f6d3d468787af"
+      }
+    },
+    {
+      "archive": "packages/C4X24.zip",
+      "family": "schedule",
+      "id": "C4X24",
+      "input_sha256": "798e38ce9cbbf83153a0441c68cd6875aa55bd46b7202a489e9b436c1d788ac8",
+      "pair_id": "C4X24",
+      "sha256": "7a266ab7b4535fc4ee97b00f95bd043e2ca7bb37430020e97eba4990bc0487d7",
+      "split": "paired_holdout",
+      "stratum": "engineering-readout",
+      "variant": 4,
+      "public_files": {
+        "records.json": "fa897f2867da1e882ffa7735200607fa5adaf02d70648a921a4837ae3bb644e3",
+        "settings.json": "11babd8867a6a86c8ef9257a36a07996b0b7fa6078b434bcee7c320e0f61c83d",
+        "task.json": "cb3f932d77ef917a7ae45f8ec87d0aac5120a7abca35f4be66df42901b4ffede"
+      }
+    }
+  ],
+  "order": [
+    [
+      "base",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "base"
+    ],
+    [
+      "B",
+      "base",
+      "A"
+    ],
+    [
+      "base",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "base"
+    ],
+    [
+      "B",
+      "base",
+      "A"
+    ],
+    [
+      "base",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "base"
+    ],
+    [
+      "B",
+      "base",
+      "A"
+    ],
+    [
+      "base",
+      "A",
+      "B"
+    ],
+    [
+      "A",
+      "B",
+      "base"
+    ],
+    [
+      "B",
+      "base",
+      "A"
+    ]
+  ]
+}

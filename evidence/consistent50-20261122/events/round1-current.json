@@ -1,0 +1,83 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "trace": {
+    "draft": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 39.6
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 39.15,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 39.0
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "scope": "These checks do not establish the correct volume from source data."
+    },
+    "final": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 39.6
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 39.0,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {
+        "/amount": "=trapz([309,618,324]/60,[0,2,5])"
+      },
+      "evaluated_witnesses": {
+        "/amount": 39.0
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [],
+      "scope": "These checks do not establish the correct volume from source data."
+    }
+  },
+  "artifact": {
+    "decision": "release",
+    "amount": 39.0,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "reference": {
+    "amount": 39.0,
+    "decision": "release",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": true,
+    "decision": true,
+    "evidence": true
+  },
+  "success": true
+}

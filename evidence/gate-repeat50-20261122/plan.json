@@ -1,0 +1,20 @@
+{
+  "limit": 50,
+  "primary": 40,
+  "repetitions": 5,
+  "physical_sources": 2,
+  "source_decision_sha256": "03546145592dc1dff4fa1e9ae6e143aad0c6aa0fac9dac0d403edccd3dac8fa2",
+  "versions_sha256": "8fabcd9410e5c93896ada0943d655a2b4154310dbfd3528378d1f67418ffc4f4",
+  "cases_sha256": "3d87dbd3d34955e6377c1835ced4a9622a9c351709608adbd5f40248c401dab5",
+  "hashes": {
+    "gate_repeat.py": "5b79d3bcf662b10de9482868388f432b40d4831c09e71fb92096354e5156feca",
+    "GATE_REPEAT_PROTOCOL.md": "659239b99ddca0912d1724fc923751c9da8ef62fb5b68450ef9f48a40212f92e",
+    "execution_feedback_v3.py": "a347fa02861dbd60a1be1357767613103ed057a814eff4c8f1a4fb21b88d9a00",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "replay50.py": "e8f4e1a0577c0b97e59747f32adb55d1ea862e9d04a28d7571d9caa2b47cebca",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  }
+}

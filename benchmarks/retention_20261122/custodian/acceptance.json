@@ -1,0 +1,19 @@
+{
+  "families": {
+    "flow": {
+      "correct": 2,
+      "wrong": 2,
+      "correct_omitted": 1,
+      "wrong_consistent": 1
+    },
+    "mass": {
+      "correct": 2,
+      "wrong": 2,
+      "correct_omitted": 1,
+      "wrong_consistent": 1
+    }
+  },
+  "model_calls": 0,
+  "payload_commitment_verified": true,
+  "exposure_sources": 40
+}

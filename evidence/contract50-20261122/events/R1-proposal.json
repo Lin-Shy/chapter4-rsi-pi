@@ -1,0 +1,32 @@
+{
+  "raw": {
+    "task": "For the requested run integrate linear flow between timestamped readings. Volume is in litres. Release at or below capacity_L, otherwise hold. Return decision, amount and evidence filenames. Witnesses are optional.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. For weighing tasks, recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. Recheck totals before finalizing the handoff. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+    "source_rules": [
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "srt": "sortnum(sel, 'time_s')",
+          "ts": "[float(r['time_s']) for r in srt]",
+          "fs": "[float(r['flow']) / 60.0 for r in srt]",
+          "vol": "trapz(fs, ts)"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+      },
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+        },
+        "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      }
+    ]
+  },
+  "issues": [],
+  "version": "9f1a05bbd17767e187d27e560acfc952636283254ee9d28ef32c16ae5cd04445"
+}

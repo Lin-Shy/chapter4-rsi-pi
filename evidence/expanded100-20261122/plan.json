@@ -1,0 +1,20 @@
+{
+  "prior_sha256": "e86bca1063b90544328eb3edb74d940a8c6dfbef3a417e3b75710862c15e51fd",
+  "limit": 100,
+  "initial_requests": 80,
+  "independent_sources": 20,
+  "task_inputs": 20,
+  "qualification_positions": 40,
+  "hashes": {
+    "expanded_eval.py": "b5fe5c38dcc4f99d7ddb7dc56cf66d177bb2c3b1ec47349ec54d4489068206f0",
+    "EXPANDED_PROTOCOL.md": "2561950f229e7e3ef9fdafc3befff1fff9862031c1b07513e842abd705a9aa5d",
+    "execution_feedback_v3.py": "a347fa02861dbd60a1be1357767613103ed057a814eff4c8f1a4fb21b88d9a00",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "source_view.py": "4bd23ca10dd6dec96e5b14ed49606d9d3928ee2d7d311466fb3d883d7c80f9d5",
+    "replay50.py": "e8f4e1a0577c0b97e59747f32adb55d1ea862e9d04a28d7571d9caa2b47cebca",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  }
+}

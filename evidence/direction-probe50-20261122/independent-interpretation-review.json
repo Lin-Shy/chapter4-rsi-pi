@@ -1,0 +1,24 @@
+{
+  "approved": true,
+  "statistics_match": true,
+  "costs_match": true,
+  "source_rows_match": true,
+  "weak_relative_condition_met": true,
+  "absolute_preservation_poor": true,
+  "only_repair_not_repeated": true,
+  "no_v3_comparison_in_this_batch": true,
+  "no_agent_baseline": true,
+  "no_rsi_gain": true,
+  "stop_same_class_prompt_batches": true,
+  "no_default_upgrade": true,
+  "new_admission_not_authorized": true,
+  "files": {
+    "DIRECTION_PROBE_RESULTS.md": "9de5eb042dfede21fc32852b39571b8f405f026b71a106066f3fa7a69783215d",
+    "RSI_RETURN_CRITERIA.md": "907e4521ed3b594499eb4ffdc5b981af91ade349946aaf189dfd8955fb3fc8ee",
+    "evidence\\direction-probe50-20261122\\analysis.json": "257b9fada3ba03041bd62efceac92e2773330c0fd26bede4f1175c1f1252e8d7",
+    "evidence\\direction-probe50-20261122\\paired-sources.csv": "6f8315ac9d352f54a11d5e30db50d54bdae4dfd88f551203c7c3d6018c3ad67f",
+    "evidence\\direction-probe50-20261122\\independent-grades.json": "546aca2e92fa35c2b0a0b1952a18f02aed32009c3a8a5dcdf5dd8d6bb5ba84d8",
+    "evidence\\direction-probe50-20261122\\independent-execution-audit.json": "ec947a541fa6a73c601652f8fbf5b8fa8ae702cf95d566c3e338ffd121b9a90e"
+  },
+  "maintenance_model_calls": 0
+}

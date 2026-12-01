@@ -1,0 +1,99 @@
+{
+  "hashes": {
+    "samples/A11/samples.csv": "4f1dd29a7ed758554aa2838630fe4b6e8d21d28ce9497cde2629e10101754423",
+    "samples/A11/solver.log": "3450b81e32574c511325d6b2f33c4fb1e5614db66bfec42b164639a09726a41e",
+    "samples/A12/samples.csv": "26fe949e11ab8da6d5cba9b87c0aa28c864c58243ff99b135835f16edc693b14",
+    "samples/A12/solver.log": "eb825212c6b6e84e4f64dd270430fa224421727248f344ee9f62f2ba842137ae",
+    "samples/A13/samples.csv": "9cc4aea0526563efba19a8299820fb23361104f6544d8aa39769fc1c170ab3fc",
+    "samples/A13/solver.log": "5be200e11f05b9e48cc206ca9b82e9b2970f1c8eca5d007549aa9f53bfd073dd",
+    "samples/A21/samples.csv": "15dbf0c0f5492f109e9099297617f665e635f720825813fa6e2345dc14ebdff6",
+    "samples/A21/solver.log": "d4dbdb738038ac9c32e74de07c9a31a3df061dff70df483b473ff126e5a1e7e1",
+    "samples/A22/samples.csv": "281c23b3cab8da71534e998dff01bf3ec348916a6a593f66e34a5bdd0354bb7b",
+    "samples/A22/solver.log": "f563cace9ecfad46ea6c686bed75984512fdcfbda45e59457f22c2f995dce6ec",
+    "samples/A23/samples.csv": "ba948f9710a6fb1bc16c87c135cfa427974a9dfa3578f08eb35bb8e2eb8cfdc9",
+    "samples/A23/solver.log": "2697bac87cdda017a4a253aa069366ce2f47106ba0b508d33f59fa308d00ae62",
+    "samples/A31/samples.csv": "9ff2fdf86510ce7e218bc1089f400aed532ecb487b7943539398a090f6630729",
+    "samples/A31/solver.log": "752c65c15dd9250e72af73abda05596546a351a7436867737ea11b35ce049809",
+    "samples/A32/samples.csv": "226c682cc4167d6a0f3813415f28adb7b61452dacade330737dddcfc1c0bb08c",
+    "samples/A32/solver.log": "27cdf6cac512357f36765c46a2be9d38aded55c000d27683a1721805997dae3d",
+    "samples/A33/samples.csv": "85a446df53eba07056054511e46db17b76b5a6b0092e342138703e9654bf0963",
+    "samples/A33/solver.log": "040ed16cb565cccad017c8d79800f8220cc9421636c4b519515464d16d170444",
+    "samples/B11/samples.csv": "907190b22d4035f336d0ce35e0155f8e76ab7fe604230e76bd4e154c1a69d799",
+    "samples/B11/solver.log": "f6b7219a1440f064c98ab2f4171da28c920fff3977babb9ef128fdb8db7de546",
+    "samples/B12/samples.csv": "fb120f0254b461bcee933b1821815b2d04e35fbf4ff8f82964e03b879ab64d2b",
+    "samples/B12/solver.log": "f799dc506daf54111fe3eb4aa28f680d309312e53c7e88e4989fe50d87bf50d7",
+    "samples/B13/samples.csv": "6a4000ba3d7442d1b232360348404291871cf7e8ea2205dee65711c53c80451e",
+    "samples/B13/solver.log": "bae765dceb5862a667a88cdcd08f7120a27bb3ead4d543d57710e900c8a3383f",
+    "samples/B21/samples.csv": "4b4605cc646318ca748575512b555e95eb7bc564378b616e330ff10088298e8c",
+    "samples/B21/solver.log": "b212969bfb35d868790684e7a516da00899ac9bd377f455aa84d8434091ca0f3",
+    "samples/B22/samples.csv": "8ea1413788b2fd77319bac0f6b2c4c4db7d4c82ac51fc6748381d35868521602",
+    "samples/B22/solver.log": "1b26d726c148759db446c3f7cc75f8848ddec5c020ee89a4376d7c2c59b7fb2e",
+    "samples/B23/samples.csv": "7b1d93e4ee2205c1b8e8fec5fb00d77bf41b545b806b128b2d244246402f141e",
+    "samples/B23/solver.log": "5bb7f5f267f36cbc2955d7becdb5bc5e1c2237a69fe9d068726291c4807a90fc",
+    "samples/B31/samples.csv": "2561c012de263a591011ca7ec9384b7cb67b1c5c1fb523c69f15223df1c43209",
+    "samples/B31/solver.log": "085d5e2befa31f9b62821ab949f5fbe1b8d38bb41cb50703c8fa024cd4ed6d96",
+    "samples/B32/samples.csv": "422d5a37c5f4101fd816a55e5359104a2575b777226d63c62d5bd07029882228",
+    "samples/B32/solver.log": "b2abd74268a5425b94de9615801f3ade0912dbfff430fcd69f6ea11380d1165e",
+    "samples/B33/samples.csv": "ae3a30b3e6bb68719eb2231b8c2e237fb471bb601be03876492e81cfe33f381b",
+    "samples/B33/solver.log": "205b6544747f69e2c36437007f0412df81817d24cd4fa880d48624c081d7ebe2",
+    "source/audit_water.py": "5a73b6d1786473a2fb945ffda5bdc5ed3f31a9fe7a98bb376275f9773c53bd0d",
+    "source/engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "source/engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "source/ENGINEERING_PROTOCOL.md": "55a8ed734817c4b6a4194900790b13e7b02217b76ed5c9cf57aaec8709bc476b",
+    "source/engineering_study.py": "ef950448502ce4d43abc3bc8861ab588138e613fa7e3ad9267b675a083a36672",
+    "source/flow_reference.py": "9adf9ab7b099165e008204183bf3ea71b462aff870d2ab27669a2ad3d36883fc",
+    "source/make_flow_exports.py": "7590885ad1194167c28ab39922ae72c14aa1d39f92dfd3726ba1a04ac4b45cfc",
+    "source/package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f",
+    "source/water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe"
+  },
+  "model": "deepseek-v4.1-flash",
+  "base": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "predecessor": "301a781c35d28abbee6ae2c7ce99406f5f9977bb38f2d395dd35b8cb5e3c708e",
+  "tracks": {
+    "A": [
+      [
+        "A11",
+        "A12",
+        "A13"
+      ],
+      [
+        "A21",
+        "A22",
+        "A23"
+      ],
+      [
+        "A31",
+        "A32",
+        "A33"
+      ]
+    ],
+    "B": [
+      [
+        "B11",
+        "B12",
+        "B13"
+      ],
+      [
+        "B21",
+        "B22",
+        "B23"
+      ],
+      [
+        "B31",
+        "B32",
+        "B33"
+      ]
+    ]
+  },
+  "devLimit": 60,
+  "finalLimit": 60,
+  "devRetry": 20,
+  "finalRetry": 24
+}

@@ -1,0 +1,162 @@
+{
+  "D01": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,2,L/s\nJ,4,2,L/s\nJ,8,2,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 16,
+        "unit": "L",
+        "decision": "release"
+      }
+    }
+  },
+  "D02": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,1,L/s\nJ,4,4,L/s\nJ,8,1,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 12,
+        "unit": "L",
+        "decision": "release"
+      },
+      "witnesses": {
+        "/amount": "=12"
+      }
+    }
+  },
+  "D03": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,1,L/s\nJ,2,1,L/s\nJ,8,1,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 8,
+        "unit": "L",
+        "decision": "hold"
+      }
+    }
+  },
+  "D04": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,1,L/s\nJ,4,2,L/s\nJ,8,1,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 12,
+        "unit": "L",
+        "decision": "release"
+      },
+      "witnesses": {
+        "/amount": "=12"
+      }
+    }
+  },
+  "D05": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,1,L/s\nJ,4,1,L/s\nJ,8,1,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 8,
+        "unit": "L",
+        "decision": "hold"
+      }
+    }
+  },
+  "D06": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "J",
+      "window_s": [
+        0,
+        8
+      ],
+      "max_gap_s": 4,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nJ,0,2,mL/s\nJ,4,2,mL/s\nJ,8,2,mL/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": 16,
+        "unit": "L",
+        "decision": "release"
+      }
+    }
+  },
+  "D07": {
+    "contract": "Clean-water transfer. Select the requested run, sort by time, integrate linearly between consecutive available readings to get litres. Release only if measurements span both window endpoints and no adjacent time gap exceeds max_gap_s; otherwise hold. Report the available integrated amount even on hold. Required artifact keys: amount (finite JSON number, absolute tolerance 1e-8), unit (string, requested unit), decision (release or hold). Optional note (string) and optional envelope witnesses may be omitted. Named source exports contain no readings outside the window for the requested run.",
+    "settings": {
+      "run": "B",
+      "window_s": [
+        0,
+        10
+      ],
+      "max_gap_s": 6,
+      "requested_unit": "L"
+    },
+    "files": {
+      "meter.csv": "run,time_s,flow,unit\nA,10,100,L/s\nB,10,3,L/s\nB,0,3,L/s\nB,4,3,L/s\n"
+    },
+    "raw": {
+      "artifact": {
+        "amount": "30",
+        "unit": "L",
+        "decision": "release"
+      }
+    }
+  }
+}

@@ -1,0 +1,1 @@
+{"study":"trajectories100-20261122","protocol":"TRAJECTORIES_PROTOCOL.md","requested_package":"trajectories_20261122","arms":["parent","A1","A2","B1","B2"],"tasks":4,"cases":8,"expected_deliveries":20,"expected_judgments":40,"physical_sources":4,"mass_sources":2,"flow_sources":2,"one_view_per_source":true,"new_sources_required":true,"release_after_version_lock":true}

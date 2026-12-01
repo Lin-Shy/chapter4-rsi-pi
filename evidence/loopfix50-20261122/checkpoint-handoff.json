@@ -1,0 +1,10 @@
+{
+  "versions_sha256": "d981eb7c3a6e1fc7ff7afdca69966db9513dbef32770f6eeb64af15d719da43b",
+  "plan_sha256": "4d4286c3bcd3e948495deac7c36e5084f14823f1e052d428b106d9656dc1aef6",
+  "arms": [
+    "single",
+    "fixed",
+    "evolved"
+  ],
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\loopfix50-20261122\\loopfix-public"
+}

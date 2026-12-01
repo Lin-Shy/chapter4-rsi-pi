@@ -1,0 +1,7 @@
+{
+  "decision": "hold",
+  "amount": 25.8,
+  "evidence": [
+    "meter.csv"
+  ]
+}

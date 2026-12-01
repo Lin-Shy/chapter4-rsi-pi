@@ -1,0 +1,18 @@
+{
+  "passed": false,
+  "resume_manifest_sha256": "9070af02b54d68cbd88081da054e9a95792da5767cce367b11d2ba2972b34859",
+  "injection_report_sha256": "09c83463e9aa3e6599d6d52fc3015bfbbf27f01df081d7b772453017a1204464",
+  "test_source_sha256": "8a6243086d9d79c2958b0bcee9625d4edf610cf927cd2c0463f4e2727607c75a",
+  "guard_sha256": "35696fd7b0c3e2dd301f138f8f0319d0f62b2167728fae9f66cb1581afac7ac6",
+  "bindings_verified": true,
+  "tests_passed": 11,
+  "tests_total": 13,
+  "blocking_findings": [
+    "VirtualAlloc stderr does not latch STOP or block next dispatch",
+    "Nonempty transportError is not checked directly (defensive inconsistent-response injection)"
+  ],
+  "paid_execution_authorized": false,
+  "model_calls": 0,
+  "node_processes": 0,
+  "local_solver_calls": 0
+}

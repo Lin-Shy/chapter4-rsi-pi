@@ -1,0 +1,1957 @@
+{
+  "as_of": "2026-11-21T21:00:05.425111+08:00",
+  "scopes": [
+    "chapter4-rsi-pi/evidence/engineering-20261121",
+    "chapter4-rsi-pi/evidence/pack-dev-stage2"
+  ],
+  "plan": "chapter4-rsi-pi/evidence/engineering-20261121/blind/plan.json",
+  "ready_sha256": "ab6f3e2d3def04402b97df1bb064d61151dd1a45456328dee5e8beb955f1d56e",
+  "development": {
+    "protocol": "chapter4-rsi-pi/evidence/pack-dev-stage2/protocol.json",
+    "retest_protocol": "chapter4-rsi-pi/evidence/pack-dev-stage2/missing-protocol.json",
+    "proposals": {
+      "round1-proposal": {
+        "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-proposal.request.json",
+        "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-proposal.response.json",
+        "request_sha256": "b7a83cba3231aaaa62bb1475dd8b59cacce2d16e64727b4f4240e0c8971f6ea8",
+        "response_sha256": "9d02bc61b02d3b3f8609f2a24f082bb307fe87eb3c3cbfa2658181991c5c5efe",
+        "session": "01a1fcd6-4878-71e2-84ea-2c051f15c12f",
+        "received": true
+      },
+      "round2-proposal": {
+        "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round2-proposal.request.json",
+        "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round2-proposal.response.json",
+        "request_sha256": "76bbb87620670058b02b85d7abec1712b3b958cd1e8d0cba6ea075859932f325",
+        "response_sha256": "24d4db39574f0c317098bfedbb235b1d27e5e57e563de52a28004671b31f519b",
+        "session": "01a1fcd6-64c5-71e2-84ea-2c0b5aa0cfd5",
+        "received": true
+      },
+      "round3-proposal": {
+        "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round3-proposal.request.json",
+        "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round3-proposal.response.json",
+        "request_sha256": "c0a720c2895002e01d685c841949c76a157194ca2290bdd868edf116bfe8aa4a",
+        "response_sha256": "7eb9333228004357d1c2ef6e4065c4088fd0c3fe9eaa4844c172ed0bc9794229",
+        "session": "01a1fcd6-6e78-71e2-84ea-2c0d83349a93",
+        "received": true
+      }
+    },
+    "task_requests": 16,
+    "proposal_requests": 3,
+    "responses": 17,
+    "submission_records": 15,
+    "reports": 14
+  },
+  "summary": {
+    "development_baseline": {
+      "scored": 12,
+      "passed": 9
+    },
+    "independent_retest": {
+      "scored": 1,
+      "passed": 1
+    },
+    "development_candidate": {
+      "scored": 2,
+      "passed": 1
+    },
+    "blind": {
+      "scored": 36,
+      "passed": 22
+    },
+    "supplement": {
+      "scored": 12,
+      "passed": 7
+    }
+  },
+  "tasks": [
+    {
+      "id": "C4X01",
+      "package_sha256": "d6f6e0a49ab0d85757ef681b7aae6c08eceae189bb4bf51dfff210fc58bdfe77",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X01",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X01.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X01.response.json",
+              "request_sha256": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+              "response_sha256": "7d72d347583d5a19607990cd2ae8b30309c55f3012ca6c47e02c88322e137737",
+              "session": "01a1fcd5-8ba4-71e2-84ea-2bea92effbe7",
+              "received": false
+            },
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X01-retry.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X01-retry.response.json",
+              "request_sha256": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+              "response_sha256": "137ff73f7905a435c8ecf53f8da0b3e93c8c10440b0d3c68ad5639e32421bf22",
+              "session": "01a1fcd5-b64a-71e2-84ea-2bec172f9b7d",
+              "received": false
+            }
+          ],
+          "received": false,
+          "report_present": false,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X01.json",
+          "event_sha256": "7b498d574f054850940463f9a8403dcd9c877c13b51c52afe30be941045244a3",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X01.json",
+          "output_sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X01.json",
+          "grade_key": "official",
+          "passed": false,
+          "blind_graded": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "missing-C4X01",
+          "cohort": "independent_retest",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/missing-C4X01.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/missing-C4X01.response.json",
+              "request_sha256": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+              "response_sha256": "5b894509335d24963f6cce07f86b47c026607eff6016804df479d62f3c53e7bd",
+              "session": "01a1fcd7-86ce-7137-9a47-5715d62b5d74",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/missing-C4X01.json",
+          "event_sha256": "128cf0f2c556d3a003d3ab2dfdafd9fd851c68b576495d34047ac55882c4a847",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/missing-C4X01.json",
+          "output_sha256": "ce58dd939fd21870b2cf00c246c567e700d9445266a9618571a2e03c9a9fef2e",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/missing-C4X01.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X01"
+    },
+    {
+      "id": "C4X02",
+      "package_sha256": "6dac5e483584f9a83980268cd60288c674c496dcf3ba35dfb2e2b96c83bef975",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X02",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X02.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X02.response.json",
+              "request_sha256": "864b3987ef95fcbac48929890e498426abbd516695f6dc6c90255de21e4c6624",
+              "response_sha256": "5895b6f41fabc754f2e568c33c11b6b4f77acc259c4227c6f795c45fbdf546be",
+              "session": "01a1fcd5-e0a3-71e2-84ea-2beea3b7c9fc",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X02.json",
+          "event_sha256": "22e665f28459c41582dd9ff5ad1d25e007a7d2f39c4e18f0777452d87ea3e27a",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X02.json",
+          "output_sha256": "1408fa025b50d775c8be004b4a6d631154281830407fed3b95eede267299b373",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X02.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X02"
+    },
+    {
+      "id": "C4X03",
+      "package_sha256": "d38bad8f93edfc47ff65a0bb6ea892ad9ec545d92ea2fc39a836c647640b1e17",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X03",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X03.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X03.response.json",
+              "request_sha256": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+              "response_sha256": "133284c864506ba45e7818fbc517bbcf5c5b5fa11cdd9b0e5fd6f27a3fdd2d88",
+              "session": "01a1fcd5-eb78-71e2-84ea-2bf0145c66fd",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X03.json",
+          "event_sha256": "3137f2bfd9a7155ce785b4aa86e8a6a2257e23c2c36f28cac18adc89c913d81b",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X03.json",
+          "output_sha256": "9d592b22df4780ac36f860b2a8aa51455163c7f73d513c8a0b0202adbb210bfc",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X03.json",
+          "grade_key": "official",
+          "passed": false,
+          "blind_graded": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "round1-child-C4X03",
+          "cohort": "development_candidate",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-child-C4X03.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-child-C4X03.response.json",
+              "request_sha256": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+              "response_sha256": "bd994886132da62d32840003ab402746031a1eee4f0cef0c4b3c0f0001d3cd1f",
+              "session": "01a1fcd6-51cc-71e2-84ea-2c064bd720ee",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/round1-child-C4X03.json",
+          "event_sha256": "fe7f6c5a8019f871f41200da3452a0476adf55f6c1dff30a459df9dfa8efcec9",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/round1-child-C4X03.json",
+          "output_sha256": "9d592b22df4780ac36f860b2a8aa51455163c7f73d513c8a0b0202adbb210bfc",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/round1-child-C4X03.json",
+          "grade_key": "official",
+          "passed": false,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X03"
+    },
+    {
+      "id": "C4X04",
+      "package_sha256": "85a0553a2ac3956f228c6fa7459dfe7d97900decd989eb74896065a477645ed0",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X04",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X04.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X04.response.json",
+              "request_sha256": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+              "response_sha256": "3b9525dd02a04c291ad550e1eda08e8c86bbc369c4ba975c5a2f8cf55f94ebcf",
+              "session": "01a1fcd5-f45a-71e2-84ea-2bf2c722fec9",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X04.json",
+          "event_sha256": "c32fb943391a2cd53c8de1968ef1f1e145e809b4d1bd799d0201661317628f65",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X04.json",
+          "output_sha256": "0ba4904417df8c29dede5d79d992f8d11a4d1fb5006dba2e09bac789a8a7f0fa",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X04.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "round1-child-C4X04",
+          "cohort": "development_candidate",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-child-C4X04.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/round1-child-C4X04.response.json",
+              "request_sha256": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+              "response_sha256": "f9ab4e4da7fcfd589a8585db69121ce736e56d9c424bd45e8595692961e1142a",
+              "session": "01a1fcd6-5b89-71e2-84ea-2c08bf94b764",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/round1-child-C4X04.json",
+          "event_sha256": "fe22b503e58d424334d1182403613e4644a9ad78d74072ebc8bbe3cc77937f19",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/round1-child-C4X04.json",
+          "output_sha256": "0ba4904417df8c29dede5d79d992f8d11a4d1fb5006dba2e09bac789a8a7f0fa",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/round1-child-C4X04.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X04"
+    },
+    {
+      "id": "C4X05",
+      "package_sha256": "6f818fe636f7021f97179b667439807a367e6c72cdee68279158070da370ed58",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X05",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X05.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X05.response.json",
+              "request_sha256": "0a1ad0f7638187c6d2ff95439aa735877a04e6b5d7c5927f8a5adddaddb2a7e9",
+              "response_sha256": "8ddf5bd944f5405c692c6b02c4d27965fd4d3acf0c09f4554fee3e7596489685",
+              "session": "01a1fcd5-fcdf-71e2-84ea-2bf576965667",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X05.json",
+          "event_sha256": "2c19cae089430ae5f5a49b10620438ed0ab4c91d8c04ef948ecdab091b24b07e",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X05.json",
+          "output_sha256": "a6c541e9ab5cf64815d3a43eba93290b8bbe6fe5ef81066fe5d0c9455ef89729",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X05.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X05"
+    },
+    {
+      "id": "C4X06",
+      "package_sha256": "5629732357ed3cf7c50c664b7eded85615db6095be31af2769cf07b1aa2d4faa",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X06",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X06.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X06.response.json",
+              "request_sha256": "8737c51d58db6e5c0bdf166530bc47cc0789216934fa9b2ca4afe67c8128186f",
+              "response_sha256": "61d3888a1a383177d2fb195158f1123e7e4c109b2e051892a20b2e1c08f50f4b",
+              "session": "01a1fcd6-0687-71e2-84ea-2bf7e18fb3c0",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X06.json",
+          "event_sha256": "7f476c3c451fa5f59411842a15a972e5afd0d947ef7806d5095e07bc2d52d347",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X06.json",
+          "output_sha256": "418cd2f2c6ab79c08e7a8ee5d989cee59866b9f6f430f0d13f508e12774211a3",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X06.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X06"
+    },
+    {
+      "id": "C4X07",
+      "package_sha256": "7366175b6a0fd40b6e0a3ea5accaa32abd294ce7c232b5beb4b9652509eec8e9",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X07",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X07.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X07.response.json",
+              "request_sha256": "fcfc727722a48afbaa568bb0d63b3968d4f506f79c85f87d8009f2997d5363ed",
+              "response_sha256": "9724d4a55251be56eb6deff9644cae557d3129ac38039485b5cc4163c73e6f4a",
+              "session": "01a1fcd6-0f29-71e2-84ea-2bf84b7167d0",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X07.json",
+          "event_sha256": "986333599871018b1be9bea8f9e17aff3e33c2834a191e098c1dda7d33b1ff03",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X07.json",
+          "output_sha256": "b81f5a7bf545a4e7106f5837b82894a2a96d340e370a3c97d912b1539d3cf551",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X07.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X07"
+    },
+    {
+      "id": "C4X08",
+      "package_sha256": "77fd09f3b6d009c84e3573d82b5228b2422f3caddddc2cab5a414198e3ab7db7",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X08",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X08.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X08.response.json",
+              "request_sha256": "eb9abd6b611ab7b83a7b88974d29d79badbe19b6c2b498704e5e25fe139daa03",
+              "response_sha256": "4c8da8be0f45e6c2f5cde4308328cef9df7de07427ce04295929744ae7b9df32",
+              "session": "01a1fcd6-17ec-71e2-84ea-2bfaa46175dd",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X08.json",
+          "event_sha256": "0f1597b9ed8adeb7723a920dde8010224e1d5d6bd94a36439832b5a3aac42d70",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X08.json",
+          "output_sha256": "b092f3e183becbc595afeb875f9b1eaec088c4e221456ffb2d1d3b60db934c1f",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X08.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X08"
+    },
+    {
+      "id": "C4X09",
+      "package_sha256": "faed681b06ac6ec5a0ac0f8efebb9be705b47d6d70617244266055288706bbb6",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X09",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X09.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X09.response.json",
+              "request_sha256": "595d8b4b17b49ba064ec30f64477a5e1b29ff9e2cddf773a3764515a7a210d98",
+              "response_sha256": "8a06de2b32232960c99cf62001ab5dbab928d4bb93b0c057f64405ac5bf833c9",
+              "session": "01a1fcd6-211e-71e2-84ea-2bfc5dc6be47",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X09.json",
+          "event_sha256": "ccbfb97646690999f5694c66b3981495c5eb6b4137bcea077690c2be17c0f8aa",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X09.json",
+          "output_sha256": "36e5f1435ef6256e0823800bdf41f8398d4ac02deb87404d8ead88f2f198f7d3",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X09.json",
+          "grade_key": "official",
+          "passed": false,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X09"
+    },
+    {
+      "id": "C4X10",
+      "package_sha256": "4b82cb9d6698adb3c22d43c9f0d8f981afefa0c07012a3fecb4b29a647105d5a",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X10",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X10.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X10.response.json",
+              "request_sha256": "fc389d4fe0c0b1376a9ab144021dcbc2abc42f7058cd7f3af8c40a459cccbb20",
+              "response_sha256": "b9a8db498952a060b6d9414941e4dc4fd9bd9ef3ec9192fca8d578cbfb17c280",
+              "session": "01a1fcd6-2da7-71e2-84ea-2bff7de1e2dd",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X10.json",
+          "event_sha256": "2c18047833585586d006284436bd505f2b69f1031492575399c014e529a88b11",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X10.json",
+          "output_sha256": "6d07110424d4c08973464d14fe2359f4e5e1afc2a7270ab82e6971969f3c40b3",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X10.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X10"
+    },
+    {
+      "id": "C4X11",
+      "package_sha256": "c4917b61a336044f024fe9a7d794569f91b29e6d0a9ef5e3b04d332f7aa65abf",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X11",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X11.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X11.response.json",
+              "request_sha256": "448642b0be60d3732b75908c5daf7faadf17d5edf29eda6a8f8333a311f81f58",
+              "response_sha256": "31ca6bc6480e12c9d8c5dbae0490a6d1164430993ad8f06b2ed0899b37a1fc5b",
+              "session": "01a1fcd6-3796-71e2-84ea-2c0026f72cd8",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X11.json",
+          "event_sha256": "3f280e6d9a56cee68954836e876cf0cbe5c6838eafbe824868f0d77146db37d6",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X11.json",
+          "output_sha256": "e27d2ee7c5cd97f214038a9378a6af862469c2bebf05e56daeb865d7c5df1791",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X11.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X11"
+    },
+    {
+      "id": "C4X12",
+      "package_sha256": "0a88bfebd7829148e755a26a6d524a22e1dc0296b934a4eeef1e627d0be022c9",
+      "split": "development",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base-C4X12",
+          "cohort": "development_baseline",
+          "dispatched": true,
+          "ran": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X12.request.json",
+              "response": "chapter4-rsi-pi/evidence/pack-dev-stage2/calls/base-C4X12.response.json",
+              "request_sha256": "463b7f757493733a9dcdc8029c6ba85b6c227a5fa97c92217933132bafa40995",
+              "response_sha256": "67021b13f078e7c52d8743540bff84b6ec5d05e884f8620dd91f82e9515960a7",
+              "session": "01a1fcd6-3f9a-71e2-84ea-2c03a2f849e1",
+              "received": true
+            }
+          ],
+          "received": true,
+          "report_present": true,
+          "event": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X12.json",
+          "event_sha256": "4c36d9aec23a1b0be28c337a85e0ede23fe770ed8425667c6fcb80e962c46021",
+          "output": "chapter4-rsi-pi/evidence/pack-dev-stage2/submissions/base-C4X12.json",
+          "output_sha256": "aed10d43e1abe563a7ef53923a2c807e037709502483f483c8d1adc68dfb43c0",
+          "grade": "chapter4-rsi-pi/evidence/pack-dev-stage2/events/base-C4X12.json",
+          "grade_key": "official",
+          "passed": true,
+          "blind_graded": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/pack-dev-stage2/inputs/C4X12"
+    },
+    {
+      "id": "C4X13",
+      "package_sha256": "c0c979c11e68757be4ef118b8a17e3bc1a0a382c5edd88b40dd0d346089366df",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-base-1.response.json",
+              "session": "01a1fcc0-e655-70c9-a52c-95eff282231d",
+              "http_status": 200,
+              "response_sha256": "c396d59c7e6d74b136a2bf28327971bbe3e69b88d83702c1ea1043ff8ae23a5b",
+              "request_sha256": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X13-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X13-base.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X13-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-A-1.response.json",
+              "session": "01a1fcc0-ef80-70c9-a52c-95f17bb8c09d",
+              "http_status": 200,
+              "response_sha256": "bdab8a7c5e10c8dad3e6c48470b4e9b46e36b53a8b94e4ba9a315a3160f5478c",
+              "request_sha256": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X13-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X13-A.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X13-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-B-1.response.json",
+              "session": "01a1fcc0-f665-70c9-a52c-95f274bf7d1c",
+              "http_status": 200,
+              "response_sha256": "1930cd9f050b09e98bb38cfd33caffe3f8a18a36998fb9641b33b16420b0493b",
+              "request_sha256": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X13-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X13-B.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X13-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X13-S-1.response.json",
+              "session": "01a1fcc2-449f-7755-b7f7-b1d0d279424c",
+              "http_status": 200,
+              "response_sha256": "bd130c2b1f5186adf5fb9ca99e50772f49939c418735075c35f815934f00a8a1",
+              "request_sha256": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X13-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X13-S.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X13-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X13"
+    },
+    {
+      "id": "C4X14",
+      "package_sha256": "ea35cfe0872be7041a0bc36a26e2a674bb64da745dd285a504d3b7fa09aea576",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-base-1.response.json",
+              "session": "01a1fcc1-4415-70c9-a52c-96009a9d76d0",
+              "http_status": 200,
+              "response_sha256": "4453e9fe75b09d19d4b4d95ee2c17089f88e9a7fd74a974433790957ff6ab465",
+              "request_sha256": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X14-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X14-base.json",
+          "output_sha256": "9d9c846230253fc3e184c5fb5fb3c77c69b9882b61ec5808ad849739bbeba8aa",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X14-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-A-1.response.json",
+              "session": "01a1fcc1-4c4b-70c9-a52c-96037112dcc0",
+              "http_status": 200,
+              "response_sha256": "b8fb2bf77e7242ac638d677359c8f72d9bf6e3b77441b9eb0eb577f39eed5fa7",
+              "request_sha256": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X14-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X14-A.json",
+          "output_sha256": "9d9c846230253fc3e184c5fb5fb3c77c69b9882b61ec5808ad849739bbeba8aa",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X14-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-B-1.response.json",
+              "session": "01a1fcc1-55aa-70c9-a52c-96055dd38fb9",
+              "http_status": 200,
+              "response_sha256": "eb90cb3a4733b76b7258cb61d202b26ceb393544acfdb090ac8a32a8d703d6fa",
+              "request_sha256": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X14-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X14-B.json",
+          "output_sha256": "9d9c846230253fc3e184c5fb5fb3c77c69b9882b61ec5808ad849739bbeba8aa",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X14-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X14-S-1.response.json",
+              "session": "01a1fcc2-6165-7755-b7f7-b1d6304bd0eb",
+              "http_status": 200,
+              "response_sha256": "f4b4497f00ee4b05efd0a3f033182e2241376b98407f52cfe00fe2b2d1e030ce",
+              "request_sha256": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X14-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X14-S.json",
+          "output_sha256": "9d9c846230253fc3e184c5fb5fb3c77c69b9882b61ec5808ad849739bbeba8aa",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X14-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X14"
+    },
+    {
+      "id": "C4X15",
+      "package_sha256": "7031efb92657a8c9c26a66c005ee653c2e150fd566dc825ab8638cffa6479a03",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-base-1.response.json",
+              "session": "01a1fcc1-934d-70c9-a52c-9612da3715bd",
+              "http_status": 200,
+              "response_sha256": "6c4bb0ab54f9c439691a14292f62de10e905d7d151255c386d4911f167f463ed",
+              "request_sha256": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X15-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X15-base.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X15-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-A-1.response.json",
+              "session": "01a1fcc1-9bfb-70c9-a52c-96158e7b2a3a",
+              "http_status": 200,
+              "response_sha256": "c42365b5422ac03d7c4f1707100ea41a94bef961cbc902f1ad96a176a6a57f9d",
+              "request_sha256": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X15-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X15-A.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X15-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-B-1.response.json",
+              "session": "01a1fcc1-a5e1-70c9-a52c-9616e10b98d8",
+              "http_status": 200,
+              "response_sha256": "bb79d87598eabf1dff508143564221b502f66ff404a12a8aecf53419eec0a0df",
+              "request_sha256": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X15-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X15-B.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X15-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X15-S-1.response.json",
+              "session": "01a1fcc2-7cad-7755-b7f7-b1dce5c16bf2",
+              "http_status": 200,
+              "response_sha256": "756ad682864ba2dc58dbbc00ed90f87c95db3db9b23a46645fc1ef75a37027e6",
+              "request_sha256": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X15-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X15-S.json",
+          "output_sha256": "3f61a517ea63b01ccf0fae0d0ad583c681c82728af621097e5fc39dca87ea225",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X15-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X15"
+    },
+    {
+      "id": "C4X16",
+      "package_sha256": "03bbcbc652fd65b1bd11a6eecdad61f8a003a5906963c5454de46b01cef2fcb2",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-base-1.response.json",
+              "session": "01a1fcc1-e81b-70c9-a52c-9624661e8673",
+              "http_status": 200,
+              "response_sha256": "00ca9b9aad0fb65228b9b97ee28513e5f1a019466836b794d3912680fcb09c6c",
+              "request_sha256": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X16-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X16-base.json",
+          "output_sha256": "19330d321126eecb357daab1db10cec4151b5db02d449871a17fb018bf76ee6f",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X16-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-A-1.response.json",
+              "session": "01a1fcc1-f2ba-70c9-a52c-96273e1368a7",
+              "http_status": 200,
+              "response_sha256": "bcb7a156a29a852fb144f0f33b836f2d7e7f50c7f2d4bf8faa501cdfd513964e",
+              "request_sha256": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X16-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X16-A.json",
+          "output_sha256": "19330d321126eecb357daab1db10cec4151b5db02d449871a17fb018bf76ee6f",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X16-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-B-1.response.json",
+              "session": "01a1fcc1-fad9-70c9-a52c-962804396732",
+              "http_status": 200,
+              "response_sha256": "84ccfe71e5557eda7bcb1a4391cac9591ae4e71c766e387a201cdda46288fdcb",
+              "request_sha256": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X16-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X16-B.json",
+          "output_sha256": "19330d321126eecb357daab1db10cec4151b5db02d449871a17fb018bf76ee6f",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X16-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X16-S-1.response.json",
+              "session": "01a1fcc2-9831-7755-b7f7-b1e2f705dc4e",
+              "http_status": 200,
+              "response_sha256": "0a8e738c87c01103ed806b51b7dabb61ee505ea7a12bf703afe40059034ecbf9",
+              "request_sha256": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X16-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X16-S.json",
+          "output_sha256": "19330d321126eecb357daab1db10cec4151b5db02d449871a17fb018bf76ee6f",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X16-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X16"
+    },
+    {
+      "id": "C4X17",
+      "package_sha256": "fbf1822ff3bc015875f46d2d2fb2b6917b79008a2f79d76ea0fd72127718885e",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-base-1.response.json",
+              "session": "01a1fcc1-1c9f-70c9-a52c-95f9c73b5b20",
+              "http_status": 200,
+              "response_sha256": "4ca13eb63af2cbab8ee47325c40373ff5323705d67038e283d1b98731f88c732",
+              "request_sha256": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X17-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X17-base.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X17-base",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-A-1.response.json",
+              "session": "01a1fcc0-ffcb-70c9-a52c-95f598d90d9b",
+              "http_status": 200,
+              "response_sha256": "ef67714db7463f490bf05d910b062a1ce29678c2c9b7a2e6e71ad8f30d4f2ee9",
+              "request_sha256": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X17-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X17-A.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X17-A",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-B-1.response.json",
+              "session": "01a1fcc1-107c-70c9-a52c-95f762bdc61f",
+              "http_status": 200,
+              "response_sha256": "3d58633fc7a8190a1e3742d64b51bde11dd630f590ddb7443f8a1bd1d0383565",
+              "request_sha256": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X17-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X17-B.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X17-B",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X17-S-1.response.json",
+              "session": "01a1fcc2-4db2-7755-b7f7-b1d2b4d0155b",
+              "http_status": 200,
+              "response_sha256": "fe4a5d6da0de4ed7a95a3862169b088349eb2cac29d119e9c743ab43a6e16bb1",
+              "request_sha256": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X17-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X17-S.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X17-S",
+          "passed": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X17"
+    },
+    {
+      "id": "C4X18",
+      "package_sha256": "5273fe2d5095678fa4baac7bc5978c6f13bbcf4b01cb1268817c5a1fb583ad3a",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-base-1.response.json",
+              "session": "01a1fcc1-700f-70c9-a52c-960aa3622fc2",
+              "http_status": 200,
+              "response_sha256": "1298aee3bd9360a186955e32c7f1d09a81782a6b17ebc196116c6e11f69ddf04",
+              "request_sha256": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X18-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X18-base.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X18-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-A-1.response.json",
+              "session": "01a1fcc1-5de2-70c9-a52c-9606abc2d292",
+              "http_status": 200,
+              "response_sha256": "1102a7ae21f110a6d9c0b6fa99bba42638313c3065337d287b637712b686bf93",
+              "request_sha256": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X18-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X18-A.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X18-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-B-1.response.json",
+              "session": "01a1fcc1-678f-70c9-a52c-9609422a39d1",
+              "http_status": 200,
+              "response_sha256": "5dfefe22730ff944dbe8d5187ac2a12ee4ff45d675426f1df9cf913ebcb3f851",
+              "request_sha256": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X18-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X18-B.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X18-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X18-S-1.response.json",
+              "session": "01a1fcc2-6c42-7755-b7f7-b1d9c5b3f423",
+              "http_status": 200,
+              "response_sha256": "aedd22f56928c35215df9b923b8fa572c9a902215b111d142cefd528d1eff9d9",
+              "request_sha256": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X18-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X18-S.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X18-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X18"
+    },
+    {
+      "id": "C4X19",
+      "package_sha256": "4e84286adb54ac24eea0f9d5c58538debb2422c3fd7bd10e8c33bf87eab0e1ca",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-base-1.response.json",
+              "session": "01a1fcc1-c3bf-70c9-a52c-961de56964cf",
+              "http_status": 200,
+              "response_sha256": "65aa63a6a59640e3b774f2b1845f96e5111c409136d9015173517596a4e836c0",
+              "request_sha256": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X19-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X19-base.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X19-base",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-A-1.response.json",
+              "session": "01a1fcc1-adbe-70c9-a52c-96195e53fb1e",
+              "http_status": 200,
+              "response_sha256": "02cb7e7d9cd9f1dbcd1fdf53ba51af42fa98a7fabe827a09ba213e39032db489",
+              "request_sha256": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X19-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X19-A.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X19-A",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-B-1.response.json",
+              "session": "01a1fcc1-b85f-70c9-a52c-961a5afae58a",
+              "http_status": 200,
+              "response_sha256": "9f38458430839404c1ae7b87452fea79961164b7fd2b5706bfbccabaf7c6e429",
+              "request_sha256": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X19-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X19-B.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X19-B",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X19-S-1.response.json",
+              "session": "01a1fcc2-8473-7755-b7f7-b1de314ae23f",
+              "http_status": 200,
+              "response_sha256": "4971de155225558b8abd5ad39e8340f19ab189553ab2b78c6ef46b5ab4d89894",
+              "request_sha256": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X19-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X19-S.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X19-S",
+          "passed": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X19"
+    },
+    {
+      "id": "C4X20",
+      "package_sha256": "4cc10a195f19a9bb0ae37f114172ecb4eff26797395cf42724c9c807a342bc35",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-base-1.response.json",
+              "session": "01a1fcc2-183c-70c9-a52c-962f5649b416",
+              "http_status": 200,
+              "response_sha256": "7f25b5494c592678a6d6c5ff849db03f46456c3d28efc742e21ca83a9222eb40",
+              "request_sha256": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X20-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X20-base.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X20-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-A-1.response.json",
+              "session": "01a1fcc2-048d-70c9-a52c-962b4a7df4dc",
+              "http_status": 200,
+              "response_sha256": "7a229b8688c32266fec67e84ab4a9546fbded30f7da77adf87425890ae5b5a59",
+              "request_sha256": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X20-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X20-A.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X20-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-B-1.response.json",
+              "session": "01a1fcc2-0da6-70c9-a52c-962d7fc9f3f8",
+              "http_status": 200,
+              "response_sha256": "2e099e63dd344d7c961178bc692529820ec4435c9c8a628c209be8da6632e620",
+              "request_sha256": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X20-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X20-B.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X20-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X20-S-1.response.json",
+              "session": "01a1fcc2-a0d9-7755-b7f7-b1e5934513d5",
+              "http_status": 200,
+              "response_sha256": "233bf86929f09a51d45325b00412d781f436a40dffbe466f6feaebcff26a79d3",
+              "request_sha256": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X20-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X20-S.json",
+          "output_sha256": "cd87f5b9cf56e73b4bd51183a167d2f1475f74b352bcc814028509ceaa919e24",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X20-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X20"
+    },
+    {
+      "id": "C4X21",
+      "package_sha256": "46f885e9f21f8f2313acd2fcd5bd2ba4a7b86e3dbb2cc7add4e6be3f3ad81bc3",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-base-1.response.json",
+              "session": "01a1fcc1-30d3-70c9-a52c-95fc2f371f62",
+              "http_status": 200,
+              "response_sha256": "0d6f65e23ec2fc31b3ae500d3ac464028fdf1f600c523636697c183360cbbcd6",
+              "request_sha256": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X21-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X21-base.json",
+          "output_sha256": "f75a7031899c0920ac55178596b31a4ea0478c081d6a16df0f082e2bb3a54e0e",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X21-base",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-A-1.response.json",
+              "session": "01a1fcc1-3a71-70c9-a52c-95fe35cb88c9",
+              "http_status": 200,
+              "response_sha256": "922dc6ff2114215a0238d192ec30ad2b50a4a962e1c012fce1fab44df8def4e7",
+              "request_sha256": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X21-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X21-A.json",
+          "output_sha256": "f75a7031899c0920ac55178596b31a4ea0478c081d6a16df0f082e2bb3a54e0e",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X21-A",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-B-1.response.json",
+              "session": "01a1fcc1-2810-70c9-a52c-95fa61494614",
+              "http_status": 200,
+              "response_sha256": "f9747ba331f47053c129fe44a4c49943e582735614c21b7c032b16dc25e6d3ad",
+              "request_sha256": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X21-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X21-B.json",
+          "output_sha256": "f75a7031899c0920ac55178596b31a4ea0478c081d6a16df0f082e2bb3a54e0e",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X21-B",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X21-S-1.response.json",
+              "session": "01a1fcc2-576a-7755-b7f7-b1d53eb38c25",
+              "http_status": 200,
+              "response_sha256": "6db8befb9c47ad907b759c21f4b6790491fe55236ff29c8071a87e153621320c",
+              "request_sha256": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X21-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X21-S.json",
+          "output_sha256": "f75a7031899c0920ac55178596b31a4ea0478c081d6a16df0f082e2bb3a54e0e",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X21-S",
+          "passed": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X21"
+    },
+    {
+      "id": "C4X22",
+      "package_sha256": "7c7de5d522916eceb99d212f1cf88f113fb0430ff1c5352b6ceb73e01417b24c",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-base-1.response.json",
+              "session": "01a1fcc1-81c7-70c9-a52c-960efb2145df",
+              "http_status": 200,
+              "response_sha256": "f8f82eff64840189760dd5cfae3bb980e8157f920d51894b024d8d7d5954b22b",
+              "request_sha256": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X22-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X22-base.json",
+          "output_sha256": "015de0251923b6357487fad71c3c2af57f42baffa1d2d02ca14bb501ad50b570",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X22-base",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-A-1.response.json",
+              "session": "01a1fcc1-8b57-70c9-a52c-9611bb6e482f",
+              "http_status": 200,
+              "response_sha256": "9413bf303a62596cc7615c24a2e06de61e3a8b62d6604adadbcd5aa00a3c6e21",
+              "request_sha256": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X22-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X22-A.json",
+          "output_sha256": "37304e926156c6ccda85551d9f81c3eea50cbafd7a248b9a17616a8166ced0a7",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X22-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-B-1.response.json",
+              "session": "01a1fcc1-7a2f-70c9-a52c-960c3031929b",
+              "http_status": 200,
+              "response_sha256": "aef98b2fb428f6726420f58718e23d6a256546277cd93f2e850d10b2c79d6138",
+              "request_sha256": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X22-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X22-B.json",
+          "output_sha256": "015de0251923b6357487fad71c3c2af57f42baffa1d2d02ca14bb501ad50b570",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X22-B",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X22-S-1.response.json",
+              "session": "01a1fcc2-7481-7755-b7f7-b1dafe736628",
+              "http_status": 200,
+              "response_sha256": "31b87a0f4736be606d04382bc7ea86d87bb28becc8026e714ae1d3201180905f",
+              "request_sha256": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X22-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X22-S.json",
+          "output_sha256": "015de0251923b6357487fad71c3c2af57f42baffa1d2d02ca14bb501ad50b570",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X22-S",
+          "passed": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X22"
+    },
+    {
+      "id": "C4X23",
+      "package_sha256": "8bceebcca03fbc27e680ef133afce7aea5a67f10b1b1bb786e08a84377ad3acc",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-base-1.response.json",
+              "session": "01a1fcc1-d6fb-70c9-a52c-9621497730e9",
+              "http_status": 200,
+              "response_sha256": "e590d115732b545e67cb631685afa1eb3bb02da1f756afc9dcfac8d26f7a1f69",
+              "request_sha256": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X23-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X23-base.json",
+          "output_sha256": "ebf8e9784f18ce3692f7744b20b63e89ab932b98cac5f983c5c87877c685ed46",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X23-base",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-A-1.response.json",
+              "session": "01a1fcc1-ded3-70c9-a52c-962350b949b6",
+              "http_status": 200,
+              "response_sha256": "f1aceb96579d323652640a6d1a9e65b2a92b08f8eebd60278f953844078db79a",
+              "request_sha256": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X23-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X23-A.json",
+          "output_sha256": "ebf8e9784f18ce3692f7744b20b63e89ab932b98cac5f983c5c87877c685ed46",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X23-A",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-B-1.response.json",
+              "session": "01a1fcc1-cddf-70c9-a52c-961f0dd31c4e",
+              "http_status": 200,
+              "response_sha256": "4e033dbfbe5fbc96cc1fa9548f5a10a77df1c3efbc096c63e599331f07b7ca50",
+              "request_sha256": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X23-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X23-B.json",
+          "output_sha256": "ebf8e9784f18ce3692f7744b20b63e89ab932b98cac5f983c5c87877c685ed46",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X23-B",
+          "passed": true,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X23-S-1.response.json",
+              "session": "01a1fcc2-8dcb-7755-b7f7-b1e0731c43f5",
+              "http_status": 200,
+              "response_sha256": "1a63a8d53637514555595481b6dccadaa5bbc30ee6cefb33d6fdb72eda016a90",
+              "request_sha256": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X23-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X23-S.json",
+          "output_sha256": "ebf8e9784f18ce3692f7744b20b63e89ab932b98cac5f983c5c87877c685ed46",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X23-S",
+          "passed": true,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X23"
+    },
+    {
+      "id": "C4X24",
+      "package_sha256": "7a266ab7b4535fc4ee97b00f95bd043e2ca7bb37430020e97eba4990bc0487d7",
+      "split": "paired_holdout",
+      "selected": true,
+      "arms": [
+        {
+          "arm": "base",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-base-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-base-1.response.json",
+              "session": "01a1fcc2-2bcd-70c9-a52c-963223a91455",
+              "http_status": 200,
+              "response_sha256": "04c7e593d75f3041515b5d5739dba173e7e4f1f42931aa3c25fdfc18ae4fdb57",
+              "request_sha256": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X24-base.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X24-base.json",
+          "output_sha256": "c929e19b2686f7416c8842b212dae8e351cd8375ec7e25783289361ffb7f32c0",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X24-base",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "A",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-A-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-A-1.response.json",
+              "session": "01a1fcc2-3410-70c9-a52c-9634de71bb53",
+              "http_status": 200,
+              "response_sha256": "fee510bdcb401ddf6b9898b0054c0127ea098a4d857f1fde1c1980bd8b733795",
+              "request_sha256": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X24-A.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X24-A.json",
+          "output_sha256": "1d551ec8441ebc3da77d3bbf04aaac557cd32f720be05e21b9d4870c8b6f847e",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X24-A",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "B",
+          "cohort": "blind",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-B-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-B-1.response.json",
+              "session": "01a1fcc2-2227-70c9-a52c-963177fcb775",
+              "http_status": 200,
+              "response_sha256": "741eb6ed2123aa8505517ab65e544b372f9d2b895209bc3403ed5de0b588bb83",
+              "request_sha256": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X24-B.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X24-B.json",
+          "output_sha256": "c929e19b2686f7416c8842b212dae8e351cd8375ec7e25783289361ffb7f32c0",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/blind/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/blind/grades.json",
+          "grade_key": "C4X24-B",
+          "passed": false,
+          "replay_agrees": true
+        },
+        {
+          "arm": "S",
+          "cohort": "supplement",
+          "dispatched": true,
+          "ran": true,
+          "sealed": true,
+          "blind_graded": true,
+          "calls": [
+            {
+              "request": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-S-1.request.json",
+              "response": "chapter4-rsi-pi/evidence/engineering-20261121/calls/final-C4X24-S-1.response.json",
+              "session": "01a1fcc2-aad6-7755-b7f7-b1e61e71bbbf",
+              "http_status": 200,
+              "response_sha256": "cff387c2638fd0a33d697186085d7b6bc0d373098aabfe8ae466bacbcc1d9186",
+              "request_sha256": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+            }
+          ],
+          "event": "chapter4-rsi-pi/evidence/engineering-20261121/events/C4X24-S.json",
+          "output": "chapter4-rsi-pi/evidence/engineering-20261121/blind/outputs/C4X24-S.json",
+          "output_sha256": "c929e19b2686f7416c8842b212dae8e351cd8375ec7e25783289361ffb7f32c0",
+          "seal": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/seal.json",
+          "grade": "chapter4-rsi-pi/evidence/engineering-20261121/supplement/grades.json",
+          "grade_key": "C4X24-S",
+          "passed": false,
+          "replay_agrees": true
+        }
+      ],
+      "dispatch_dir": "chapter4-rsi-pi/evidence/engineering-20261121/blind/inputs/C4X24"
+    }
+  ],
+  "independent_qualification": {
+    "audit": "chapter4-rsi-pi/benchmarks/qualification_20261121/research/consumption_audit.json",
+    "sha256": "e8f34477415d87f2022d578bfc8b36e4b9d48b1689128d620dfc61a578dcd75e",
+    "instances": 14,
+    "distinct_sources": 4,
+    "arms": [
+      "parent",
+      "deployed",
+      "rejected_shadow"
+    ],
+    "unit": "candidate handoffs assessed offline; separate from task delivery denominators"
+  }
+}

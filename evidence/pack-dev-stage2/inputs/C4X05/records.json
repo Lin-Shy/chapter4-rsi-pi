@@ -1,0 +1,18 @@
+[
+  {
+    "aperture_mm": "pan",
+    "mass_g": 8
+  },
+  {
+    "aperture_mm": 0.5,
+    "mass_g": 4
+  },
+  {
+    "aperture_mm": 1,
+    "mass_g": 7
+  },
+  {
+    "aperture_mm": 2,
+    "mass_g": 12
+  }
+]

@@ -1,0 +1,434 @@
+{
+  "old": {
+    "engineering-20261121": {
+      "dev-A-1-A12-child-1.request.json": "c931536516f3feac5c276482f729cc68160162fff6eaabee79a143c1d9fc00d2",
+      "dev-A-1-A12-parent-1.request.json": "6865bfd808e6f77fe01eda401162bf109a724f71b976c26683cc55fbee8a386e",
+      "dev-A-1-A13-child-1.request.json": "ae4ad3fafc46638ac918b6fcc529d530c6a918e1b9f57460f144e3f7cad5abb6",
+      "dev-A-1-A13-parent-1.request.json": "623e64d6e9918dc4c696aa0d01419bcd8c09401060fabcbbff3ea3e2c945df19",
+      "dev-A-1-development-1.request.json": "bb70887803e679485fd594b89fbef9d6e0092722803f100fbba51967a66de80c",
+      "dev-A-1-proposal-1.request.json": "d3a504de6fdf91638051493454f2083bd734907635f35fd37e7e50c4faf3f914",
+      "dev-A-2-A22-child-1.request.json": "39a4f14948e09ca22ad94f91636931b33ae23111d9088bdbcfceabe48cc8e5d7",
+      "dev-A-2-A22-parent-1.request.json": "7ca314d905f177eac2a14ad866dd09c5fe17b7f2dceff3eba9c1d8221a0c3c5e",
+      "dev-A-2-A23-child-1.request.json": "27b1ff0833172c8808206b27f7f71e1afbca6c63e149bb195f6d851b18183837",
+      "dev-A-2-A23-parent-1.request.json": "4487b630a4436d4c8d7b7c85182294df3983ae44fdbe3423c7cb97d09736b9ca",
+      "dev-A-2-development-1.request.json": "15fcca3f9155da7da30e3108f1a6d672690b215308179a0f7cfcb3bb0a28f188",
+      "dev-A-2-proposal-1.request.json": "92a8c983417dd05c59267ebdb17c05a21b0631f4d98fd87b7627f8de3ec49a27",
+      "dev-A-3-A32-child-1.request.json": "9f369c80ed5bbf3e3d42a138e4bf5d6d427fbf23df893ee89937be6363c22b73",
+      "dev-A-3-A32-parent-1.request.json": "a20a5a9e847b0f5a355315df6720ac7a2ce04e0fe6bc040177376bec0f774ac5",
+      "dev-A-3-A33-child-1.request.json": "40f7792d7c79fa08525b33260dd620015a1aff49274b219e96e787cbb6191310",
+      "dev-A-3-A33-parent-1.request.json": "8b473dbe67982c651a199ce6465a79560af64818ffe56e674bdece60a44eef07",
+      "dev-A-3-development-1.request.json": "a865a7d7e18d1b7bd9ed10dc7c8147e3f8552850e59aed70fdda7e9177d6e31b",
+      "dev-A-3-proposal-1.request.json": "47a3f8da6cc86208f8c7527b2cf156b387d494aebe4ea2945cce485067ed0ff9",
+      "dev-B-1-B12-child-1.request.json": "cf753e019a48fab3bb26847bb924cce4c41f1b90fb6263d5748968b704b6caeb",
+      "dev-B-1-B12-parent-1.request.json": "ff84c8f7296a047af3549fc2322df59a72e2bc291c711f5dcfa475d5331028b5",
+      "dev-B-1-B13-child-1.request.json": "e532786b33d49074d9f57cc7f300d6e7636e6bcfaf0700e058c57b0effecae0f",
+      "dev-B-1-B13-parent-1.request.json": "85d1fcea71eb47a8db4969d61f72d45cb813e3b79ce3316a4a8a99eb06902ecb",
+      "dev-B-1-development-1.request.json": "db3cc9196de06b3823b0726c06f0c5c992198635e1f8850c1dcde551c9d1330d",
+      "dev-B-1-proposal-1.request.json": "f33db06b740a5c4d4f1f6118dcabd221686e633daa13edd0858b8c243faa3f2a",
+      "dev-B-2-B22-child-1.request.json": "a2b6a047365269a012757995bf8760fcb9f53563e0199658e74cecb399a41600",
+      "dev-B-2-B22-parent-1.request.json": "b181842289b9348d6d7f7dcdbf6e8cd6d871a310344ff71dd6fcacbfe5eff07e",
+      "dev-B-2-B23-child-1.request.json": "0db1f6f8d8b61b8199d6c357ee0e8c8249137f455c92052f459b179f0e96ae74",
+      "dev-B-2-B23-parent-1.request.json": "c9e640c0d33bfc5626304debfbf78d84284123441676f01b584dad3caa9a6fc5",
+      "dev-B-2-development-1.request.json": "187ead08d6be334d95ff855fdce7be14b531e35b50cf94308f570c6d9ad0608e",
+      "dev-B-2-proposal-1.request.json": "606b869e0e23468f791fa9877623b6cc0b0947cf0985bc5482203707d9b26250",
+      "dev-B-3-development-1.request.json": "25dee90c7097ac23983d14fd7a16ec4c7e531fcef313272ff6d3a709cff3f4e8",
+      "dev-B-3-development-2.request.json": "25dee90c7097ac23983d14fd7a16ec4c7e531fcef313272ff6d3a709cff3f4e8",
+      "dev-B-3-proposal-1.request.json": "3a7b943df84f5b1c7a56d73b5ab41dc2c5c38e7cdc8940e0c92061d9d4164651",
+      "dev-B-3-proposal-2.request.json": "3a7b943df84f5b1c7a56d73b5ab41dc2c5c38e7cdc8940e0c92061d9d4164651",
+      "dev-pilot-D01-0-1.request.json": "05d623143ad0fe24ef126ca6f062471c6b68862efafa6206723066a445e9fc2c",
+      "dev-pilot-D01-1-1.request.json": "f4bd88c424b625a2318a164457683048f8fdcda7b0b134c28130235afbfdbc79",
+      "dev-pilot-D02-0-1.request.json": "7546f073662c513cbfa54e02c869e50d23a47acfcd5f4ee134f261756ef4386a",
+      "dev-pilot-D02-1-1.request.json": "5bf6ec9e521246d8e6a08cf52728e20935d2cac77acafb13f808f981671d1a5c",
+      "dev-S-1-development-1.request.json": "0707e6fc2c0d38703d50910bd68d5926b1220f341b01b385d038254f04c934f7",
+      "dev-S-1-development-2.request.json": "0707e6fc2c0d38703d50910bd68d5926b1220f341b01b385d038254f04c934f7",
+      "dev-S-1-proposal-1.request.json": "1cda97b29ef062238a0b07083dfcf22fdf627ae00d7b13c98cc91314d67f5934",
+      "dev-S-2-development-1.request.json": "74587abb63be59264b85d9a35128ee89422b1bf5419d15ba6ce7c08935512fc2",
+      "dev-S-2-proposal-1.request.json": "16fd7ab4aff1be9e114588754a83d86b94bc56aac16425e18ff1169fd067773c",
+      "final-C4X13-A-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-B-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-base-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X13-S-1.request.json": "62cc5c2e7954afbe8adb647f7281b8854731d34b28b695d483de5df2c658b22f",
+      "final-C4X14-A-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-B-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-base-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X14-S-1.request.json": "b040de58d18fadadb866490754bbf718235b218c41f901be34419fab433cb28d",
+      "final-C4X15-A-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-B-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-base-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X15-S-1.request.json": "f405facbeb2e2cb5ad48363a7d5dfda540902f193f1313b57048f4d5396f1afe",
+      "final-C4X16-A-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-B-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-base-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X16-S-1.request.json": "9e11b35741f5db9ec827a1933f7d78d8d49c58a5ecdfedb5f7491aef3945d3de",
+      "final-C4X17-A-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-B-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-base-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X17-S-1.request.json": "e592ce46a72353621a5a47236ec548038f05f743729755be38ef3ae453787a7b",
+      "final-C4X18-A-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-B-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-base-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X18-S-1.request.json": "b6cb6a09e01451931775743bf8fc458cbe709925fd55a73b3f45b5a07a04952b",
+      "final-C4X19-A-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-B-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-base-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X19-S-1.request.json": "ce8aaba799fb15e48fa3e574000ab1c1b188691cca75200eeea789cb092aa891",
+      "final-C4X20-A-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-B-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-base-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X20-S-1.request.json": "bcdddda768a3276ca225d850d8078753606dbba3bda7062f89c8171f2d452d8a",
+      "final-C4X21-A-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-B-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-base-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X21-S-1.request.json": "45c889dfa5c40feba8d8011d3ce3b28479954e55de2e2493ab08ed1551e1023b",
+      "final-C4X22-A-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-B-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-base-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X22-S-1.request.json": "70edfbc439902af60905b68ab4ad86f3e28df79bdb58ee561db3c93e597d5248",
+      "final-C4X23-A-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-B-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-base-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X23-S-1.request.json": "279a0c7c8738d15df647e575ec37550023c062961a27afc1b09a545bb227003b",
+      "final-C4X24-A-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-B-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-base-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e",
+      "final-C4X24-S-1.request.json": "a99c1032f2a1896e61ccc51fb588688ead2811bc6db0e35a7c91bfcac08d9f1e"
+    },
+    "pack-dev-stage2": {
+      "base-C4X01-retry.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "base-C4X01.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "base-C4X02.request.json": "864b3987ef95fcbac48929890e498426abbd516695f6dc6c90255de21e4c6624",
+      "base-C4X03.request.json": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+      "base-C4X04.request.json": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+      "base-C4X05.request.json": "0a1ad0f7638187c6d2ff95439aa735877a04e6b5d7c5927f8a5adddaddb2a7e9",
+      "base-C4X06.request.json": "8737c51d58db6e5c0bdf166530bc47cc0789216934fa9b2ca4afe67c8128186f",
+      "base-C4X07.request.json": "fcfc727722a48afbaa568bb0d63b3968d4f506f79c85f87d8009f2997d5363ed",
+      "base-C4X08.request.json": "eb9abd6b611ab7b83a7b88974d29d79badbe19b6c2b498704e5e25fe139daa03",
+      "base-C4X09.request.json": "595d8b4b17b49ba064ec30f64477a5e1b29ff9e2cddf773a3764515a7a210d98",
+      "base-C4X10.request.json": "fc389d4fe0c0b1376a9ab144021dcbc2abc42f7058cd7f3af8c40a459cccbb20",
+      "base-C4X11.request.json": "448642b0be60d3732b75908c5daf7faadf17d5edf29eda6a8f8333a311f81f58",
+      "base-C4X12.request.json": "463b7f757493733a9dcdc8029c6ba85b6c227a5fa97c92217933132bafa40995",
+      "missing-C4X01.request.json": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+      "round1-child-C4X03.request.json": "0beb293de4721666f4e3d50053981160e759ef1c605d2d0c6fb42f275a4543c7",
+      "round1-child-C4X04.request.json": "b4218dc4320f66dfd738d0b8e073784dfc3a601d4c0d962bcf2bbe91ea46061d",
+      "round1-proposal.request.json": "b7a83cba3231aaaa62bb1475dd8b59cacce2d16e64727b4f4240e0c8971f6ea8",
+      "round2-proposal.request.json": "76bbb87620670058b02b85d7abec1712b3b958cd1e8d0cba6ea075859932f325",
+      "round3-proposal.request.json": "c0a720c2895002e01d685c841949c76a157194ca2290bdd868edf116bfe8aa4a"
+    },
+    "qual-round-20261121": {
+      "continuation-deployed.request.json": "4675e793ce0bda0d1bc50908891388ef88fcc6df6a2649d0d64fb2cf9e3d61cb",
+      "continuation-parent.request.json": "4675e793ce0bda0d1bc50908891388ef88fcc6df6a2649d0d64fb2cf9e3d61cb",
+      "development-parent.request.json": "a2120bf491b621a8bb25f8bfbda4bc728ef4f7275d668bb266cd7f955407c70e",
+      "gate1-child.request.json": "980643fbd8c8e44233dceede14d6d9d9b58ed0087b3446639404ac887dd2a272",
+      "gate1-parent.request.json": "980643fbd8c8e44233dceede14d6d9d9b58ed0087b3446639404ac887dd2a272",
+      "gate2-child.request.json": "f0f76bc76d0cc31f4dea9c3c1abf53c175bd88bc83adceec23b4259f0748b4b9",
+      "gate2-parent.request.json": "f0f76bc76d0cc31f4dea9c3c1abf53c175bd88bc83adceec23b4259f0748b4b9",
+      "proposal.request.json": "f81b3c14f3ace5593e0b3dc00ad2b0ece358ccb81cc38cc874dae89dc728ce2f"
+    },
+    "source-interface-20261122": {
+      "1.request.json": "583e787c0f965ff06786d5ac241ba40532a4260ab7345cb164fa97c9e4cce881",
+      "2.request.json": "116ac58b63e7aee0d35e1d52791b9aecb253b91c33d4ff67c4fdcccf4676c6ab"
+    }
+  },
+  "seed": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": []
+  },
+  "model": "deepseek-v4.1-flash",
+  "limit": 80,
+  "first": 72,
+  "recover": 8,
+  "dev_recover": 4,
+  "ready": {
+    "commitment_sha256": "6f8add76c92379f276918efbea0437895e849e407b911400979b0745a5f2784b",
+    "dispatch": "dispatch.py SLOT DESTINATION --permit SLOT_PERMIT",
+    "dispatch_sha256": "ef2d0d86f92f8a0160dd272379de15554f1fd8bb8128cc8a21506d539c29c0b5",
+    "instances": 12,
+    "release": "85dce173de3b98a3eab5ac26bb34a3c2",
+    "released_slots": 0,
+    "status": "SEALED_PENDING_BUDGET",
+    "version": "1.0.0",
+    "whole_families": 3
+  },
+  "scoring": {
+    "schema": "paired-results-v1",
+    "grade_schema": "paired-grades-v1",
+    "release_version": "1.0.0",
+    "ready_sha256": "84d9e7a208b76de2503ef674d1bf4b38783fcc51059542f0985101cd78a4a3e1",
+    "files": {
+      "seal_results.py": "58b448ef87cca789c972c842b1003701942eb6e06a97b49656d9d22dd5764b13",
+      "custodian/score_results.py": "886513bd4843ea23fb6b75aaa6d06074c19731110665445c01b0ddd66b1e4556",
+      "custodian/check_handoff.py": "59f5f9e424a0341b3f6ee9478c5058a3724f263432d516d4001b64bd19a8628c"
+    },
+    "development_check": {
+      "denominator": 36,
+      "passed": 33,
+      "model_calls": 0,
+      "real_slots_dispatched": 0
+    }
+  },
+  "hashes": {
+    "paired80.py": "d8fddd3160dd722c552dadfd8a3e4ebd19a84094fca0d8bc1ef2c570c711f1fb",
+    "PAIRED80_PROTOCOL.md": "0fcbec6dff1d46ceed063c54867ba338877316599a643dd2ec4b0e326764bb51",
+    "engineering_study.py": "a904691ec1044290eadcc02b1f67d15181345d4b4cd859b7559dcfe3c717c6fa",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "source_view.py": "4bd23ca10dd6dec96e5b14ed49606d9d3928ee2d7d311466fb3d883d7c80f9d5",
+    "source_rules_dev.py": "fa5ad4653c79df683c6efbd18abd0864d3bfe92295750f75ee0d2fc33d6c4250",
+    "source_trial.py": "43d3311de4d685651850dd2b4a4ebc38fcd826e537dadda6d46f8fd87275edd5",
+    "audit_water.py": "5a73b6d1786473a2fb945ffda5bdc5ed3f31a9fe7a98bb376275f9773c53bd0d",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "paired_slot_host.py": "ae8cb623d6f96b2d5551e8c83fbab4258c061571330fbe1e2fa835660c7ece2e",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  },
+  "tracks": {
+    "A": [
+      [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,108\nloaded,866\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.358
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,897\ntare,115\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.482
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,122\nloaded,928\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.406
+          }
+        }
+      ],
+      [
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 4.325
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,49,L/min\nprior,0,50,L/min\nwater,2,68,L/min\nwater,0,34,L/min\n"
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 5.35
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,0,35,L/min\nprior,0,50,L/min\nwater,2,70,L/min\nwater,5,50,L/min\n"
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 4.575
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,51,L/min\nprior,0,50,L/min\nwater,2,72,L/min\nwater,0,36,L/min\n"
+          }
+        }
+      ],
+      [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,150\nloaded,1052\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.502
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 4.825
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,53,L/min\nprior,0,50,L/min\nwater,2,76,L/min\nwater,0,38,L/min\n"
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,164\nloaded,1114\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.55
+          }
+        }
+      ]
+    ],
+    "B": [
+      [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,1207\ntare,185\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.722
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\ntare,192\nloaded,1238\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 1.646
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,1269\ntare,199\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.77
+          }
+        }
+      ],
+      [
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 6.6
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,0,45,L/min\nprior,0,50,L/min\nwater,2,90,L/min\nwater,5,60,L/min\n"
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 5.825
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,5,61,L/min\nprior,0,50,L/min\nwater,2,92,L/min\nwater,0,46,L/min\n"
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 6.85
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,0,47,L/min\nprior,0,50,L/min\nwater,2,94,L/min\nwater,5,62,L/min\n"
+          }
+        }
+      ],
+      [
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,1393\ntare,227\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.866
+          }
+        },
+        {
+          "contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "settings": {
+            "run": "water",
+            "window_s": [
+              0,
+              5
+            ],
+            "max_gap_s": 5,
+            "requested_unit": "L",
+            "capacity_L": 7.1
+          },
+          "files": {
+            "meter.csv": "run,time_s,flow,unit\nwater,0,49,L/min\nprior,0,50,L/min\nwater,2,98,L/min\nwater,5,64,L/min\n"
+          }
+        },
+        {
+          "contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+          "files": {
+            "balance.csv": "item,grams\nloaded,1455\ntare,241\n"
+          },
+          "settings": {
+            "density_kg_L": 1,
+            "capacity_L": 0.914
+          }
+        }
+      ]
+    ]
+  }
+}

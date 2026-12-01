@@ -1,0 +1,5 @@
+{
+  "delivery": "Return one JSON object with decision (release/hold), amount (finite number), evidence (both filenames settings.json and records.json). Absolute numeric tolerance 1e-8.",
+  "goal": "Compute the guaranteed minimum signed axial clearance in mm of the installed serial stack. Pockets add available length; inserts consume it. Each dimension may reach either tolerance endpoint independently. Release when minimum clearance meets the requirement.",
+  "id": "H07"
+}

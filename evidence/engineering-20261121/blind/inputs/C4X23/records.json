@@ -1,0 +1,33 @@
+[
+  {
+    "activity": "paint",
+    "duration_h": 17,
+    "predecessors": []
+  },
+  {
+    "activity": "test",
+    "duration_h": 3,
+    "predecessors": [
+      "setup"
+    ]
+  },
+  {
+    "activity": "align",
+    "duration_h": 4,
+    "predecessors": [
+      "setup"
+    ]
+  },
+  {
+    "activity": "wire",
+    "duration_h": 4,
+    "predecessors": [
+      "setup"
+    ]
+  },
+  {
+    "activity": "setup",
+    "duration_h": 2,
+    "predecessors": []
+  }
+]

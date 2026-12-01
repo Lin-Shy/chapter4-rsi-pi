@@ -1,0 +1,98 @@
+[
+  {
+    "verdict_args": [
+      {
+        "amount": 1,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "1",
+      "1.25"
+    ],
+    "indistinguishable_configs": 15
+  },
+  {
+    "verdict_args": [
+      {
+        "amount": 3,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "3",
+      "4.000000000000000000000000000"
+    ],
+    "indistinguishable_configs": 15
+  },
+  {
+    "verdict_args": [
+      {
+        "amount": 0.8,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "0.8",
+      "1"
+    ],
+    "indistinguishable_configs": 15
+  },
+  {
+    "verdict_args": [
+      {
+        "amount": 1,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "1.121212121212121212121212121",
+      "1"
+    ],
+    "indistinguishable_configs": 15
+  },
+  {
+    "verdict_args": [
+      {
+        "amount": 12,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "12",
+      "16"
+    ],
+    "indistinguishable_configs": 15
+  },
+  {
+    "verdict_args": [
+      {
+        "amount": 3,
+        "unit": "L",
+        "decision": "release"
+      },
+      {},
+      []
+    ],
+    "expected": [
+      "5.0",
+      "3.0"
+    ],
+    "indistinguishable_configs": 15
+  }
+]

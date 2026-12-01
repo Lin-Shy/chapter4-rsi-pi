@@ -1,0 +1,41 @@
+{
+  "passed": true,
+  "plan_sha256": "8911b0b82b3ee7402003235c42f0754421e9a8cd9a31a6bb7d5c11a159d89769",
+  "execution_authorized": false,
+  "resume_authorization_absent": true,
+  "real_run_guard_blocks_before_heavy_import": true,
+  "source_pack_schema_verified": true,
+  "original_gate_identity_verified": true,
+  "actual_source_mock_scenarios": [
+    {
+      "repairs": false,
+      "missing": false,
+      "requests": 86,
+      "evaluation_positions": 32
+    },
+    {
+      "repairs": true,
+      "missing": false,
+      "requests": 88,
+      "evaluation_positions": 32
+    },
+    {
+      "repairs": false,
+      "missing": true,
+      "requests": 86,
+      "evaluation_positions": 32
+    }
+  ],
+  "four_checkpoints_all_evaluated": true,
+  "own_development_feedback_verified": true,
+  "evaluation_reference_not_in_events": true,
+  "source_snapshots_match": true,
+  "model_calls": 0,
+  "node_jobs": 0,
+  "node_processes": 0,
+  "checker_sha256": "b5a0f862491934a0d4cdb9cd6ad1cc99e325b5d8dde20c05f25b276aa285ebd9",
+  "limitations": [
+    "Mock stages and patch inspector do not validate live model or network behavior",
+    "Single historical accepted prefix; possible gate saturation; no I-enhancement claim"
+  ]
+}

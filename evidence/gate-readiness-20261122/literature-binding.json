@@ -1,0 +1,56 @@
+{
+  "model_calls": 0,
+  "pages_re_read": [
+    {
+      "id": "dgm",
+      "version": "2505.22954v1",
+      "pdf": "graduation-thesis-materials\\graduation-literature\\papers\\dgm.pdf",
+      "pdf_sha256": "217c1ac0884312b897648027bdfd6745f4b790b522cab8a61fea32faf0752943",
+      "text": "graduation-thesis-materials\\graduation-literature\\texts\\dgm.txt",
+      "text_sha256": "5658b34889244ea878168c2aab2b2fbe2dec0c37a3984e0957fa38da29be1094",
+      "read_pages": [
+        4,
+        6
+      ],
+      "page_text_sha256": {
+        "4": "1053b4d95d8f99627d6770ded04a5da86dca5741ea457f929d548c9c526fbda6",
+        "6": "0f51b44c00b401d70758452b3eff0fe01349961d9224bc84c3c59ad18f5c0a08"
+      }
+    },
+    {
+      "id": "stop",
+      "version": "2310.02304v3",
+      "pdf": "graduation-thesis-materials\\graduation-literature\\papers\\stop.pdf",
+      "pdf_sha256": "f1eb66d65763d84367fd380625cf86d66b5dd8e319c46259e7d0aabba9b608e2",
+      "text": "graduation-thesis-materials\\graduation-literature\\texts\\stop.txt",
+      "text_sha256": "2be49de3736e40d9951957fd9c2f41e5a9c5475a71bb1e86f527162bec8a521f",
+      "read_pages": [
+        4,
+        6
+      ],
+      "page_text_sha256": {
+        "4": "8ec9936c6bdfa2a5d34817b81dff7359440e810b7b318aa88d033d09c3ea7ad3",
+        "6": "e63e708289293605ff17a0a597aff78ce21fde02c021f101c59bc704f9113dca"
+      }
+    },
+    {
+      "id": "hgm",
+      "version": "2510.21614v3",
+      "pdf": "graduation-thesis-materials\\graduation-literature\\papers\\hgm.pdf",
+      "pdf_sha256": "06cbf326c605e59777d3f8550e01d41e6b49f78bf0d850f2d173c9f06f6cc254",
+      "text": "graduation-thesis-materials\\graduation-literature\\texts\\hgm.txt",
+      "text_sha256": "2d22859834209f0a890d1ba9cdefc3747ba30e26b8c3df229f80af02e31dc50e",
+      "read_pages": [
+        3,
+        4,
+        5
+      ],
+      "page_text_sha256": {
+        "3": "0b3df24002438042227ea0734ea05640b8748d75ef30d317d3abeb6217704363",
+        "4": "4772107095515e0bc139d78292c67c25a62c20f65ad3162212ffade4b0623fab",
+        "5": "e7a6ce6ec50b7dfec90924849d9d8d657bc571e044659cdd12f07eb4ba2f15d4"
+      }
+    }
+  ],
+  "scope": "Archived page-marked original text; no new full-paper or visual-review claim"
+}

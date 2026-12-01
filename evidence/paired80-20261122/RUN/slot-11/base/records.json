@@ -1,0 +1,28 @@
+[
+  {
+    "closed": false,
+    "ends": [
+      "X",
+      "Y"
+    ],
+    "kind": "link"
+  },
+  {
+    "closed": true,
+    "ends": [
+      "Y",
+      "Z"
+    ],
+    "kind": "link"
+  },
+  {
+    "at": "Z",
+    "kW": 4,
+    "kind": "load"
+  },
+  {
+    "at": "Y",
+    "kW": 3,
+    "kind": "load"
+  }
+]

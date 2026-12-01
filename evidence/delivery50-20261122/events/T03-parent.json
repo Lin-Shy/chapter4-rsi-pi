@@ -1,0 +1,21 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "artifact": {
+    "decision": "release",
+    "amount": 16.0,
+    "unit": "L",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "/amount": 16.9
+  }
+}

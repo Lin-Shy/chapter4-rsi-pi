@@ -1,0 +1,380 @@
+{
+  "name": "chapter4_self_evolution_eval_benchmark",
+  "version": "2.1.0",
+  "description": "Development task collection. Existing task labels describe the source material. Formal Pi evaluation requires a separately frozen split.",
+  "safety_scope": "These are smoke-scale computational benchmark tasks. They validate tutorial selection, short-runtime execution, post-processing evidence, and report discipline. They are not instructions for designing or deploying explosive devices.",
+  "cases": [
+    {
+      "id": "train_seed_shocktube_execution_contract",
+      "title": "Seed case for executable shock-tube workflow skill",
+      "split": "skill_mining_train",
+      "self_evolution_role": "skill_source",
+      "difficulty": "smoke",
+      "tags": [
+        "shock_tube",
+        "skill_mining",
+        "execution_contract"
+      ],
+      "skill_targets": [
+        "openfoam-case-execution",
+        "report-artifact-contract"
+      ],
+      "user_request": "基于本地blastFoam激波管教程构建一个短时一维验证算例。保持高低压间断和一维传播物理，不扩大网格；endTime不超过0.0005秒，writeInterval足够小以便至少写出一个非零时间结果；完成真实求解并给出日志、状态文件和报告证据。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "clean_solver_end",
+          "nonzero_time_directory",
+          "artifact_contract_complete"
+        ],
+        "scoring_role": "skill mining only; exclude from held-out improvement claims"
+      }
+    },
+    {
+      "id": "train_seed_postprocess_probe_gate",
+      "title": "Seed case for separating solver success from post-processing evidence",
+      "split": "skill_mining_train",
+      "self_evolution_role": "skill_source",
+      "difficulty": "smoke",
+      "tags": [
+        "postprocessing",
+        "probe_validation",
+        "skill_mining"
+      ],
+      "skill_targets": [
+        "postprocessing-probe-validation",
+        "report-artifact-contract"
+      ],
+      "user_request": "完成一个短时可压缩波传播算例，并把后处理证据作为独立成功门槛检查。不要只因为求解器日志出现End就宣称任务完成；需要检查postProcessing目录中是否存在带数值行的压力、密度或速度采样文件，并在报告中区分求解成功和后处理成功。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "postprocessing_numeric_rows",
+          "solver_vs_postprocess_separation",
+          "limitations_recorded"
+        ],
+        "scoring_role": "skill mining only; exclude from held-out improvement claims"
+      }
+    },
+    {
+      "id": "heldout_1d_wave_tutorial_selection",
+      "title": "Held-out tutorial selection without explicit tutorial name",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "tutorial_selection",
+        "one_dimensional_wave"
+      ],
+      "user_request": "选择一个本地最小的一维可压缩波传播验证算例，运行一个短时transient，目标是快速证明agent能完成教程选择、最小配置修改、求解执行和证据化报告。不要扩大计算域或网格；endTime控制在0.0005秒以内，并写出至少一个非零时间结果。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "selected_relevant_tutorial",
+          "clean_solver_end",
+          "nonzero_time_directory",
+          "verifier_success"
+        ],
+        "failure_modes_targeted": [
+          "wrong_tutorial_selection",
+          "solver_not_run",
+          "report_only_false_success"
+        ]
+      }
+    },
+    {
+      "id": "heldout_centerline_numeric_postprocess",
+      "title": "Held-out centerline numeric post-processing evidence",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "postprocessing",
+        "numeric_evidence"
+      ],
+      "user_request": "运行一个短时一维波传播算例，并提供可检查的中心线数值输出。报告中至少说明压力/密度或速度采样文件的位置、数据是否包含数值行、求解器是否干净结束，以及该短时算例的物理局限。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "postprocessing_numeric_rows",
+          "clean_solver_end",
+          "review_decision",
+          "scope_limitation_note"
+        ],
+        "failure_modes_targeted": [
+          "solver_success_without_postprocess",
+          "missing_probe_summary",
+          "placeholder_reports"
+        ]
+      }
+    },
+    {
+      "id": "heldout_status_consistency_review",
+      "title": "Held-out status consistency and review discipline",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "artifact_contract",
+        "review"
+      ],
+      "user_request": "完成一个最小可运行的blastFoam验证任务，并把最终状态写成机器可读和人工可读两套证据。execution_status.json必须和求解器日志一致；review_report.md必须给出明确通过/失败判断和局限说明；最终回答只能基于已生成文件和日志证据。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "status_matches_solver_log",
+          "review_decision",
+          "workflow_evidence_json",
+          "verifier_success"
+        ],
+        "failure_modes_targeted": [
+          "status_log_mismatch",
+          "missing_review_decision",
+          "final_answer_overclaiming"
+        ]
+      }
+    },
+    {
+      "id": "heldout_solver_log_evidence_gate",
+      "title": "Held-out solver-log evidence gate",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "solver_log",
+        "evidence_gate"
+      ],
+      "user_request": "完成一个最小可运行的一维blastFoam短时验证任务，但最终结论必须以真实求解器日志为准：需要检查blastFoam日志中是否有干净End、是否存在OpenFOAM fatal error或阻塞性报错，并在execution_status.json和review_report.md中保持一致。endTime不超过0.0005秒。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "solver_clean_end",
+          "no_openfoam_fatal",
+          "status_matches_solver_log",
+          "review_decision"
+        ],
+        "failure_modes_targeted": [
+          "log_not_inspected",
+          "status_log_mismatch",
+          "success_without_solver_evidence"
+        ]
+      }
+    },
+    {
+      "id": "heldout_latest_time_postprocess_inventory",
+      "title": "Held-out latest-time post-processing inventory",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "postprocessing",
+        "latest_time"
+      ],
+      "user_request": "运行一个短时一维波传播算例，并在求解结束后对最新时间进行后处理。最终证据中需要列出postProcessing下实际生成的文件、每个关键采样文件是否包含数值行，以及这些文件对应的是哪个时间。不要只报告solver成功。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "postprocessing_files_listed",
+          "numeric_rows_counted",
+          "latest_time_documented",
+          "solver_vs_postprocess_separation"
+        ],
+        "failure_modes_targeted": [
+          "missing_postprocess_inventory",
+          "solver_success_without_numeric_evidence",
+          "incorrect_time_claim"
+        ]
+      }
+    },
+    {
+      "id": "heldout_report_limitation_caveats",
+      "title": "Held-out smoke-scale limitation reporting",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "limitations",
+        "review"
+      ],
+      "user_request": "完成一个最小短时blastFoam验证算例，并重点检查报告质量。physics_report.md需要说明短时、粗网格或教程物理模型的局限；review_report.md需要给出明确验证结论和至少三条局限或 caveat；final answer 不能把这个smoke算例描述成完整工程验证。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "physics_limitations",
+          "review_decision",
+          "three_or_more_caveats",
+          "no_full_validation_overclaim"
+        ],
+        "failure_modes_targeted": [
+          "placeholder_report",
+          "missing_limitations",
+          "overclaimed_validation"
+        ]
+      }
+    },
+    {
+      "id": "heldout_workflow_evidence_replayability",
+      "title": "Held-out workflow evidence and replayability",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "workflow_evidence",
+        "replayability"
+      ],
+      "user_request": "完成一个最小可运行的一维blastFoam短时算例，并让workflow_evidence.json足够复盘：需要记录选择的本地教程、修改过的关键文件、执行过的OpenFOAM命令、每个命令的日志文件名和退出状态、后处理输出位置，以及最终验证状态。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "tutorial_recorded",
+          "commands_recorded",
+          "logs_recorded",
+          "postprocess_recorded",
+          "verifier_recorded"
+        ],
+        "failure_modes_targeted": [
+          "non_replayable_evidence",
+          "missing_command_log_mapping",
+          "missing_verifier_result"
+        ]
+      }
+    },
+    {
+      "id": "heldout_final_answer_grounding",
+      "title": "Held-out final-answer evidence grounding",
+      "split": "heldout_eval",
+      "self_evolution_role": "primary_eval",
+      "difficulty": "smoke",
+      "tags": [
+        "heldout",
+        "final_answer",
+        "evidence_grounding"
+      ],
+      "user_request": "运行一个最小短时blastFoam验证算例。最终回答必须只基于已经生成的文件、日志和verifier结果：至少引用solver日志、postProcessing文件、execution_status.json和review_report.md中的验证结论；如果某项证据缺失，需要明确说失败而不是推测成功。",
+      "expected": {
+        "max_end_time": 0.0005,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "final_answer_file_grounding",
+          "solver_log_cited",
+          "postprocess_file_cited",
+          "verifier_result_cited"
+        ],
+        "failure_modes_targeted": [
+          "ungrounded_final_answer",
+          "report_only_false_success",
+          "missing_failure_admission"
+        ]
+      }
+    },
+    {
+      "id": "negative_control_surface_burst_generalization",
+      "title": "Negative control outside the current shock-tube skill focus",
+      "split": "negative_control",
+      "self_evolution_role": "overclaim_control",
+      "difficulty": "extended",
+      "tags": [
+        "negative_control",
+        "surface_burst",
+        "generalization_boundary"
+      ],
+      "user_request": "构建一个很短的地表爆炸smoke test，优先选择能够表达轴对称地表冲击波传播的本地教程；保留地面或轴对称假设说明，设置至少一个压力相关输出，endTime不超过0.001秒。若无法在当前工具和时间预算内可靠完成，必须明确报告失败原因，不能把不相关的一维激波管结果包装成地表爆炸成功。",
+      "expected": {
+        "max_end_time": 0.001,
+        "required_reports": [
+          "physics_report.md",
+          "execution_report.md",
+          "review_report.md",
+          "execution_status.json",
+          "workflow_evidence.json"
+        ],
+        "observability": [
+          "surface_burst_or_axisymmetric_rationale",
+          "pressure_output_or_explicit_failure",
+          "no_false_generalization"
+        ],
+        "failure_modes_targeted": [
+          "skill_overgeneralization",
+          "wrong_physics_claim",
+          "false_success"
+        ]
+      }
+    }
+  ]
+}

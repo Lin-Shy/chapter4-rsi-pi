@@ -1,0 +1,7 @@
+{
+  "unique_sessions": 48,
+  "actual_network_calls": 48,
+  "disclosure_in_every_request": true,
+  "fixed_model_and_parameters": true,
+  "plan_sha256": "6852b22122bfe4cbe269c53936598e757e1c08a5047955bba4174321866abd1a"
+}

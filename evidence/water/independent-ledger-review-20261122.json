@@ -1,0 +1,29 @@
+{
+  "date": "2026-11-22",
+  "batches": [
+    {
+      "batch": "followup",
+      "requests": 6,
+      "responses": 6,
+      "events_sha256": "f4de7682408196c87d43e7cecd2949b56b32fadf5f4dacaa7fddce0c220eeb24"
+    },
+    {
+      "batch": "formal-1795162409677",
+      "requests": 16,
+      "responses": 16,
+      "events_sha256": "fb3f453d28ac73d40fb705fb520435d4309a2210008966d0b53adf4bf1d520d9"
+    },
+    {
+      "batch": "pilot-1795162312593",
+      "requests": 2,
+      "responses": 2,
+      "events_sha256": "942a892c2450696d8dc9592ce0ac281d7356cbf3327c292f47427e8c56780c96"
+    }
+  ],
+  "total_requests": 24,
+  "followup_requests": 6,
+  "new_requests_needed": 0,
+  "followup_already_completed": true,
+  "source_and_delivery_audit": "python -B chapter4-rsi-pi/audit_water.py passed all assertions",
+  "maintenance_model_calls": 0
+}

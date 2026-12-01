@@ -1,0 +1,5 @@
+{
+  "delivery": "Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.",
+  "goal": "Combine released stock lots by component and exclude quarantined lots. From the bill of materials compute the maximum number of whole repair kits. Release when the requested quantity can be filled.",
+  "id": "C4X18"
+}

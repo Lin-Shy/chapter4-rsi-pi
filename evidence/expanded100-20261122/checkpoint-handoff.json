@@ -1,0 +1,9 @@
+{
+  "versions_sha256": "aa746ef6a793b55d15106fd0157f68bb4f82a8150184c3b039e18290ab96d7db",
+  "plan_sha256": "d67937897a7a0718d3c8cadcf1c14074055ba6a100b35daf261a2ec82582ed24",
+  "arms": [
+    "fixed",
+    "evolved"
+  ],
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\expanded100-20261122\\expanded-public"
+}

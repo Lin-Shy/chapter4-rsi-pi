@@ -1,0 +1,37 @@
+{
+  "policy": "285b87ad0b4ae612d61093e6f9d9ac1401a4a7b76fca286092bb65d69985956b",
+  "artifact": {
+    "decision": "release",
+    "amount": -14.75,
+    "unit": "L",
+    "capacity_L": 11,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "verdict": {
+    "passed": true,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {
+    "/amount": "=trapz(col('meter.csv','flow','run','water'),col('meter.csv','time_s','run','water'))/60"
+  },
+  "errors": [],
+  "witnesses": {
+    "/amount": 14.75
+  },
+  "reference": {
+    "amount": 14.75,
+    "decision": "hold",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": false,
+    "decision": false,
+    "evidence": true
+  },
+  "success": false
+}

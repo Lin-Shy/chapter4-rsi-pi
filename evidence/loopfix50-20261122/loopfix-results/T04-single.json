@@ -1,0 +1,14 @@
+{
+  "decision": "release",
+  "amount": 22.0,
+  "unit": "L",
+  "evidence": {
+    "filename": "meter.csv",
+    "run": "B",
+    "window_s": [
+      0,
+      9
+    ],
+    "method": "linear interpolation of flow over available readings; integrate L/s over seconds"
+  }
+}

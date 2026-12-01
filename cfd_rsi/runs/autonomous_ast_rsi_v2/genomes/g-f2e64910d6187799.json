@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "functions": {
+      "repair_control_dict": {
+        "family": "dict_repair",
+        "signature": "repair_control_dict(start_time, end_time, required_duration_s, delta_t, max_delta_t, adjust_time_step_raw, max_co_raw, cfl_cap, mesh_patches, broken_field_patch",
+        "description": "Repair controlDict, patches, decomposeParDict with optimal rank factorization",
+        "code": "import math\ndef repair_control_dict(start_time, end_time, required_duration_s, delta_t, max_delta_t, adjust_time_step_raw, max_co_raw, cfl_cap, mesh_patches, broken_field_patches, expected_ranks, is_2d, broken_simple_coeffs_n):\n  st=float(start_time)\n  et=float(end_time)\n  if et<=st: et=round(st+float(required_duration_s),6)\n  dt=float(delta_t)\n  if not (0<dt<=float(max_delta_t)): dt=float(max_delta_t)\n  mc=float(max_co_raw)\n  if not (0.05<=mc<=float(cfl_cap)): mc=float(cfl_cap)\n  fp=sorted([str(p) for p in mesh_patches])\n  R=int(expected_ranks)\n  best=None\n  for nx in range(R,0,-1):\n    if R%nx: continue\n    for ny in range(nx,0,-1):\n      if (R//nx)%ny: continue\n      nz=R//(nx*ny)\n      if nz>ny: continue\n      if is_2d and nz!=1: continue\n      if is_2d: key=(nx-ny,)\n      else: key=(nx-nz,nx-ny)\n      if best is None or key<best[0]: best=(key,[nx,ny,nz])\n  n=best[1] if best else [R,1,1]\n  return {\"startTime\":st,\"endTime\":et,\"deltaT\":dt,\"adjustTimeStep\":True,\"maxCo\":mc,\"field_patches\":fp,\"numberOfSubdomains\":R,\"simpleCoeffs_n\":n}"
+      }
+    },
+    "playbook": {
+      "dict_repair": [
+        "Factorize ranks with nx>=ny>=nz; 2D forces nz=1 and minimizes nx-ny; 3D minimizes nx-nz then nx-ny.",
+        "Sort mesh_patches lexicographically; adjustTimeStep always strict true."
+      ]
+    }
+  },
+  "preflight_policy": {
+    "code": "",
+    "max_co_limit": 0.5,
+    "min_cells_per_radius": 5.0
+  },
+  "sim_index_ref": "sim-0",
+  "meta_strategy": {
+    "task_preamble": "Always call the available sandbox function first."
+  },
+  "audit_sha256": "98e5469caebe47f1adfa64d2c39af00a67469b66d669365af089b6b42e672e01",
+  "parent_ids": [
+    "g-8846e782c339c659"
+  ],
+  "metrics": {
+    "heldout_score": 0.6,
+    "physical_pass_rate": 0.6,
+    "efficiency": 0.95
+  },
+  "behavior_vector": {
+    "dict_repair": 1.0,
+    "jwl_charge": 0.5,
+    "probe_impulse": 0.0,
+    "mesh_cfl_2d": 0.5,
+    "routing_preflight": 1.0
+  },
+  "rationale": "Rank factorization must minimize (nx-nz) then (nx-ny) for 3D, yielding [6,3,2] not [9,4,1].",
+  "version_id": "g-f2e64910d6187799"
+}

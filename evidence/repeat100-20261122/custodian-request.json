@@ -1,0 +1,1 @@
+{"study":"repeat100-20261122","protocol":"REPEAT_PROTOCOL.md","requested_package":"expanded_20261122","reuse_exact_public_from":"expanded100-20261122","arms":["fixed","evolved"],"tasks":20,"cases":40,"expected_deliveries":40,"expected_judgments":80,"physical_sources":20,"new_physical_sources":0,"release_after_version_lock":true,"public_directory":"repeat-public"}

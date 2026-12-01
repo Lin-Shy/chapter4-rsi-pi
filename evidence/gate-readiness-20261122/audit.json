@@ -1,0 +1,300 @@
+{
+  "model_calls": 0,
+  "standard_library_only": true,
+  "production_integrated": false,
+  "frozen_ast_equivalence_cases": 49152,
+  "historical_decisions": [
+    {
+      "batch": "consistent50-20261122",
+      "round": "round1",
+      "recorded_acceptance": true,
+      "retained": true,
+      "gain": true,
+      "eligible": true,
+      "parent_complete": 1,
+      "candidate_complete": 2,
+      "denominator": 2,
+      "parent_observed_ceiling": false,
+      "lost_fields": [],
+      "gained_sources": [
+        "G0"
+      ],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "consistent50-20261122",
+      "round": "round2",
+      "recorded_acceptance": false,
+      "retained": false,
+      "gain": false,
+      "eligible": false,
+      "parent_complete": 2,
+      "candidate_complete": 1,
+      "denominator": 2,
+      "parent_observed_ceiling": true,
+      "lost_fields": [
+        {
+          "source_id": "G0",
+          "field": "decision"
+        }
+      ],
+      "gained_sources": [],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round1",
+      "recorded_acceptance": false,
+      "retained": true,
+      "gain": false,
+      "eligible": false,
+      "parent_complete": 2,
+      "candidate_complete": 2,
+      "denominator": 2,
+      "parent_observed_ceiling": true,
+      "lost_fields": [],
+      "gained_sources": [],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "round": "round2",
+      "recorded_acceptance": false,
+      "retained": true,
+      "gain": false,
+      "eligible": false,
+      "parent_complete": 1,
+      "candidate_complete": 1,
+      "denominator": 2,
+      "parent_observed_ceiling": false,
+      "lost_fields": [],
+      "gained_sources": [],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round1",
+      "recorded_acceptance": false,
+      "retained": false,
+      "gain": true,
+      "eligible": false,
+      "parent_complete": 1,
+      "candidate_complete": 1,
+      "denominator": 2,
+      "parent_observed_ceiling": false,
+      "lost_fields": [
+        {
+          "source_id": "G1",
+          "field": "decision"
+        }
+      ],
+      "gained_sources": [
+        "G0"
+      ],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "A-round2",
+      "recorded_acceptance": true,
+      "retained": true,
+      "gain": true,
+      "eligible": true,
+      "parent_complete": 1,
+      "candidate_complete": 2,
+      "denominator": 2,
+      "parent_observed_ceiling": false,
+      "lost_fields": [],
+      "gained_sources": [
+        "G0"
+      ],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round1",
+      "recorded_acceptance": false,
+      "retained": false,
+      "gain": false,
+      "eligible": false,
+      "parent_complete": 2,
+      "candidate_complete": 1,
+      "denominator": 2,
+      "parent_observed_ceiling": true,
+      "lost_fields": [
+        {
+          "source_id": "G1",
+          "field": "amount"
+        },
+        {
+          "source_id": "G1",
+          "field": "decision"
+        }
+      ],
+      "gained_sources": [],
+      "missing_artifacts": []
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "round": "B-round2",
+      "recorded_acceptance": false,
+      "retained": false,
+      "gain": true,
+      "eligible": false,
+      "parent_complete": 0,
+      "candidate_complete": 1,
+      "denominator": 2,
+      "parent_observed_ceiling": false,
+      "lost_fields": [
+        {
+          "source_id": "G0",
+          "field": "decision"
+        }
+      ],
+      "gained_sources": [
+        "G1"
+      ],
+      "missing_artifacts": [
+        {
+          "source_id": "G1",
+          "role": "parent"
+        }
+      ]
+    }
+  ],
+  "next_round_identity_links": [
+    {
+      "batch": "consistent50-20261122",
+      "next_round": "round2",
+      "prior_accepted": true,
+      "expected_policy_id": "775007a1dedbcf6e4002e5587aafa9783eb1ab4659d59a3d9e8e22c178bcd2f1",
+      "actual_policy_id": "775007a1dedbcf6e4002e5587aafa9783eb1ab4659d59a3d9e8e22c178bcd2f1",
+      "actual_transmitted_roles": [
+        "current-draft",
+        "current-final",
+        "proposal"
+      ]
+    },
+    {
+      "batch": "loopfix50-20261122",
+      "next_round": "round2",
+      "prior_accepted": false,
+      "expected_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_transmitted_roles": [
+        "current-draft",
+        "current-final",
+        "proposal"
+      ]
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "next_round": "A-round2",
+      "prior_accepted": false,
+      "expected_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_transmitted_roles": [
+        "current-draft",
+        "current-final",
+        "proposal"
+      ]
+    },
+    {
+      "batch": "trajectories100-20261122",
+      "next_round": "B-round2",
+      "prior_accepted": false,
+      "expected_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_policy_id": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+      "actual_transmitted_roles": [
+        "current-draft",
+        "current-final",
+        "proposal"
+      ]
+    }
+  ],
+  "shadow_design_enabled": false,
+  "synthetic_shadow_checks_passed": true,
+  "original_missing_semantics_preserved": true,
+  "input_hashes": {
+    "evidence\\consistent50-20261122\\source\\consistent_study.py": "5774f36e3dd192e889c09155c44851d8750d6476fbf99452ef6265d5ecc525a3",
+    "evidence\\consistent50-20261122\\plan.json": "aeac4cf93e70f8a330871de4e729352936302465cc9d8c5c2da2c7b5e8b2af3e",
+    "evidence\\consistent50-20261122\\events\\round1-decision.json": "03546145592dc1dff4fa1e9ae6e143aad0c6aa0fac9dac0d403edccd3dac8fa2",
+    "evidence\\consistent50-20261122\\events\\round1-gate0-parent.json": "72a210bd61a25e387badfde3ba440a784ee0e0895de56a6173921889c5895343",
+    "evidence\\consistent50-20261122\\events\\round1-gate0-candidate.json": "2f4fe32b6ea986937491702d89c76e9ff08e7b22e40e98eaf0e42a52a0000dcc",
+    "evidence\\consistent50-20261122\\events\\round1-gate1-parent.json": "583622c6487a5014f7e6a47c90a8c77850a96846c51948db5ded9ee1a7468988",
+    "evidence\\consistent50-20261122\\events\\round1-gate1-candidate.json": "43ed11c8e8a0a3915f5848b8eb6ace9801bf516c9960599d9bfb4c1312eb68a1",
+    "evidence\\consistent50-20261122\\events\\round1-current.json": "418ed2c76bea0d1dc4ae4db46b614808ca61cb8f3001f34391ab2d6ff5c0e483",
+    "evidence\\consistent50-20261122\\events\\round2-decision.json": "e4b243f85d8ede469334111ca06d897e2c2ff45c4b20d32075dfe7b8ac3f53a5",
+    "evidence\\consistent50-20261122\\events\\round2-gate0-parent.json": "bf382c41139be109fd383849f8ad9a6d446fad31318e5112e248814507de03a1",
+    "evidence\\consistent50-20261122\\events\\round2-gate0-candidate.json": "f85be3e98ae2059685de6135754cefcaa32191018579c37c0758f1d4bede0c67",
+    "evidence\\consistent50-20261122\\events\\round2-gate1-parent.json": "5fabc03063a953f8b6c9a2132e820e4e887be1bbe81bd0267123c9d8a4a4d9ce",
+    "evidence\\consistent50-20261122\\events\\round2-gate1-candidate.json": "3d3dc04eb2e71b20d2c6739b87de0cc87cb141939caba533f2976a432bd77f36",
+    "evidence\\consistent50-20261122\\events\\round2-current.json": "20321bc477b93424b08298445e650240a959803b6270dfac66dc31b47a3730b4",
+    "evidence\\consistent50-20261122\\calls\\round2-current-draft.request.json": "c688ce25cca45d67f22539f4ddaf7964020bbf5464619683e30cf6cdd7bb4afe",
+    "evidence\\consistent50-20261122\\calls\\round2-current-draft.response.json": "cf609bebe0dfee2a1db601076fab8b40a0e442080bc5a4b3ea6a2fd508bfb53c",
+    "evidence\\consistent50-20261122\\calls\\round2-current-final.request.json": "0a798f9bf8b21f0f9fe18428b7f953720da82484a816cd4555c5bdfeb9a8a785",
+    "evidence\\consistent50-20261122\\calls\\round2-current-final.response.json": "609e65d4ef38f2db24c5be3e241815874dd0845e341f98b3bbecf4bbfc013c7f",
+    "evidence\\consistent50-20261122\\calls\\round2-proposal.request.json": "da9aef96e0dfba44063285bd65032711be2dd6a3d3c9d5f51a8dd4a765b9d7c8",
+    "evidence\\consistent50-20261122\\calls\\round2-proposal.response.json": "9d027bb7b6301dc70b7ebbbc299ef43b7bd5257ad2beb200f453beea1f2b7b13",
+    "evidence\\loopfix50-20261122\\source\\loopfix_study.py": "cb505d0674cc5297724f3bfd36a9a334dcee5ac207258c5ff040443baf1524ac",
+    "evidence\\loopfix50-20261122\\plan.json": "4d4286c3bcd3e948495deac7c36e5084f14823f1e052d428b106d9656dc1aef6",
+    "evidence\\loopfix50-20261122\\events\\round1-decision.json": "05bc62b83220ee0bd2b4dfeb0ce510f0f97f61f40a631a7d7d474995e81617c4",
+    "evidence\\loopfix50-20261122\\events\\round1-gate0-parent.json": "3ba9f1a8236d1b3303f716fbb5643638f0eb49026a4d580703ce66009815d889",
+    "evidence\\loopfix50-20261122\\events\\round1-gate0-candidate.json": "ff4364333e1808a1b2e393da9cc9a4a587501a235eace6e2998206df0b09bf75",
+    "evidence\\loopfix50-20261122\\events\\round1-gate1-parent.json": "5da3b0504ef605dcb6ed4405cd938b7211b043c184b96ef72e5c01efa922e5b7",
+    "evidence\\loopfix50-20261122\\events\\round1-gate1-candidate.json": "a7b923c5284772c7a9bcf5a73773e82cac5c93507dedbf674c1f8fd287b096ee",
+    "evidence\\loopfix50-20261122\\events\\round1-current.json": "18c9ad6cf44f6ec29c18f6afe2d371264ec907809b5cf0899becf15044ae0cbb",
+    "evidence\\loopfix50-20261122\\events\\round2-decision.json": "e185b3bd7b8b4906e9b8bf1a2a20e1c259131dc47517d99ca3eaf6746beb694c",
+    "evidence\\loopfix50-20261122\\events\\round2-gate0-parent.json": "70e4cebcd703d09fddcefe39b70778d3c7f26b5ef0f522b6bf992d5cf9e620f0",
+    "evidence\\loopfix50-20261122\\events\\round2-gate0-candidate.json": "0296e31d3d6370b73064682b53d99f5b5798551c79cc0735239e2edc66d713b7",
+    "evidence\\loopfix50-20261122\\events\\round2-gate1-parent.json": "f366491704f0c0a5cf9e4b38d80424b3d75c2e49f381ffc37e4e5b2d1c9c29a6",
+    "evidence\\loopfix50-20261122\\events\\round2-gate1-candidate.json": "6e417d5b037ffa9b191a1a664ad477dccc825ac91885fdfe0ce05a72a6e41d5f",
+    "evidence\\loopfix50-20261122\\events\\round2-current.json": "a1809b0c57782b4a580b213227414778530a8442e2e68542ed559eb647ee7f6f",
+    "evidence\\loopfix50-20261122\\calls\\round2-current-draft.request.json": "13beb88729252b33ecccdc1f843ca3747398471170c27e1ddb0a1a1de707b264",
+    "evidence\\loopfix50-20261122\\calls\\round2-current-draft.response.json": "f61990de01af3c86da57951c60a4a9f11bf346435aff103c2f5c52ee9935c032",
+    "evidence\\loopfix50-20261122\\calls\\round2-current-final.request.json": "236a4d4faa44aa6665f0549c5dd4185b91cad6269951965dd3fa693b651a53ec",
+    "evidence\\loopfix50-20261122\\calls\\round2-current-final.response.json": "3b912a885dce0533d4a4df137197f37a67653a57ddcc38018554ffbb98740ead",
+    "evidence\\loopfix50-20261122\\calls\\round2-proposal.request.json": "99554a2a21c16da8c09909c57d7c2282db312f85cda95fdd740b0d8376e75e3c",
+    "evidence\\loopfix50-20261122\\calls\\round2-proposal.response.json": "3ac5ecaf71772b051bc574dbd5b6107e6656cc428c88bfc458897ba911dee103",
+    "evidence\\trajectories100-20261122\\source\\trajectories_study.py": "62104b3dc688ef074ce6f065ff71b37454600330b3aa253fcee4c48b301e1614",
+    "evidence\\trajectories100-20261122\\plan.json": "52e17fb2deb7bb0ada227bae1c77f17355c6ad6a0019aa3a664ea61ad892657d",
+    "evidence\\trajectories100-20261122\\events\\A-round1-decision.json": "81ad9cacd3fddc769b01fc7898def23dc30c198f7acff46a2747bbcfb954a1d4",
+    "evidence\\trajectories100-20261122\\events\\A-round1-gate0-parent.json": "42270c4bdbde5ca08816ea76189819f1494ed3ff18d8dd605dff84274a5901a8",
+    "evidence\\trajectories100-20261122\\events\\A-round1-gate0-candidate.json": "21a32a62eefbb013742e0b7ec9d3f913dbd5869ee831ea79c39b02bf80f7852d",
+    "evidence\\trajectories100-20261122\\events\\A-round1-gate1-parent.json": "36b2a1e8fc6d70fc08e82aef547a0440f1aa4c39f4b8da429d7dd8664b46ab52",
+    "evidence\\trajectories100-20261122\\events\\A-round1-gate1-candidate.json": "38200ecec109d62b7f826373d384e78439aaabd98a135395bf457398a2bf6e9d",
+    "evidence\\trajectories100-20261122\\events\\A-round1-current.json": "cdb922701e4cf5420b87d6df8a462d33374e0b8df22d65ecab846c3d7a53bb11",
+    "evidence\\trajectories100-20261122\\events\\A-round2-decision.json": "64aa4f1c0fd6e1916020e857ea02ebe78fd3a31c3e4a7d38e79bb5bbbedc6265",
+    "evidence\\trajectories100-20261122\\events\\A-round2-gate0-parent.json": "41077ccf67e7d780f16cb0cf63f8c17214e21f1b46d634e50d5a90b1d2b74c78",
+    "evidence\\trajectories100-20261122\\events\\A-round2-gate0-candidate.json": "245998a70d3f5378de35a4be41ef7867eefc13def228376d39b788902730cb72",
+    "evidence\\trajectories100-20261122\\events\\A-round2-gate1-parent.json": "19b52098f0dbca0db3b9054943d67d484266dccfe774eafd9c4e7cca40c9d845",
+    "evidence\\trajectories100-20261122\\events\\A-round2-gate1-candidate.json": "9be7d996c41977b81f834f67fdd092db033ff62ac5da45ee8be619fe9a05c36e",
+    "evidence\\trajectories100-20261122\\events\\A-round2-current.json": "305b0792345966b9d98ed942e33ad29cf4ac966964bf1a3f121acaad03f87998",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-current-draft.request.json": "cea6eff1019a9d7bcdadaa2f8c106334f51b429471fb9ff77949f3ad668ab8ab",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-current-draft.response.json": "f43e25909006460af4375fc0912b464eaa7ec914cf30d53a718c93083bd7f17a",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-current-final.request.json": "9c109d172942a540633d5382540259e84fa22c48d484d940e983bc3f0f305cbc",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-current-final.response.json": "33848c5336fb4b5564f259bbc5c976f39fcd186773cab5df42277a665c22a52d",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-proposal.request.json": "bc8cfe19e48b4b79c55ffd051961605122bb8cb0e1931f6d46e913402d6be086",
+    "evidence\\trajectories100-20261122\\A\\calls\\A-round2-proposal.response.json": "36ef55c287edcb2f58598ecc562422c1c644ac52f05fedccc556fd1dac0c7a7f",
+    "evidence\\trajectories100-20261122\\events\\B-round1-decision.json": "c1196ba48f9e1bbebe6978866e0808a3b17acfc8b7aedd0718cd35fecc576f9c",
+    "evidence\\trajectories100-20261122\\events\\B-round1-gate0-parent.json": "11bc43d8673efcca5a29329f0acddd949e676e99bcde58d3569e423a994ffc6d",
+    "evidence\\trajectories100-20261122\\events\\B-round1-gate0-candidate.json": "60acab2c235ab9894b0bf5ba01a8b8dd975bafe16d33a49752f462dffe105cdd",
+    "evidence\\trajectories100-20261122\\events\\B-round1-gate1-parent.json": "dd2bd5c395367e725c24b7482c9ff9229b4022d0663356ce827c276b12d99cdd",
+    "evidence\\trajectories100-20261122\\events\\B-round1-gate1-candidate.json": "6afd317194eb9cf5659c9321e36683e682018151d5e538adf626b4c03d194fa2",
+    "evidence\\trajectories100-20261122\\events\\B-round1-current.json": "9bb9b1130a6e49ed332b4c3d86d879c870e21ee62a8cd6607d24a0f91636dd32",
+    "evidence\\trajectories100-20261122\\events\\B-round2-decision.json": "ca51e1bccb6dea10d8e348505e8771a5c8b693eed6ad39e6c366942149ad4340",
+    "evidence\\trajectories100-20261122\\events\\B-round2-gate0-parent.json": "41077ccf67e7d780f16cb0cf63f8c17214e21f1b46d634e50d5a90b1d2b74c78",
+    "evidence\\trajectories100-20261122\\events\\B-round2-gate0-candidate.json": "8c781e0e82112c9e26556e59eed5b50c543ac3560c20120b17090830d8c0af5c",
+    "evidence\\trajectories100-20261122\\events\\B-round2-gate1-parent.json": "28a7341b5b42dd7037a024348c9db145d78660f17711e541495de57713cf9005",
+    "evidence\\trajectories100-20261122\\events\\B-round2-gate1-candidate.json": "c793cbc07abb0e1421b8a5991ccead40e79950c6dd2deaa26f3c25f53e8f03f4",
+    "evidence\\trajectories100-20261122\\events\\B-round2-current.json": "a860c30a8d0415185162811bbdde0534ad3b9d5b1c9ad56ac0a0fbb1c32953af",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-current-draft.request.json": "cea6eff1019a9d7bcdadaa2f8c106334f51b429471fb9ff77949f3ad668ab8ab",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-current-draft.response.json": "1b874aeae397e8a8220ec39e6ec4a1ab4adcc289dc0e0a22365a77fd27b0a229",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-current-final.request.json": "4ac52ffc30d023a8376b1b1b274797e3a66bb7cf6b897301d5861ffcfb4c8277",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-current-final.response.json": "91cb6cffef485d22d9c6250cb26868557c5ab98a0b94d4cc26e5a141778c4a5c",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-proposal.request.json": "b23e8976fcd755689543c58c1e33b15aa1756599cd1a2e167e9c9e5ca5ada731",
+    "evidence\\trajectories100-20261122\\B\\calls\\B-round2-proposal.response.json": "e77f0c78b3667fe2629c8e11a5280b5e4dff789ee388a369bfee4c7fc712065f",
+    "gate_replay_core.py": "aabd8604b846f932edb011c919184b0b89214cc1caf09d169198b496830db3d0",
+    "check_gate_replay.py": "3d80f63887b8626d95635ce33db1ddc79e70b90c69b3bb3f77efb7ff3d8cf4dc"
+  }
+}

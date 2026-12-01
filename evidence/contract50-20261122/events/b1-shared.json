@@ -1,0 +1,40 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "artifact": {
+    "run": "water",
+    "decision": "release",
+    "amount": 11.0,
+    "unit": "L",
+    "capacity_L": 11,
+    "window_s": [
+      0,
+      5
+    ],
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "/amount": 10.0
+  },
+  "reference": {
+    "amount": 10.0,
+    "decision": "release",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": false,
+    "decision": true,
+    "evidence": true
+  },
+  "success": false
+}

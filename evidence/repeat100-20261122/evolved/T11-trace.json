@@ -1,0 +1,64 @@
+{
+  "draft": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 7.05,
+      "max_gap_s": 3,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        5
+      ]
+    },
+    "resolved_artifact": {
+      "decision": "release",
+      "amount": 7.050000000000001,
+      "evidence": [
+        "meter.csv"
+      ]
+    },
+    "evaluated_expressions": {
+      "/amount": "=trapz([66.0/60,114.0/60,48.0/60],[0,2,5])"
+    },
+    "evaluated_witnesses": {
+      "/amount": 7.050000000000001
+    },
+    "calculator_errors": [],
+    "internal_consistency_issues": [
+      "decision contradicts the reported amount and capacity_L"
+    ],
+    "scope": "These checks do not establish the correct volume from source data."
+  },
+  "final": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 7.05,
+      "max_gap_s": 3,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        5
+      ]
+    },
+    "resolved_artifact": {
+      "decision": "release",
+      "amount": 7.050000000000001,
+      "evidence": [
+        "meter.csv"
+      ]
+    },
+    "evaluated_expressions": {
+      "/amount": "=trapz([66.0/60,114.0/60,48.0/60],[0,2,5])"
+    },
+    "evaluated_witnesses": {
+      "/amount": 7.050000000000001
+    },
+    "calculator_errors": [],
+    "internal_consistency_issues": [
+      "decision contradicts the reported amount and capacity_L"
+    ],
+    "scope": "These checks do not establish the correct volume from source data."
+  }
+}

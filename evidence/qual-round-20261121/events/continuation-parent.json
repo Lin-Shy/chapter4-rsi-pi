@@ -1,0 +1,44 @@
+{
+  "artifact": {
+    "decision": "hold",
+    "amount": 1.53,
+    "evidence": [
+      "run.json",
+      "balance.csv"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 1.53
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "hold",
+      "amount": 1.53,
+      "evidence": [
+        "run.json",
+        "balance.csv"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=(1960-430)/1000/1.0"
+    }
+  },
+  "files": {
+    "run.json": "{\"batch\": \"continuation\", \"density_kg_L\": 1.0, \"capacity_L\": 1.5}",
+    "balance.csv": "weighing,grams\ntare,430\nloaded,1960\n"
+  },
+  "expected": {
+    "amount": 1.53,
+    "decision": "hold"
+  },
+  "fields": {
+    "amount": true,
+    "decision": true,
+    "evidence": true
+  },
+  "success": true
+}

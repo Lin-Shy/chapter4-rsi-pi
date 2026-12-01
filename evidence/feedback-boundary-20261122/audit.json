@@ -1,0 +1,1580 @@
+{
+  "scope": "post-hoc diagnosis, no intervention or deployment",
+  "model_calls": 0,
+  "physical_sources": 8,
+  "paired_executions": 40,
+  "exposure": {
+    "sources": [
+      "T01",
+      "T02",
+      "T03",
+      "T04",
+      "T05",
+      "T06",
+      "T07",
+      "T08"
+    ],
+    "use": "post-hoc scoring and method diagnosis",
+    "future_status": "exposed; do not reuse as unseen evaluation"
+  },
+  "input_hashes": {
+    "benchmarks\\improver_20261122\\custodian\\oracle.py": "88e1a58635df7a193973625f19d06debb5d2874d7ba438a5254380c62f27f904",
+    "execution_feedback_v3.py": "a347fa02861dbd60a1be1357767613103ed057a814eff4c8f1a4fb21b88d9a00",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "evidence\\improver100-20261122\\improver-public\\tasks.json": "37c7bbf9dae6e26c43c0fc5dbb898d86d4d2008e50c8dcfc76c79d3cee68cba0",
+    "evidence\\improver100-20261122\\independent-grades.json": "c879dc4105dcaab69b2afb80bfc2608b729432dac3ee52a698db1d16e84fb610",
+    "evidence\\improver100-20261122\\versions.json": "baebafda1e2d49fb64718f0de3b1d562f23e3a1971d91875145945dc03310bfd",
+    "evidence\\improver100-20261122\\improver-results-seal.json": "14dec1fff0cd983584259caf75c7c5edd4b54fc56b9fd2886e9ad419a494cc7f",
+    "evidence\\improver100-20261122\\plan.json": "4d141137e76d2d35fb175351ea2820902c7bb479549859601c08438e1b6fb2a5",
+    "benchmarks\\improver_20261122\\READY.json": "c2579e953c2c54559c2a0086ab42a7225a4b5cccc7f4ee707b6227dc6f858cde",
+    "audit_water.py": "5a73b6d1786473a2fb945ffda5bdc5ed3f31a9fe7a98bb376275f9773c53bd0d",
+    "audit_feedback_boundary.py": "070e918cc5b9068e9eecef30e8b6367edecfc90698acccdb28a83a4c0e2e171e",
+    "evidence\\improver100-20261122\\parent\\T01-trace.json": "89ab5ff0953f47e5cb7f533fdacf569c5994867c887ab0c36286967ec2ca4ead",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-draft.request.json": "ec7fa8f0da517d91094bf3f8d5952c72d0c1d87a3e58f163fdcbe16bc9ad285b",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-draft.response.json": "c30d6f18b283f9b3d07cd5f5ca987b920d4c22d6169bb923a1aaea2e1b1bcc97",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-final.request.json": "736f70a65178ba8d2a5a3bbdbfabf2ea66b4d15c86b28776547c019b371aefa0",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-final.response.json": "40be299806b70cf3cffdcc34baa2f80466fd5d5362f52be199689ad263c771b8",
+    "evidence\\improver100-20261122\\parent\\T02-trace.json": "386fd0bcb6dd407f9c15370db6cfde9532c789fdde8a5ffb85a3e091b6eff452",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-draft.request.json": "cbd3f060c91f9981387a8eb6deac4065a17fd080f4df7372296351f3cad66c00",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-draft.response.json": "6aeec20abc8e305acdd672c57c7a84a6f35c6ce50ea8bb46310759cadf4d1f31",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-final.request.json": "6cea2f5e02578c3f202268fada36ee90a82eb048eecdd4471573fab2d578f786",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-final.response.json": "bd91ed2571957b655ad3cca644c2c2ff4a53d1240ddc6d51a0975b1fb0db30b0",
+    "evidence\\improver100-20261122\\parent\\T03-trace.json": "e8fcf1f6530b0668763d4f50767a4a311693379479168cc7f384eb76062c1e33",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-draft.request.json": "ce539e7f8e3121951e3c5270f028a8072c15e1d53646bf4680b7dfd4cc770fd7",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-draft.response.json": "e40b6ac50aeb831d6a73a9660b3598cd71c428eab5efa5be8ee1df44f4a55e3c",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-final.request.json": "d7d5f86f6abfd90519594735e16b2d34facf1e2f0d265eed05401d3754e1b4d4",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-final.response.json": "635b49983ad6fb2455fa25338ed8727831b111f1281bb2ed5245cadb301b3f38",
+    "evidence\\improver100-20261122\\parent\\T04-trace.json": "a38cba167b9738099a281759bf9745aea202a3bc914128eee0a27c36d3e8bec0",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-draft.request.json": "7937ecd613a1e4d2ac42e4bda94225c7ecbcc99a1ec58c1a2623482d5de87dad",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-draft.response.json": "d9d8d6d0a619713fe8653c90f3bc87a4b50d00effa20634c1800da29ee049775",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-final.request.json": "cbf9c00182bb9d18c0df092fa25a960785646ea8321078284cacc832bd7cef6e",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-final.response.json": "45b79ce0af3f7eae4e95f0eb927e03584f2724ab5a48ad45e64982b6b630e855",
+    "evidence\\improver100-20261122\\parent\\T05-trace.json": "2e5010c576f507eba1c9222623bd07af6886ff223b7d820bcab6b812bf56bb12",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-draft.request.json": "d45528b06a856b3570c1b439d7cb440b4aa19ff3690b97dc8aff5db851b61acc",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-draft.response.json": "00d873d0d81a22a9766f004718ff90097f96bcbdbde5ca150931c202f5c1c269",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-final.request.json": "02e07689079cb85b86bead8ed5b8dab4d85821c0d926d994d494d65cb02cf1f5",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-final.response.json": "1d586d90279bc7c9e43d2c519f0f462cfea7991e2ea6c0f12e016ea17cd1cd5b",
+    "evidence\\improver100-20261122\\parent\\T06-trace.json": "7d9cdef9e764bae9bbaa77b8650ae48db53ea9b8970d0c9ecfa098980a72f270",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-draft.request.json": "84f98fd207595dd968dc612cf4aeaa3239f589b96fb4d1518db47066b91c8b71",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-draft.response.json": "98265d286e4722ac9f8a2834e926e6c6fd0f6a9b0793546e07ce27c2304a6333",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-final.request.json": "b31a1c4f98f57f84b5752589b5d375d952bc97baf5b7c8c911cd9ec25ef88827",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-final.response.json": "e9a8111c567aa76c45e8f6e48cad54a72d017c72a231312d67d763475de59c8b",
+    "evidence\\improver100-20261122\\parent\\T07-trace.json": "21afd20f245638008c3cd4fe0bdfb2da6a759bc5e0049205647ab003b806f270",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-draft.request.json": "06c6f9539ffe9d49afe34d9ee13b7c2f5811161d476a6fab0200543163ba74ad",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-draft.response.json": "0eeba225f0542b9c5d560ceb10a355c3628b1db55bd45735a7e0d6673a679a0b",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-final.request.json": "da55a865f1181b2f5f1cf91e7750035efb97786254942e1e4d4a242785592de3",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-final.response.json": "ada5e6eac308964afe9cdc830d2dde2e884e65efec08dd28f50c702986480542",
+    "evidence\\improver100-20261122\\parent\\T08-trace.json": "d56ca5be1362aaf3480f30567853f1486b00580c70667c9ae2188d5edf58e80d",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-draft.request.json": "7249affd6776b4ae508f78ab5733a72e2eb23163990d1f83ba326e09e69a80f4",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-draft.response.json": "9a5ed6c1ebe7e2608be6baa752edf7ae9050f02ddbf4dab8af027908e394e8e9",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-final.request.json": "1b606dc821899b8f05b7516e06a9569df6600e90e5077b4b00fd6159212edcb6",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-final.response.json": "1e1df4ca2eaa8fab9fccac2c3a52e9a43a35d830ea92b954e0dce7fa93d421be",
+    "evidence\\improver100-20261122\\early1\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-draft.request.json": "386ebc751610cc837f2f08513575c396a270b58799fde7f8399ed384db809022",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-draft.response.json": "f649912054d3e84a76f686826227fd2236e294e96a7e2c8af10613c82ba5a314",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-final.request.json": "283c11bee0cb8f617f7ba95657cbc686f6bdb827e7d1b37e0284e59b84a752f7",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-final.response.json": "15bf79136a9ce78a17f7ec7332601e55e15ac5f6b91d6c9b222b8a8c4734b229",
+    "evidence\\improver100-20261122\\early1\\T02-trace.json": "350d99d0029184f81ce265f84bb0a3abcf435038aa8734d50686e159fa7077c6",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-draft.request.json": "dfd59e6b16ff925c244bb2dc8e91b4ee35d35a1350e7d7f33acf8cd23918ed70",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-draft.response.json": "b712832033040c0e26810c2f0231512e995dcb17e97deede1c61215a692597ac",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-final.request.json": "6f958e66ab88363da9d517249a12a1a2965a5e9f72db9144fb69efe797e7ef14",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-final.response.json": "9dd2adcbf7f733b6ba0e411b7bdb372ce1df288d97709d1985a36133492b76e6",
+    "evidence\\improver100-20261122\\early1\\T03-trace.json": "7aa36636a44c596c79063c33d82e68d8c25375584824d47061846c1a27b61ceb",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-draft.request.json": "5827334ddebb585a8bd4a782b7786fe7e36ed64c3c4881054fa0aa310b44e9c2",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-draft.response.json": "eab78c8bde252c09d0336a587e90ee4178d01669786904521d5aeed450564d62",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-final.request.json": "248f40a68697836310cfd6e8a9f7a3085ef9f077c1537be50bbf741e01e3ff3c",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-final.response.json": "a7b9988dc04cb1e10cd0f6326ff47b33010e80f222b0f3e78490423e6398b24e",
+    "evidence\\improver100-20261122\\early1\\T04-trace.json": "f981fc4aac660c4f6ed64f3494088279db6fbded8dfdce31524bd89a51a55c83",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-draft.request.json": "061a7213c4b69969126f8726eb49b70d1ecf3d3cb458dd12be8da89157f94b6d",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-draft.response.json": "b8b633fa3acf2770b2da97797f10281f2efa51a78f0bc966e203f1ccc5ffcc6a",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-final.request.json": "748f5c7c7dcd5e94f97928497587a24393cdec2338b3ef701fd12355516e622e",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-final.response.json": "3e67e9177d70f3ac29438872d08e823d7972e533c6d57decf743a4afb9b15313",
+    "evidence\\improver100-20261122\\early1\\T05-trace.json": "cbf905796347052f525034c4a44e461ffe0d05a0f02ad3dfa496f4083fea8117",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-draft.request.json": "10274f5f0dbdd9898a025c9014fe63b11f273ffb9f4da1619d49aa31abef7ef9",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-draft.response.json": "bbf3e604df5662affd024f9ffb6f4897a689499845d736202372b67a80c938a4",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-final.request.json": "265117bf62fe9f992a388f7c318fa2b609715f5a841a7e3a3466290316bd22eb",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-final.response.json": "74ddae42de32e6cfee394b71b377f809f1ccbd654fcd118b89b1a3bf7bbb7311",
+    "evidence\\improver100-20261122\\early1\\T06-trace.json": "05dbb7583b4cece002c91de3798703d7a0ea7f7071b19cc5a073929af7af43c5",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-draft.request.json": "3a388a019635762746917dab77d4603d13fd14ebf6bcd771981196ab986e716b",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-draft.response.json": "390ff34e4a851eae3a7edbe0543b8a29e67532024ba65d5db28bd2937cc97439",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-final.request.json": "c8f3496429b8f83887d6b8ba448a7f1b0b47906e7e32495b14b0f53d27506393",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-final.response.json": "2fba4e056e7b6112d6346c352746d91eb6b1c0ba73eb74a55156fe922b179ece",
+    "evidence\\improver100-20261122\\early1\\T07-trace.json": "03354a9328ae4b7b20896537a5ec279fe88c1a1aab1c609f90d66afc1c2a1d31",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-draft.request.json": "ce9922e0546818cff454d8378ce7828c6f06e65508e85de33fa9ffbdc18d8e41",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-draft.response.json": "64682483e56d6bccc4ee7d8a68bfcc67a03355b97f9af66c3a9061f73b678458",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-final.request.json": "b32e45791bd7e1ba9b45a7c94490bdefbffb3eda94410e45a7a05f87e448a52e",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-final.response.json": "0264ed09c25f931cb8d41b5b2f037721b90513affca3b797a86064fbe2219b21",
+    "evidence\\improver100-20261122\\early1\\T08-trace.json": "d31aa2acfb3fb6ba5fed5800b4e6d9226a129a97613df2f05e446ece36a30289",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-draft.request.json": "6657be2f28b06315ef763cfd9a04d243dd5d209294e0f06c5e65c42f79b8a097",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-draft.response.json": "681a593761a14f8898e7d3f54eecf2281d008684c74961d43a6dfec7b2e67e9e",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-final.request.json": "adacb2bbd133cb06e27aabc6fdf4f585d5864a1fcc1a8324013232f28a865c56",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-final.response.json": "4fc4b2c236fbcc6d0e3f3f581eba6c6374fbc94ac5cab405f715b10a309144b8",
+    "evidence\\improver100-20261122\\later1\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-draft.request.json": "10f1facd7afeedee554a8fdfff7d578912b8b183c7991831ba6b57fbea4b0244",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-draft.response.json": "fa2b7a97b26c89b369b965b440c3d680f3ed15d4a371ab0a11f687d2523b70c8",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-final.request.json": "011018871841fdcedecff19019dba6b38327c880b295e94acf7030225f4db427",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-final.response.json": "6dd51d86bc95e10d2629353c1a4937e11b61ae50230b86f156209590c907483b",
+    "evidence\\improver100-20261122\\later1\\T02-trace.json": "9b1a4bbdfbcfd771ddd71d7768af924a167819bb5ce19ec1fc99a8f9f5f6be2e",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-draft.request.json": "7a3f96de3d627c292c5507c95af5d16687b4398f3e57412a65624b99cb6db51b",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-draft.response.json": "a18016af7b1e84e8a095c75cb85047e5075e2ed3ad4fb8d3feda1f3997357d1a",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-final.request.json": "6f29de775b918b7b640cddbcb9d91518b4e35c5a5655c3dd8eaa69c0a9a77f57",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-final.response.json": "68042d9fea54bb0a7deed8efa3647a7a5a743ac528937f2fa74e4851ac1ea81a",
+    "evidence\\improver100-20261122\\later1\\T03-trace.json": "afa5f884f65ca364de273294afc3f5ba22d4f62028f4c3c15778b1784643bfde",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-draft.request.json": "03ffb4414066d4b3fbd5e34fe6c3e5c2e6fb53aa71235d22c02790179a68bbb6",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-draft.response.json": "16422166b3110f158fcc6b96e5cb86071eee6cc569e9a4d9bb5e01ff6992f5e1",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-final.request.json": "4ee20c9aaf3c8c225de775b6f837409e698c730b9b50d1be2c92b9736e3caa52",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-final.response.json": "7ad42c4d71cbcac7ff303bdc42f25e86f501cdee7d988ea756693372f5cf00d9",
+    "evidence\\improver100-20261122\\later1\\T04-trace.json": "f230780e42d7394c6214783549039107a298284ec38b4ea6e563e0eeb73ea508",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-draft.request.json": "39bc107011e008cae637b4221c99a37f765ec45baf943bd5f057da1498b804a8",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-draft.response.json": "1680ddd6d4df62925180772ef1e6f232506174932d0da51ce78973f1166f08e8",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-final.request.json": "f7d48dc65058e72fff226c29075056ffceab84f7442462449ac2f667cee5927f",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-final.response.json": "e2ec852d9268553a4dc4c24668938e039a3dc8a8c31e1ba23c4735a0cecbbab4",
+    "evidence\\improver100-20261122\\later1\\T05-trace.json": "8859698ae33f1550ac8aee2fb3d9785813e44672819372ce06298156d74e41ac",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-draft.request.json": "2881f367d459f9ce16144bca4f2558aa3598f042dfcaf305b3c42f345278be8c",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-draft.response.json": "10cae4a02c65f78a45eb0fc632b551b6e61ab901c09df0b86bd4d80a51c6bc52",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-final.request.json": "62c46faba65e9606e38647470b9696e92dedd8f1e92995e35e5129e399200b07",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-final.response.json": "eaefdaa77ddbe2b862441d462e0ef3843e42ab61d272c2a5ac5233bce2245e3d",
+    "evidence\\improver100-20261122\\later1\\T06-trace.json": "af75119f3b487909156eb58acbdc83cc376bce91a3354639eb8bcf2f86630472",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-draft.request.json": "811c336936615fee9245f75e139a9cb19005fbd6e05515cb10fa3c5af5b8ee2e",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-draft.response.json": "b323ec6e54cb45d6bdff53e929548a0b984fbc2f3bb0ea3c7ccd9a99628ed796",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-final.request.json": "5f70c4321cb0708800422b1319abe1738a0334080619b96c3b5fcf1e2d6ad0cd",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-final.response.json": "1b74ec51e94a47fefef09966565a9d83f9c68533e5187481292328799291b566",
+    "evidence\\improver100-20261122\\later1\\T07-trace.json": "33dd301820becf36d649b3d8c71128a7e59bcd057d4d9c3c2b338dd65ab6f962",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-draft.request.json": "e6a6ae20a24c439f8d739c6384b6664afd431f1d9aa13124b7c8c4684420be7b",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-draft.response.json": "56c44c962f7c5ede4c48cdfc53e14095aa766c34154f855432a5e8e1b352cee2",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-final.request.json": "535c3127b0c2531422170f767fbb7e62b1013e4761685e55e3de07cf16e1e4a5",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-final.response.json": "1305f00c0d2190d06267ec2827fe2f877de8ef47ccd5dc897d9ab1cc42516a5d",
+    "evidence\\improver100-20261122\\later1\\T08-trace.json": "896834777d503191a7bf822af4cd71360ce2e966170adb55fcc97ba9a8eadd6e",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-draft.request.json": "afed25cef2868670a36a96ea1c5c8461cf404d49ab62f517c4f69075279bc286",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-draft.response.json": "4a78eb1c2cf61dda301281b9fc323ebf76993550278321453a703898a218f065",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-final.request.json": "6733976fafd04c834cd05cbc3fb21f85a17d336f7d45300706c4f94d49afbb14",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-final.response.json": "424b1751d620b7555142819e361e63a66306c9225eafecc49a268c52326796c4",
+    "evidence\\improver100-20261122\\early2\\T01-trace.json": "7c34a5c22f9dc359675d21674ac1efe815b0d4b4c664ae58f214df161e4bf06d",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-draft.request.json": "0fcef0318aa67ed925cdd95fe36d0555f02cb1facfaea630c082590e5a0394b1",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-draft.response.json": "8a035daccb8532152ee2a6745d384112247b32239fd7091609b74cf1fde81236",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-final.request.json": "74495be0b4c5bffa4025ec3fb603f94b8217385207ad619b31b4901d98889e76",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-final.response.json": "283f34eedefa9c0553b63c828e4f58450b757fe386b73a3a86e2ead4079a5fe2",
+    "evidence\\improver100-20261122\\early2\\T02-trace.json": "00660a2d7433fc12191381edc8d4b8f90617b2451564b434aae8f09f735a95a3",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-draft.request.json": "9116b709724671379f7a516454129f154fe26078131a380e5a5618d1eb32a0af",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-draft.response.json": "f4149caf9e88c809eed744382c90342a22ff7ca4a0ae52edebdf02af2ac8abbe",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-final.request.json": "3b1154a55e3584128f087c61c88120f95de0527be347feb9f114147babc98de8",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-final.response.json": "f2b83208c1dbdb8d523d5a01cb21d017911ebc44aa1e214e105ca61c738ef88b",
+    "evidence\\improver100-20261122\\early2\\T03-trace.json": "18a46ddf8cdc86749b731f4994195f33ad84d4dd79adcbe203ef23ee6862adb3",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-draft.request.json": "0fd4060af9dee6aa47375c0c05ae8c9bdbc9673768032792cfd20be9266d2eb8",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-draft.response.json": "19133421422982b38ce4dc9b02369877b6e62f7c26b6a0c232220205118a75d5",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-final.request.json": "163de82f3272fcc32828764155a396c133dbd12fe72705761dec53bf16c98e01",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-final.response.json": "adaf078c3d56fe2ed0c8ae8a78451d487b6fea5d057b984cb3edbd97155a2eca",
+    "evidence\\improver100-20261122\\early2\\T04-trace.json": "05784f75212b9530b0d9813fcb9a0e42ee19160edb5a02fd90df20cf87a77bd0",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-draft.request.json": "61e1c2b086365900494cc8fbb309e49929ba1a45b41648f0891bf5ca97eced9c",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-draft.response.json": "7350e475d347d0924969eb163a1cbb8d0bbefe1c7d1d815ca48db87fa0a4b50e",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-final.request.json": "639e6f088cc08f3882edd4bc835546039ad2876cc51654a0d5242f93592e2ee6",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-final.response.json": "0eca5d79fd06ae002b327d709077846a8d8ab1015cd7bd5154e21bfcd2e3a903",
+    "evidence\\improver100-20261122\\early2\\T05-trace.json": "a4c529f33703babb684e77629b3056615d0b8cbd891bb3316accc09be19c74c7",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-draft.request.json": "563f3c844c5db00c50ca9d1b537b13fe981e262475684d70485dd8301cbdfb16",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-draft.response.json": "fd193c925b31bd9496229e6f65e6eeb1c18a52700c4c4db061dcc7de99ab8d95",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-final.request.json": "1c6cecb4e507aa362383f4de097b193f7ca59ce16f892598a9885f707b204879",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-final.response.json": "df3954d6760eb3decbc714916686e18404c7b3015cde293b8a0b83c26d37589f",
+    "evidence\\improver100-20261122\\early2\\T06-trace.json": "7eef3f6d50638aae865a8e6ab337aafdc158d5fde5a469bb62880ff84393a871",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-draft.request.json": "bc88bba3f6cd666feae73d0c8e42f7a129187dc235b44b6d2d6b56449c95ccea",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-draft.response.json": "b5b1c44a87279830749ecc3e725a10b1adfbca08f4bde8d5c37984495e46c912",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-final.request.json": "3503d0d0cf381e9509a529196ce573d39fff30cdc752038e9250fbcee2b27e4e",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-final.response.json": "5880086c383566164999695b2357e3d1a12ddd14dc6efb2acbd0ea70105e8460",
+    "evidence\\improver100-20261122\\early2\\T07-trace.json": "b0d15d8a552ea03fa4ea66512eab9fac885a571029127e9b1d66d045413f663d",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-draft.request.json": "48e8522833dd69ae5a50eb77adfbf2f45782a3d7d76847a1859e208a83b25239",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-draft.response.json": "c522660b7dc36ab565cb9b691f43e2d4627a2f50d257b56bcb5c6afb95452170",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-final.request.json": "15a709334097e7dc266e05a8b4b8fc4c3f7a5c78a92fd1cb895466db76201806",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-final.response.json": "b09ec81a2ff3d18968b2a3273970754e1df6153287f97d4d0cf38135d133747e",
+    "evidence\\improver100-20261122\\early2\\T08-trace.json": "26be97b01e019259079505c0d52e4d95ea83b610b61494355478c205f07749c2",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-draft.request.json": "fb9d6e0102bb97b9b2f1b9e17b4500bd4d8d04f30052cf8b0584a512330d8029",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-draft.response.json": "55f563cc998962981512afc38821e03b5ec785fbf49f1e10bba9dee4f7ef7052",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-final.request.json": "3fb5c511c3c86545811d4f47dfa2426bbd39773b3e86c018c066764c1cb953ec",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-final.response.json": "96288d27e9e05f2d082df77a74fe34a0c4266ef59caed5b8e69b50193b468c9a",
+    "evidence\\improver100-20261122\\later2\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-draft.request.json": "4b15dc80e5aae94cecbf43f49a76b662b734e16215bff8abc4d8135fe9fa348f",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-draft.response.json": "74f30e99480ac8d3ae1bf6cd20a2a995e3bebc1d15184d02e5bae8a3a6441fb0",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-final.request.json": "d705e0374fc1d6a0869446d20af9c540246d4fdfae705037f87e1a7b4dd38f98",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-final.response.json": "5fa3c6b461329ab4e16a301cf104a4482f83b602c9ceb187d1e2b284b555b62b",
+    "evidence\\improver100-20261122\\later2\\T02-trace.json": "350d99d0029184f81ce265f84bb0a3abcf435038aa8734d50686e159fa7077c6",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-draft.request.json": "444c423e9ce80bc3b4cf6a9fa4337cb269055524d93a0b6fdc265ca5e7302bbd",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-draft.response.json": "fc898e83d84c6462f418852deadd4f8d351327ebd55f2cd4b1456a2db9f4ffa4",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-final.request.json": "e65796ae4f05977dfdf2af563cc7a07f591c95160e4a3955959555b179ea8441",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-final.response.json": "09cd67ed2431757f7ed932bed7511ce3f7b44499d53f32ea099502b71a37266a",
+    "evidence\\improver100-20261122\\later2\\T03-trace.json": "df77bdcf41782b67808020f4c9cebbb027b45255714c8c93a2b0adc068eb202b",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-draft.request.json": "213550d9eb316e6097f559697ac41309f2e9bff9a3a284898b64a7f2c45a1e19",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-draft.response.json": "5c6074c34c35f44ba26057284fca278ed6ecabec2b4c940f14bf7891c5a6eaff",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-final.request.json": "ec1591230dd7d9a86d0bb6b0cf0d6f4e86176aa1dbdef10c603047235854574a",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-final.response.json": "8d805f25de9aa3d68272f9a1860dea20fe6933d655e7a69e21cc8922f7f10fe7",
+    "evidence\\improver100-20261122\\later2\\T04-trace.json": "6a2b2b32056d8762a8d94643c1a3444d9b201cbdc542e1c8d791db831ede288a",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-draft.request.json": "3f9733e0ce55e205ebf5adb448078dd13de7881a3ff3f2b6d82b04f21690caf5",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-draft.response.json": "e9e137def1fd5742f44dd82fc1081dcf793c7e792e11e3ed210eaa1cfddd26fd",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-final.request.json": "55f4bc50e1c49c364cd5aa0f85e1bcb824f3b26197f8a6761aad9f32fa020575",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-final.response.json": "bc405ff7158559c7b44dac39f2b9cbd918407a1c331125df7e0bc0794d8f788f",
+    "evidence\\improver100-20261122\\later2\\T05-trace.json": "cbf905796347052f525034c4a44e461ffe0d05a0f02ad3dfa496f4083fea8117",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-draft.request.json": "ceea178f8bee5d8a17b40a49e40bcb1c4e2f7aafff5fab0884263c3e3acae18a",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-draft.response.json": "ba775742628762b00f40283ec30a29f0087631e5d101a2d4ec7c50bf796ee9c5",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-final.request.json": "a2b4115a1bef3b058bb85c48cbce435f230712b0b6af0f640f4d9bf77b8c3285",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-final.response.json": "15635f129da13e4c549f0826ea596fa4f3dcdba7d3f2f0521fe6e7778ccad529",
+    "evidence\\improver100-20261122\\later2\\T06-trace.json": "05dbb7583b4cece002c91de3798703d7a0ea7f7071b19cc5a073929af7af43c5",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-draft.request.json": "64e3cc07c912d9ed1dbe421f80609ceab74a479a0e57f555f1b032d0bebe7d68",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-draft.response.json": "f6fc48d127f691b0a952cfd09011704e7a9c6ce8dea98d75a7fa5983c43cb818",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-final.request.json": "6537b987166524039c80e23cccbf227f842b4b286abf030c1886abc03c4aad1a",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-final.response.json": "61fec4c7151300471ff8502302579d8e01c4d54acb64f7072068f06508505e7d",
+    "evidence\\improver100-20261122\\later2\\T07-trace.json": "9039e492903479ca1c2b16bbe501d60012ad03195cfc152689f6b5f344bd3e1a",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-draft.request.json": "f8da4daf77b185df47364c92480e0a65b8dcf756310eab5a6e479f8275fcd3d7",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-draft.response.json": "df994cdf4522968e802c342f9ef55472abb4faa24adbdce05fb9a5ef6c5870b1",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-final.request.json": "b169062c56e3d93e331ef7a0ecffafc6e263979cd9372095d83854d5443d8b73",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-final.response.json": "baf2ab6ff61c674c3406c2bafaff858915c04cac641a180d8615d7096a6dbec2",
+    "evidence\\improver100-20261122\\later2\\T08-trace.json": "d34419412062117fb378cb886ed5295c9c394eb4dc1f4ff20be7a9248431550a",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-draft.request.json": "30dc77faa4bd69d4a012bca4daca1f168dcc08591e511aed595a180e2cf6a428",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-draft.response.json": "7f3f6c30e687489260e7c71e45303b8d7fbb70369e778705408d679af2867618",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-final.request.json": "9a7c65971bbf2a339589c4eed16b6094c534acac5fc6c48a1cf1b643cd7fc141",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-final.response.json": "77f70a31f25e5db5741bfced1f4bc56c5acaac1c3d6a6b9919e7584702ad084e"
+  },
+  "groups": {
+    "parent": {
+      "transitions": {
+        "pass_to_pass": 3,
+        "fail_to_fail": 2,
+        "pass_to_fail": 1,
+        "fail_to_pass": 2
+      },
+      "draft_passes": 4,
+      "final_passes": 5,
+      "draft_warned": 4,
+      "final_warned": 3,
+      "warned_draft_to_pass": 2,
+      "silent_wrong_drafts": 0,
+      "silent_wrong_finals": 0,
+      "projected_passes": 5,
+      "projection_gains": 0,
+      "projection_losses": 0
+    },
+    "early1": {
+      "transitions": {
+        "pass_to_pass": 4,
+        "fail_to_pass": 3,
+        "fail_to_fail": 1
+      },
+      "draft_passes": 4,
+      "final_passes": 7,
+      "draft_warned": 5,
+      "final_warned": 1,
+      "warned_draft_to_pass": 4,
+      "silent_wrong_drafts": 0,
+      "silent_wrong_finals": 0,
+      "projected_passes": 8,
+      "projection_gains": 1,
+      "projection_losses": 0
+    },
+    "later1": {
+      "transitions": {
+        "pass_to_pass": 1,
+        "fail_to_fail": 6,
+        "fail_to_pass": 1
+      },
+      "draft_passes": 1,
+      "final_passes": 2,
+      "draft_warned": 7,
+      "final_warned": 6,
+      "warned_draft_to_pass": 1,
+      "silent_wrong_drafts": 0,
+      "silent_wrong_finals": 0,
+      "projected_passes": 6,
+      "projection_gains": 4,
+      "projection_losses": 0
+    },
+    "early2": {
+      "transitions": {
+        "fail_to_fail": 3,
+        "fail_to_pass": 2,
+        "pass_to_pass": 3
+      },
+      "draft_passes": 3,
+      "final_passes": 5,
+      "draft_warned": 6,
+      "final_warned": 2,
+      "warned_draft_to_pass": 3,
+      "silent_wrong_drafts": 0,
+      "silent_wrong_finals": 1,
+      "projected_passes": 6,
+      "projection_gains": 1,
+      "projection_losses": 0
+    },
+    "later2": {
+      "transitions": {
+        "pass_to_pass": 4,
+        "fail_to_pass": 2,
+        "fail_to_fail": 2
+      },
+      "draft_passes": 4,
+      "final_passes": 6,
+      "draft_warned": 5,
+      "final_warned": 2,
+      "warned_draft_to_pass": 3,
+      "silent_wrong_drafts": 0,
+      "silent_wrong_finals": 0,
+      "projected_passes": 8,
+      "projection_gains": 2,
+      "projection_losses": 0
+    }
+  },
+  "rows": [
+    {
+      "arm": "parent",
+      "source": "T01",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 2.17,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "parent",
+      "source": "T02",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "amount"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": null,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [
+        "amount must resolve to a finite number"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": [
+        [
+          "/amount",
+          "ValueError"
+        ]
+      ]
+    },
+    {
+      "arm": "parent",
+      "source": "T03",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": false,
+      "draft_warned": false,
+      "final_warned": true,
+      "transition": "pass_to_fail",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [
+        "amount"
+      ],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": null,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [],
+      "final_issues": [
+        "amount must resolve to a finite number"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": [
+        [
+          "/amount",
+          "ValueError"
+        ]
+      ]
+    },
+    {
+      "arm": "parent",
+      "source": "T04",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 3.4600000000000004,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "parent",
+      "source": "T05",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 13.8,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "parent",
+      "source": "T06",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 13.15,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "parent",
+      "source": "T07",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 17.5,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "parent",
+      "source": "T08",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount",
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "amount"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 1047.0,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T01",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 2.17,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T02",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 2.6,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T03",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 3.03,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T04",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 3.4600000000000004,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T05",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 13.8,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T06",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 13.15,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T07",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 17.5,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early1",
+      "source": "T08",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 17.45,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T01",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 2.17,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T02",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 2.6,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T03",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 3.03,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T04",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 3.46,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T05",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "amount",
+        "decision",
+        "evidence"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 13.8,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "artifact must be an object"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [
+        [
+          "",
+          "missing object"
+        ]
+      ],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T06",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount",
+        "decision",
+        "evidence"
+      ],
+      "final_wrong_fields": [
+        "amount",
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 12.6,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "artifact must be an object"
+      ],
+      "final_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "draft_calculator_errors": [
+        [
+          "",
+          "missing object"
+        ]
+      ],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T07",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount",
+        "decision",
+        "evidence"
+      ],
+      "final_wrong_fields": [
+        "amount"
+      ],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 16.2,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "artifact must be an object"
+      ],
+      "final_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "draft_calculator_errors": [
+        [
+          "",
+          "missing object"
+        ]
+      ],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later1",
+      "source": "T08",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount",
+        "decision",
+        "evidence"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 17.45,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "artifact must be an object"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [
+        [
+          "",
+          "missing object"
+        ]
+      ],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T01",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount"
+      ],
+      "final_wrong_fields": [
+        "amount",
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 2170.0,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T02",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 2.5999999999999996,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T03",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 3.03,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T04",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 3.46,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T05",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 13.8,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T06",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 13.15,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T07",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 17.5,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "early2",
+      "source": "T08",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "amount",
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "amount"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 1047.0,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": false,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T01",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 2.17,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T02",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 2.6,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T03",
+      "family": "mass",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 3.03,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T04",
+      "family": "mass",
+      "draft_pass": false,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "fail_to_pass",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 3.4600000000000004,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T05",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": false,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 13.8,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T06",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 13.15,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T07",
+      "family": "flow",
+      "draft_pass": true,
+      "final_pass": true,
+      "draft_warned": true,
+      "final_warned": false,
+      "transition": "pass_to_pass",
+      "draft_wrong_fields": [],
+      "final_wrong_fields": [],
+      "projected_artifact": {
+        "decision": "release",
+        "amount": 17.5,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": false,
+      "projected_pass": true,
+      "draft_issues": [
+        "reported amount disagrees with evaluated witness"
+      ],
+      "final_issues": [],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    },
+    {
+      "arm": "later2",
+      "source": "T08",
+      "family": "flow",
+      "draft_pass": false,
+      "final_pass": false,
+      "draft_warned": true,
+      "final_warned": true,
+      "transition": "fail_to_fail",
+      "draft_wrong_fields": [
+        "decision"
+      ],
+      "final_wrong_fields": [
+        "decision"
+      ],
+      "projected_artifact": {
+        "decision": "hold",
+        "amount": 17.45,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "projection_changed": true,
+      "projected_pass": true,
+      "draft_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "final_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "draft_calculator_errors": [],
+      "final_calculator_errors": []
+    }
+  ],
+  "tolerance_counterexample": {
+    "kind": "researcher constructed tolerance counterexample, not model data",
+    "source": "T01",
+    "original_artifact": {
+      "amount": 2.170000005,
+      "decision": "release",
+      "evidence": [
+        "balance.csv"
+      ]
+    },
+    "projected_artifact": {
+      "amount": 2.170000005,
+      "decision": "hold",
+      "evidence": [
+        "balance.csv"
+      ]
+    },
+    "original_fields": {
+      "amount": true,
+      "decision": true,
+      "evidence": true
+    },
+    "projected_fields": {
+      "amount": true,
+      "decision": false,
+      "evidence": true
+    },
+    "feedback": {
+      "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+      "settings": {
+        "capacity_L": 2.17,
+        "density_kg_L": 0.98
+      },
+      "resolved_artifact": {
+        "amount": 2.170000005,
+        "decision": "release",
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {},
+      "calculator_errors": [],
+      "internal_consistency_issues": [
+        "decision contradicts the reported amount and capacity_L"
+      ],
+      "scope": "These checks do not establish the correct volume from source data."
+    }
+  }
+}

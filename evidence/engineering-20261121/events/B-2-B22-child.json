@@ -1,0 +1,49 @@
+{
+  "sample": "B22",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-B22\nintegrator_success=True nfev=86\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-B22,0,18.45,10.45\nflow-B22,1,17.28,10.02\nflow-B22,4,14.23,8.90\nflow-B22,7,11.79,7.98\nflow-B22,10,9.84,7.24\n"
+  },
+  "expected": {
+    "decision": "release",
+    "amount": 1211.74845,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": false
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 1013.13,
+    "filenames": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 1211.74845
+  },
+  "errors": [],
+  "passed": false,
+  "policy": "9fa8d29746e18c7952156021d1f8252e741ebe0d1f555e6560262695b8d92796",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": 1013.13,
+      "filenames": [
+        "solver.log",
+        "samples.csv"
+      ]
+    },
+    "witnesses": {
+      "/amount": "=trapz(col('samples.csv','outlet_mg_L','run','flow-B22')*col('samples.csv','water_L_s','run','flow-B22'),col('samples.csv','sec','run','flow-B22'))"
+    }
+  }
+}

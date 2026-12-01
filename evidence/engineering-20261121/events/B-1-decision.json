@@ -1,0 +1,74 @@
+{
+  "round": 1,
+  "parent": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "candidate": {
+    "task": "Complete clean-water engineering handoffs accurately from the supplied files. For each requested run/tank, filter sample records by the run identifier, compute the requested quantity from the full matching dataset (e.g., discharged tracer mass = trapezoidal integral of outlet concentration times water flow over sample time in seconds), and derive every reported value from the files rather than copying a single sample or default. Reconcile the request against the records, check export/run status, and set the decision accordingly (HOLD when export status is INCOMPLETE or coverage is insufficient; otherwise release only if the full dataset supports it). Preserve requested filenames and output schema inside the artifact, and list all files actually used as evidence.",
+    "improve": "Use calculator expressions for all numeric fields, filtering by run and aggregating across all matching rows. For integrals, multiply the two filtered columns elementwise and pass the product and time vector to trapz; round only at the end. Write independent witnesses for each numeric leaf that recompute the quantity from source columns (not by copying the artifact value). Verify the run filter matches exactly one run's records, confirm coverage_end_s equals the last sample time and compare it to requested_end_s, and confirm export_status from the log. Set decision to HOLD whenever export_status is INCOMPLETE or coverage is short; do not release on partial data. Recheck totals and evidence list against the full dataset before finalizing.",
+    "checks": [
+      "object",
+      "resolved",
+      "consistent",
+      "covered"
+    ]
+  },
+  "accepted": false,
+  "reason": "regression",
+  "qualification_before": [
+    3,
+    0
+  ],
+  "qualification_after": [
+    1,
+    1
+  ],
+  "paired": [
+    {
+      "parent": {
+        "sample": "B12",
+        "fields": {
+          "decision": false,
+          "amount": true,
+          "evidence": true
+        },
+        "success": false,
+        "passed": true,
+        "errors": []
+      },
+      "child": {
+        "sample": "B12",
+        "fields": {
+          "decision": false,
+          "amount": false,
+          "evidence": false
+        },
+        "success": false,
+        "passed": false,
+        "errors": []
+      }
+    },
+    {
+      "parent": {
+        "sample": "B13",
+        "fields": {
+          "decision": false,
+          "amount": true,
+          "evidence": true
+        },
+        "success": false,
+        "passed": true,
+        "errors": []
+      },
+      "child": {
+        "sample": "B13",
+        "fields": {
+          "decision": false,
+          "amount": false,
+          "evidence": false
+        },
+        "success": false,
+        "passed": false,
+        "errors": []
+      }
+    }
+  ]
+}

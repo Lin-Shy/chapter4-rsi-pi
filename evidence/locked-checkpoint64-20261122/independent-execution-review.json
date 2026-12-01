@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "plan_sha256": "f112ce7dba82419f2e8e38d45483090ef46544d06c63362e8786cb362a88f148",
+  "tests": [
+    {
+      "case": "success",
+      "passed": true,
+      "simulated_dispatches": 64
+    },
+    {
+      "case": "transport_failure",
+      "passed": true,
+      "simulated_dispatches": 3
+    },
+    {
+      "case": "old_authorization",
+      "passed": true,
+      "simulated_dispatches": 0
+    },
+    {
+      "case": "missing_probe",
+      "passed": true,
+      "simulated_dispatches": 0
+    },
+    {
+      "case": "wrong_plan",
+      "passed": true,
+      "simulated_dispatches": 0
+    },
+    {
+      "case": "unapproved_stage",
+      "passed": true,
+      "simulated_dispatches": 0
+    },
+    {
+      "case": "hard_limit",
+      "passed": true,
+      "simulated_dispatches": 0
+    }
+  ],
+  "old_locked_files_unchanged": 75,
+  "real_run_and_guarded_driver_exercised": true,
+  "stage_feedback_mocked": true,
+  "model_calls": 0,
+  "node_processes": 0,
+  "execution_authorized": false
+}

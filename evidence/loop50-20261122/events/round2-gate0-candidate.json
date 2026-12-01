@@ -1,0 +1,54 @@
+{
+  "policy": "d2f6b58bedaafd54a15516a393294d520d128ab3e4245dc669e9de77e3c68863",
+  "trace": {
+    "draft": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.874
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 8.174,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 8.174
+      },
+      "calculator_errors": []
+    },
+    "final": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.874
+      },
+      "resolved_artifact": null,
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {},
+      "calculator_errors": [
+        [
+          "",
+          "missing object"
+        ]
+      ]
+    }
+  },
+  "artifact": null,
+  "reference": {
+    "amount": 8.174,
+    "decision": "hold",
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "fields": {
+    "amount": false,
+    "decision": false,
+    "evidence": false
+  },
+  "success": false
+}

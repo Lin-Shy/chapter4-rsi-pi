@@ -1,0 +1,1 @@
+{"study":"loopfix50-20261122","protocol":"LOOPFIX_PROTOCOL.md","requested_package":"loopfix_20261122","arms":["single","fixed","evolved"],"tasks":4,"cases":8,"expected_deliveries":12,"expected_judgments":24,"require_new_physical_sources":true,"release_after_version_lock":true,"previous_ledger":"loop50-20261122: 46 requests including 4 separate format diagnostics"}

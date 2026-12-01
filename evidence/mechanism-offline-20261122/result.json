@@ -1,0 +1,103 @@
+{
+  "model_calls": 0,
+  "scope": "exposed development gates only",
+  "controls": "researcher authored, not agent improvement",
+  "gate_order": [
+    "mass",
+    "L/min ascending",
+    "L/min descending",
+    "L/s ascending",
+    "L/s descending"
+  ],
+  "false_accept_false_reject": {
+    "parent": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "sort_only": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "units_only": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "both": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ]
+  },
+  "task_instruction_unchanged": true
+}

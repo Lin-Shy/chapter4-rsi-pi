@@ -1,0 +1,46 @@
+{
+  "artifact": {
+    "decision": "release",
+    "amount": 9,
+    "evidence": [
+      "settings.json",
+      "records.json"
+    ]
+  },
+  "expressions": {},
+  "witnesses": {
+    "amount": null
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "release",
+      "amount": 9,
+      "evidence": [
+        "settings.json",
+        "records.json"
+      ]
+    },
+    "witnesses": {
+      "amount": "=max([30-21, 20-15])"
+    }
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "official": {
+    "id": "C4X03",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "sample": "C4X03"
+}

@@ -1,0 +1,22 @@
+{
+  "versions_sha256": "d981eb7c3a6e1fc7ff7afdca69966db9513dbef32770f6eeb64af15d719da43b",
+  "files": {
+    "single-decisions.json": "a6656483e702a52b0e92dc592da6c577a5b1a6fd5b8db515fae5c83607a3096c",
+    "fixed-decisions.json": "a6656483e702a52b0e92dc592da6c577a5b1a6fd5b8db515fae5c83607a3096c",
+    "evolved-decisions.json": "a6656483e702a52b0e92dc592da6c577a5b1a6fd5b8db515fae5c83607a3096c",
+    "T01-single.json": "c619afd0fe4a381a4081a8d6dbe501b0d32c835b1fbeee765f0890b797818ecb",
+    "T01-fixed.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T01-evolved.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T02-fixed.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T02-evolved.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T02-single.json": "c7f3035092ab8246d8e788c40bf96e62e5287beed42c1faa9196d4a254c1b480",
+    "T03-evolved.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T03-single.json": "c619afd0fe4a381a4081a8d6dbe501b0d32c835b1fbeee765f0890b797818ecb",
+    "T03-fixed.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T04-single.json": "deba4642d5bab4935881445abe91aaf94e32b827d483f6981efa6f5019c7a54b",
+    "T04-fixed.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+    "T04-evolved.json": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+  },
+  "tasks_sha256": "0b810f7b62990f2e1760b6483c22eb3943d327ef7294215c72ee43bdeed606ba",
+  "cases_sha256": "9facac381802476fa6fd4c0ee37962a8ada7ffa26461ff42c56499dc6498164b"
+}

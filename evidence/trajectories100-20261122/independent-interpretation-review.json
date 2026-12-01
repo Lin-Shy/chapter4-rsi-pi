@@ -1,0 +1,13 @@
+{
+  "verified": true,
+  "round1_accepted": {
+    "A": false,
+    "B": false
+  },
+  "accepted_candidate": "A2",
+  "accepted_update_followed_by_another_development_round_in_this_batch": false,
+  "actual_post_acceptance_round_evidence": "consistent50-20261122",
+  "B2_parent_development_missing_final_response_retained": true,
+  "misacceptance_rate_established": false,
+  "maintenance_model_calls": 0
+}

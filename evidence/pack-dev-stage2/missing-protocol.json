@@ -1,0 +1,16 @@
+{
+  "prior": 109,
+  "limit": 1,
+  "sample": "C4X01",
+  "payload_sha": "ef0fa1739fa1d99f318fdafeb0beb9a4aaa627cdb7a4eec006de34ee00af2827",
+  "policy": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "source": "c5e5717f765b81603a54188bee9d38614eb54601092ca6f2c62f3ae311b02532",
+  "purpose": "Single unchanged request for the sole missing baseline artifact after all decisions. Excluded from official scores and version selection."
+}

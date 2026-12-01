@@ -1,0 +1,76 @@
+{
+  "D0": {
+    "sensors": {
+      "A": {
+        "status": "closed",
+        "first_phase_impulse_Pa_s": 36.62921944399633,
+        "observed_phase_area_Pa_s": 36.62921944399633,
+        "reference_items": 2
+      },
+      "B1": {
+        "status": "closed",
+        "first_phase_impulse_Pa_s": 12.804662234206313,
+        "observed_phase_area_Pa_s": 12.804662234206313,
+        "reference_items": 4
+      },
+      "B2": {
+        "status": "right_censored",
+        "first_phase_impulse_Pa_s": null,
+        "observed_phase_area_Pa_s": 49.31078699682238,
+        "reference_items": 4
+      },
+      "B3": {
+        "status": "right_censored",
+        "first_phase_impulse_Pa_s": null,
+        "observed_phase_area_Pa_s": 40.16922380510615,
+        "reference_items": 2
+      }
+    },
+    "reference_items": 12,
+    "comparable_items": 6,
+    "full_first_phase_MAPE_pct": null,
+    "comparable_only_MAPE_pct": 17.94268908076969,
+    "matched_duration_MAPE_pct": 11.744557062709289,
+    "eventual_same_trace_MAPE_lower_bound_pct": 225.2849357956837,
+    "same_trace_extension_can_meet_30pct_full_MAPE": false,
+    "matched_duration_substitutes_first_phase": false,
+    "specific_physical_cause_identified": false
+  },
+  "D1": {
+    "sensors": {
+      "A": {
+        "status": "closed",
+        "first_phase_impulse_Pa_s": 36.62353059551297,
+        "observed_phase_area_Pa_s": 36.62353059551297,
+        "reference_items": 2
+      },
+      "B1": {
+        "status": "closed",
+        "first_phase_impulse_Pa_s": 12.766281276461768,
+        "observed_phase_area_Pa_s": 12.766281276461768,
+        "reference_items": 4
+      },
+      "B2": {
+        "status": "right_censored",
+        "first_phase_impulse_Pa_s": null,
+        "observed_phase_area_Pa_s": 48.89479321112728,
+        "reference_items": 4
+      },
+      "B3": {
+        "status": "right_censored",
+        "first_phase_impulse_Pa_s": null,
+        "observed_phase_area_Pa_s": 39.885914829228206,
+        "reference_items": 2
+      }
+    },
+    "reference_items": 12,
+    "comparable_items": 6,
+    "full_first_phase_MAPE_pct": null,
+    "comparable_only_MAPE_pct": 17.700839505547766,
+    "matched_duration_MAPE_pct": 11.244324559085351,
+    "eventual_same_trace_MAPE_lower_bound_pct": 223.02314907787968,
+    "same_trace_extension_can_meet_30pct_full_MAPE": false,
+    "matched_duration_substitutes_first_phase": false,
+    "specific_physical_cause_identified": false
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "modelId": "deepseek-v4.1-flash",
+  "hashes": {
+    "water-followup.mjs": "c24bc82019e0d38c1ab80030be9c332e4f117ccfd390b93b8d00ca84f80b8f83",
+    "water-pi.mjs": "97b6286348fcdf07daec01d1b8ef1e038e941e9fc338d61e9185d9433c9a98bb",
+    "water-cases.mjs": "a762d739d1ffb290697b68488be71d2d228d01c589f2401fe33675a70f6e2dac",
+    "WATER_DESIGN.md": "529eab6aa76f036cafea439896d4688b2120596687b64276549e28933f9229b3",
+    "DESIGN.md": "73c2e344584b9f01105c2fb3698bfadf688076cf34f079f10a085b53e8e96a3c",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  },
+  "developmentCalls": 2,
+  "formalCalls": 4,
+  "initial": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+  "exposure": {
+    "development": [
+      "tank"
+    ],
+    "priorSealed": [
+      "pump",
+      "flume"
+    ],
+    "newSealed": [
+      "supply-meter"
+    ]
+  },
+  "selection": "retain all passing task fields and gain a task field or improve qualification without loss",
+  "order": [
+    "development",
+    "proposal",
+    "paired-parent",
+    "paired-candidate",
+    "sealed-parent",
+    "sealed-active"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "agent_files": {
+    "arrivals.json": "2e8e7b2e53afbe6ef13baade4d4ab01db57f0fa2985368642e759238fa64058f",
+    "references.json": "2f5ebb663f073a145f1e4aee57d940a6569c0223d943fcea7e233edefbde63dd",
+    "source-table-a1.png": "00a37e82f949a922afa53779b78e5eccc60af9cbd5e45d1df04eec277d5a9906",
+    "task.json": "66ea99a569b7dc5b5b661cdd2b9e59f822c10bbc8d1730f4ab70d24af0eebab8",
+    "data/D0/A.txt": "84b293c6b08d4ff6719598d1001600785a12065d361ef7d2578f23549f026d49",
+    "data/D0/B1.txt": "a5fb11f2249da3b2812c5aab73de82886cccb703b861a87fdd624b18e5d12909",
+    "data/D0/B2.txt": "10ee9804fa4815e3808b451d8561a24452cd2f6eb8dee8c76594a0de0766ebf6",
+    "data/D0/B3.txt": "a5899e7a38d56beeefb7d95e6aeaf5d52fadf3a266511da7b06a809d910ac5da",
+    "data/D1/A.txt": "e819aec45c933bd4c86c4a5cfd430ce73958dd94b0db86218a0d161d2eb4fa36",
+    "data/D1/B1.txt": "ff9106cb2d30338a7d524fc1c646c74dbcabd7630eb275f698147888308a78b4",
+    "data/D1/B2.txt": "64066bfde965ba0d9a25e361adef2d46a84127934b55cccb010d0d61e14e4667",
+    "data/D1/B3.txt": "33949580c87f6b14cd8efa13ac0235c21a7f1824cc519a3eedabe6bf632e8d91"
+  },
+  "source_files": {
+    "data/D0/A.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/job-8980940-continuation/A-native.txt",
+      "sha256": "84b293c6b08d4ff6719598d1001600785a12065d361ef7d2578f23549f026d49",
+      "bytes": 8662040
+    },
+    "data/D0/B1.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/job-8980940-continuation/B1-native.txt",
+      "sha256": "a5fb11f2249da3b2812c5aab73de82886cccb703b861a87fdd624b18e5d12909",
+      "bytes": 8662040
+    },
+    "data/D0/B2.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/job-8980940-continuation/B2-native.txt",
+      "sha256": "10ee9804fa4815e3808b451d8561a24452cd2f6eb8dee8c76594a0de0766ebf6",
+      "bytes": 8662040
+    },
+    "data/D0/B3.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/job-8980940-continuation/B3-native.txt",
+      "sha256": "a5899e7a38d56beeefb7d95e6aeaf5d52fadf3a266511da7b06a809d910ac5da",
+      "bytes": 8662040
+    },
+    "arrivals-D0": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/job-8980940-continuation/arrival_pointwise.csv",
+      "sha256": "0710c04021fdf4e18448c6f33286be55c4c348ec36781d441108430af27f9db2",
+      "projection": "only gauge and native_arrival_ms; no errors or verdicts"
+    },
+    "data/D1/A.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/source_partition_20261108/job-8963453-continuation/A-native.txt",
+      "sha256": "e819aec45c933bd4c86c4a5cfd430ce73958dd94b0db86218a0d161d2eb4fa36",
+      "bytes": 8925240
+    },
+    "data/D1/B1.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/source_partition_20261108/job-8963453-continuation/B1-native.txt",
+      "sha256": "ff9106cb2d30338a7d524fc1c646c74dbcabd7630eb275f698147888308a78b4",
+      "bytes": 8925240
+    },
+    "data/D1/B2.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/source_partition_20261108/job-8963453-continuation/B2-native.txt",
+      "sha256": "64066bfde965ba0d9a25e361adef2d46a84127934b55cccb010d0d61e14e4667",
+      "bytes": 8925240
+    },
+    "data/D1/B3.txt": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/source_partition_20261108/job-8963453-continuation/B3-native.txt",
+      "sha256": "33949580c87f6b14cd8efa13ac0235c21a7f1824cc519a3eedabe6bf632e8d91",
+      "bytes": 8925240
+    },
+    "arrivals-D1": {
+      "source": "graduation-datasets/chapter03_simulation_tasks/benchmark/case_reviews/Gabriel2023-Corner100pct/source_partition_20261108/job-8963453-continuation/arrival_pointwise.csv",
+      "sha256": "9780728ebfc4ee39161453b0d266d348882b0c611cef07714694c4d548bed2ca",
+      "projection": "only gauge and native_arrival_ms; no errors or verdicts"
+    }
+  },
+  "data_edited": false,
+  "formal_gold": false,
+  "researcher_expected_answers_only": true,
+  "shared_design_sha256": "6956382fc014896d4343cd39004fe99aeb13f48692af80e68dbeac86b0afdcd5",
+  "paper_sha256": "a969c3f5bf3b76fb4b73858e24954cb8068b1dd6215f5ccc0028124ac02bede3",
+  "builder_sha256": "79b083b911b8792384555f1e6e1e188d61eaed1b4472a591607a0bb905ff4a31",
+  "scope": "development diagnosis of archived outputs, not complete simulation or RSI benefit"
+}

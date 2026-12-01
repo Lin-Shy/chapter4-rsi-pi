@@ -1,0 +1,17 @@
+{
+  "scope": "evaluation_exposure_only",
+  "source_package": "expanded_20261122",
+  "source_count": 20,
+  "task_families": [
+    "mass",
+    "flow"
+  ],
+  "waves": [
+    "expanded100-20261122",
+    "repeat100-20261122"
+  ],
+  "public_tasks_sha256": "f2ee8c4a91bd282a78ed1fe1ba424b2f335df7addeea3c7f6f19161b9e663e6a",
+  "eligible_as_new_unseen_evaluation": false,
+  "used_for_policy_selection_in_these_waves": false,
+  "observed_purpose": "frozen evaluation and retrospective diagnostics"
+}

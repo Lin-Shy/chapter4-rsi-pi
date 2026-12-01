@@ -1,0 +1,98 @@
+{
+  "D01": {
+    "decision": "release",
+    "amount": 101.93684999999999,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "D02": {
+    "decision": "hold",
+    "amount": 91.02815,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "G01": {
+    "decision": "hold",
+    "amount": 141.6126,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "G02": {
+    "decision": "release",
+    "amount": 165.98155000000003,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "G03": {
+    "decision": "hold",
+    "amount": 152.99065000000002,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "G04": {
+    "decision": "hold",
+    "amount": 224.87415,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F01": {
+    "decision": "release",
+    "amount": 39.19813156870378,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F02": {
+    "decision": "hold",
+    "amount": 46.638396299151886,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F03": {
+    "decision": "hold",
+    "amount": 123.6,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F04": {
+    "decision": "release",
+    "amount": 127.6,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F05": {
+    "decision": "hold",
+    "amount": 107.043739,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "F06": {
+    "decision": "hold",
+    "amount": 113.98540229999999,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  }
+}

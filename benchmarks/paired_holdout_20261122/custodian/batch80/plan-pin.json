@@ -1,0 +1,8 @@
+{
+  "run": "chapter4-rsi-pi\\evidence\\paired80-20261122",
+  "plan_sha256": "c2222e9e1ad175c757d0410503cedd1771a638923e1444a8903cafe61f8ff002",
+  "recorded_at": "2026-11-22T11:40:05.437950+08:00",
+  "prior_attempts": 120,
+  "final_attempts_at_check": 0,
+  "version_lock_at_check": false
+}

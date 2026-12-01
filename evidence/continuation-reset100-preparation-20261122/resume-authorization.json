@@ -1,0 +1,17 @@
+{
+  "utc": "2026-11-22T12:55:02.631541+00:00",
+  "resume_paid_execution": true,
+  "host_recovered": true,
+  "recovery_scope": "Short low-load serial operation only; root cause unresolved",
+  "hard_limit": 100,
+  "plan_sha256": "8911b0b82b3ee7402003235c42f0754421e9a8cd9a31a6bb7d5c11a159d89769",
+  "resume_manifest_sha256": "fa91b5824cac14a8f84743af3b8bd04690ba58cc779fc0fde3256bf91e72f2aa",
+  "independent_guard_review_sha256": "97a6ceb71c7fec4016b18b6fb2beaf7a94af370aa8400c1c7c65d7144dba4e20",
+  "authorization_evidence": {
+    "source_thread": "01a1f7e4-bb4a-7aa2-a37f-d38e443af948",
+    "instruction": "Explicit conditional resume of frozen continuation_reset100 only, after offline Pi preflight, instantaneous host sampling and independently confirmed connected guard; hard100 including failures, no retries or automatic restarts; no other new experiment concurrently."
+  },
+  "host_recovery_report_sha256": "587b6fd67001b9b028827ac70db713d4893584819aa5a7da860f6ef2ad080fc6",
+  "host_independent_review_sha256": "309b0deea06c5e058303aa0f33d79c8398d1a4a9133f8fc73129bf3049621e3e",
+  "immediate_memory_sha256": "4391213445a30a73764d7724a02f8cfb55e41b269710df7e5918fb3ce4db3493"
+}

@@ -1,0 +1,13 @@
+﻿source,family,fixture_correct,base1,base2,direction1,direction2
+T01,flow,False,False,False,False,False
+T02,flow,True,False,False,False,False
+T03,mass,True,True,True,True,True
+T04,flow,True,True,False,True,True
+T05,mass,False,False,False,False,False
+T06,mass,False,False,False,True,False
+T07,flow,True,False,False,False,False
+T08,flow,False,False,False,False,False
+T09,mass,True,False,False,False,False
+T10,mass,True,True,True,True,True
+T11,mass,False,False,False,False,False
+T12,flow,False,False,False,False,False

@@ -1,0 +1,31 @@
+{
+  "skills": {
+    "functions": {},
+    "playbook": {}
+  },
+  "preflight_policy": {
+    "code": "",
+    "max_co_limit": 0.5,
+    "min_cells_per_radius": 5.0
+  },
+  "sim_index_ref": "sim-0",
+  "meta_strategy": {
+    "task_preamble": ""
+  },
+  "audit_sha256": "98e5469caebe47f1adfa64d2c39af00a67469b66d669365af089b6b42e672e01",
+  "parent_ids": [],
+  "metrics": {
+    "heldout_score": 0.4,
+    "physical_pass_rate": 0.4,
+    "efficiency": 1.0
+  },
+  "behavior_vector": {
+    "dict_repair": 0.0,
+    "jwl_charge": 0.5,
+    "probe_impulse": 0.0,
+    "mesh_cfl_2d": 0.5,
+    "routing_preflight": 1.0
+  },
+  "rationale": "Seed baseline E_0 (zero domain functions, zero preflight code, empty playbook)",
+  "version_id": "g-8846e782c339c659"
+}

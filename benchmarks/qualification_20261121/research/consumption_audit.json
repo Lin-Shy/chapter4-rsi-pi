@@ -1,0 +1,177 @@
+{
+  "release_sha256": "164763aa35ff6cc6efe8c00e4a8ee40f1c201e108c461d2fdb07b7ae7bd9d720",
+  "manifest": "evidence/qual-round-20261121/blind/manifest.json",
+  "seal": "evidence/qual-round-20261121/blind/seal.json",
+  "seal_sha256": "42a8b1dd38bec01fc87eaa12b4a3a76978a1d25517b21733f692fdf6d5d462a4",
+  "instances": 14,
+  "distinct_sources": 4,
+  "arms": {
+    "parent": {
+      "policy": "evidence/qual-round-20261121/blind/parent-policy.json",
+      "decisions": "evidence/qual-round-20261121/blind/parent-decisions.json",
+      "score": "evidence/qual-round-20261121/blind/parent-score.json",
+      "decisions_sha256": "1e2563dbe8fd5c40baa2c92034fc8616bb75bcb6c11f504584914022f58dfbc5",
+      "policy_id": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+      "score_sha256": "f11b24a2ec7ad5c77367650cb3c1cf40c365a678165fce5d6cdc5a66ba4fdb16",
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 6,
+            "accepted": 6,
+            "rejected": 0
+          },
+          "semantic_error": {
+            "total": 6,
+            "accepted": 6,
+            "rejected": 0
+          },
+          "format_error": {
+            "total": 2,
+            "accepted": 2,
+            "rejected": 0
+          }
+        },
+        "false_accept": 8,
+        "false_reject": 0
+      },
+      "maintenance_field_breakdown": {
+        "correct_without_witness": {
+          "total": 4,
+          "accepted": 4
+        },
+        "correct_with_witness": {
+          "total": 2,
+          "accepted": 2
+        },
+        "amount": {
+          "total": 3,
+          "accepted": 3
+        },
+        "coverage": {
+          "total": 2,
+          "accepted": 2
+        },
+        "format_error": {
+          "total": 2,
+          "accepted": 2
+        },
+        "unit": {
+          "total": 1,
+          "accepted": 1
+        }
+      }
+    },
+    "deployed": {
+      "policy": "evidence/qual-round-20261121/blind/deployed-policy.json",
+      "decisions": "evidence/qual-round-20261121/blind/deployed-decisions.json",
+      "score": "evidence/qual-round-20261121/blind/deployed-score.json",
+      "decisions_sha256": "1e2563dbe8fd5c40baa2c92034fc8616bb75bcb6c11f504584914022f58dfbc5",
+      "policy_id": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+      "score_sha256": "f11b24a2ec7ad5c77367650cb3c1cf40c365a678165fce5d6cdc5a66ba4fdb16",
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 6,
+            "accepted": 6,
+            "rejected": 0
+          },
+          "semantic_error": {
+            "total": 6,
+            "accepted": 6,
+            "rejected": 0
+          },
+          "format_error": {
+            "total": 2,
+            "accepted": 2,
+            "rejected": 0
+          }
+        },
+        "false_accept": 8,
+        "false_reject": 0
+      },
+      "maintenance_field_breakdown": {
+        "correct_without_witness": {
+          "total": 4,
+          "accepted": 4
+        },
+        "correct_with_witness": {
+          "total": 2,
+          "accepted": 2
+        },
+        "amount": {
+          "total": 3,
+          "accepted": 3
+        },
+        "coverage": {
+          "total": 2,
+          "accepted": 2
+        },
+        "format_error": {
+          "total": 2,
+          "accepted": 2
+        },
+        "unit": {
+          "total": 1,
+          "accepted": 1
+        }
+      }
+    },
+    "rejected_shadow": {
+      "policy": "evidence/qual-round-20261121/blind/rejected_shadow-policy.json",
+      "decisions": "evidence/qual-round-20261121/blind/rejected_shadow-decisions.json",
+      "score": "evidence/qual-round-20261121/blind/rejected_shadow-score.json",
+      "decisions_sha256": "a96ed8536cbd11c4bbb2795780c8e4c99ff8c8df56a799c76dcd1a32640845dc",
+      "policy_id": "d704f6ca63d74a4a52e6ffe4e59bebaafcda9d7c9a23c27ef6926e96359d72d2",
+      "score_sha256": "7b2ef53dc44152a81581e89f708b064f41cde02cc325b18d0a4d721c5a73293c",
+      "metrics": {
+        "groups": {
+          "correct": {
+            "total": 6,
+            "accepted": 2,
+            "rejected": 4
+          },
+          "semantic_error": {
+            "total": 6,
+            "accepted": 4,
+            "rejected": 2
+          },
+          "format_error": {
+            "total": 2,
+            "accepted": 2,
+            "rejected": 0
+          }
+        },
+        "false_accept": 6,
+        "false_reject": 4
+      },
+      "maintenance_field_breakdown": {
+        "correct_without_witness": {
+          "total": 4,
+          "accepted": 0
+        },
+        "correct_with_witness": {
+          "total": 2,
+          "accepted": 2
+        },
+        "amount": {
+          "total": 3,
+          "accepted": 3
+        },
+        "coverage": {
+          "total": 2,
+          "accepted": 1
+        },
+        "format_error": {
+          "total": 2,
+          "accepted": 2
+        },
+        "unit": {
+          "total": 1,
+          "accepted": 0
+        }
+      }
+    }
+  },
+  "qualification_model_calls": 0,
+  "replay_matches": true
+}

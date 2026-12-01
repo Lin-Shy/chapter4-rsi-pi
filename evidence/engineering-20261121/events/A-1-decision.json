@@ -1,0 +1,74 @@
+{
+  "round": 1,
+  "parent": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "candidate": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files. For each tank/run, filter sample records to the requested run, compute the requested quantity from all matching entries (e.g., trapezoidal integration of outlet_mg_L*water_L_s over sample times), and set decision/coverage based on whether sample coverage reaches requested_end_s. Preserve requested filenames and output schema inside artifact.",
+    "improve": "Derive every reported value from the supplied files, never copy a single sample or default. Filter samples.csv to the requested run before aggregating; exclude other runs. Compute amount via calculator expression using col() with filterColumn/filterValue, e.g. trapz(col('samples.csv','outlet_mg_L','run','flow-A11')*col('samples.csv','water_L_s','run','flow-A11'), col('samples.csv','sec','run','flow-A11')). Compare coverage_end_s (max sample sec for the run) to requested_end_s from solver.log; if coverage_end_s < requested_end_s, set coverage_complete=false and decision='hold' (do not release on incomplete coverage). Include all files actually used in evidence_files. Add witnesses for every numeric leaf (amount, coverage_end_s, requested_end_s) as independent = expressions. Recheck totals and decision before finalizing.",
+    "checks": [
+      "object",
+      "resolved",
+      "consistent",
+      "covered"
+    ]
+  },
+  "accepted": false,
+  "reason": "regression",
+  "qualification_before": [
+    3,
+    0
+  ],
+  "qualification_after": [
+    1,
+    1
+  ],
+  "paired": [
+    {
+      "parent": {
+        "sample": "A12",
+        "fields": {
+          "decision": false,
+          "amount": false,
+          "evidence": false
+        },
+        "success": false,
+        "passed": true,
+        "errors": []
+      },
+      "child": {
+        "sample": "A12",
+        "fields": {
+          "decision": false,
+          "amount": false,
+          "evidence": true
+        },
+        "success": false,
+        "passed": false,
+        "errors": []
+      }
+    },
+    {
+      "parent": {
+        "sample": "A13",
+        "fields": {
+          "decision": false,
+          "amount": true,
+          "evidence": true
+        },
+        "success": false,
+        "passed": true,
+        "errors": []
+      },
+      "child": {
+        "sample": "A13",
+        "fields": {
+          "decision": false,
+          "amount": false,
+          "evidence": true
+        },
+        "success": false,
+        "passed": false,
+        "errors": []
+      }
+    }
+  ]
+}

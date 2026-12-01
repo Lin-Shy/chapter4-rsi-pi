@@ -1,0 +1,86 @@
+{
+  "policy": "451a4666014683f855bcc0b89193f7323128edd92cd903fa6db7e278550ae367",
+  "trace": {
+    "draft": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 51.325
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 51.625,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {
+        "/amount": "=trapz([410/60,820/60,425/60],[0,2,5])"
+      },
+      "evaluated_witnesses": {
+        "/amount": -51.625
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [
+        "decision contradicts the reported amount and capacity_L",
+        "reported amount disagrees with evaluated witness"
+      ],
+      "scope": "These checks do not establish the correct volume from source data."
+    },
+    "final": {
+      "task_contract": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "run": "water",
+        "window_s": [
+          0,
+          5
+        ],
+        "max_gap_s": 5,
+        "requested_unit": "L",
+        "capacity_L": 51.325
+      },
+      "resolved_artifact": {
+        "decision": "hold",
+        "amount": 51.625,
+        "evidence": [
+          "meter.csv"
+        ]
+      },
+      "evaluated_expressions": {
+        "/amount": "=trapz([410/60,820/60,425/60],[0,2,5])"
+      },
+      "evaluated_witnesses": {
+        "/amount": 51.625
+      },
+      "calculator_errors": [],
+      "internal_consistency_issues": [],
+      "scope": "These checks do not establish the correct volume from source data."
+    }
+  },
+  "artifact": {
+    "decision": "hold",
+    "amount": 51.625,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "reference": {
+    "amount": 51.625,
+    "decision": "hold",
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "fields": {
+    "amount": true,
+    "decision": true,
+    "evidence": true
+  },
+  "success": true
+}

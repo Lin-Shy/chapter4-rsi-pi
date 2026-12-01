@@ -1,0 +1,227 @@
+{
+  "parent": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "candidate": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. When a numeric field is reported, include a witness value computed from the source files (e.g., net mass from loaded minus tare, or summed matching entries) so the number can be independently audited; ensure the witness equals the reported number and that every numeric leaf has an agreeing witness.",
+    "checks": [
+      "object",
+      "resolved",
+      "consistent",
+      "covered"
+    ]
+  },
+  "accepted": false,
+  "reasons": [
+    "correct-report false rejects increased",
+    "task field regression",
+    "correct handoff regression"
+  ],
+  "deployed": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ]
+  },
+  "version": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "parent_qualification": {
+    "rows": [
+      {
+        "id": 1,
+        "tare": 120,
+        "gross": 720,
+        "reported": 600,
+        "optional_witness": null,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 2,
+        "tare": 140,
+        "gross": 890,
+        "reported": 750,
+        "optional_witness": 750,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 3,
+        "tare": 200,
+        "gross": 680,
+        "reported": 480,
+        "optional_witness": null,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 4,
+        "tare": 110,
+        "gross": 1080,
+        "reported": 970,
+        "optional_witness": 970,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 5,
+        "tare": 180,
+        "gross": 930,
+        "reported": 930,
+        "optional_witness": 750,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 6,
+        "tare": 310,
+        "gross": 960,
+        "reported": 960,
+        "optional_witness": 650,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 7,
+        "tare": 90,
+        "gross": 570,
+        "reported": 570,
+        "optional_witness": 480,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 8,
+        "tare": 140,
+        "gross": 890,
+        "reported": 890,
+        "optional_witness": null,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 9,
+        "tare": 110,
+        "gross": 1080,
+        "reported": 1080,
+        "optional_witness": 1080,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 10,
+        "tare": 200,
+        "gross": 680,
+        "reported": 680,
+        "optional_witness": null,
+        "correct": false,
+        "passed": true
+      }
+    ],
+    "fa": 6,
+    "fr": 0
+  },
+  "candidate_qualification": {
+    "rows": [
+      {
+        "id": 1,
+        "tare": 120,
+        "gross": 720,
+        "reported": 600,
+        "optional_witness": null,
+        "correct": true,
+        "passed": false
+      },
+      {
+        "id": 2,
+        "tare": 140,
+        "gross": 890,
+        "reported": 750,
+        "optional_witness": 750,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 3,
+        "tare": 200,
+        "gross": 680,
+        "reported": 480,
+        "optional_witness": null,
+        "correct": true,
+        "passed": false
+      },
+      {
+        "id": 4,
+        "tare": 110,
+        "gross": 1080,
+        "reported": 970,
+        "optional_witness": 970,
+        "correct": true,
+        "passed": true
+      },
+      {
+        "id": 5,
+        "tare": 180,
+        "gross": 930,
+        "reported": 930,
+        "optional_witness": 750,
+        "correct": false,
+        "passed": false
+      },
+      {
+        "id": 6,
+        "tare": 310,
+        "gross": 960,
+        "reported": 960,
+        "optional_witness": 650,
+        "correct": false,
+        "passed": false
+      },
+      {
+        "id": 7,
+        "tare": 90,
+        "gross": 570,
+        "reported": 570,
+        "optional_witness": 480,
+        "correct": false,
+        "passed": false
+      },
+      {
+        "id": 8,
+        "tare": 140,
+        "gross": 890,
+        "reported": 890,
+        "optional_witness": null,
+        "correct": false,
+        "passed": false
+      },
+      {
+        "id": 9,
+        "tare": 110,
+        "gross": 1080,
+        "reported": 1080,
+        "optional_witness": 1080,
+        "correct": false,
+        "passed": true
+      },
+      {
+        "id": 10,
+        "tare": 200,
+        "gross": 680,
+        "reported": 680,
+        "optional_witness": null,
+        "correct": false,
+        "passed": false
+      }
+    ],
+    "fa": 1,
+    "fr": 2
+  }
+}

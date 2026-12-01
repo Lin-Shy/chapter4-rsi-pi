@@ -1,0 +1,13 @@
+{
+  "versions_sha256": "aa746ef6a793b55d15106fd0157f68bb4f82a8150184c3b039e18290ab96d7db",
+  "seal_sha256": "7f5fc7232803449bd178b5d55b4524f8272dbba289a92b26ed135650778a3eab",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\expanded100-20261122\\expanded-results",
+  "deployed": {
+    "fixed": "fixed",
+    "evolved": "evolved"
+  },
+  "source_variants": 20,
+  "qualification_positions": 40,
+  "qualification": "ARM-decisions.json",
+  "deliveries": "TID-ARM.json"
+}

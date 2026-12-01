@@ -1,0 +1,8 @@
+{
+  "model_calls": 0,
+  "rows": 20,
+  "amount_correct_decision_wrong": 8,
+  "expression_amount_correct_decision_wrong": 6,
+  "inconsistent_with_own_amount": 9,
+  "public_contract_and_settings_verified": true
+}

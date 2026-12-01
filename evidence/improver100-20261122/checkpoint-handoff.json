@@ -1,0 +1,12 @@
+{
+  "versions_sha256": "baebafda1e2d49fb64718f0de3b1d562f23e3a1971d91875145945dc03310bfd",
+  "plan_sha256": "4d141137e76d2d35fb175351ea2820902c7bb479549859601c08438e1b6fb2a5",
+  "arms": [
+    "parent",
+    "early1",
+    "later1",
+    "early2",
+    "later2"
+  ],
+  "public_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\improver100-20261122\\improver-public"
+}

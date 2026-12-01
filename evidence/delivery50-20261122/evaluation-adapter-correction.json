@@ -1,0 +1,7 @@
+{
+  "reason": "Copied adapter used delivery instead of public contract field; KeyError before any evaluation model call",
+  "original_sha256": "a28cff97eba0b46f9a70b1abb3cd485c6b2b956f87a70c4f0f07dccf8f6d664b",
+  "corrected_sha256": "18ff68813b28fb31a2d37d71f6850276093f8528a6dba37ad4be5d1c061eec96",
+  "changed": "Only public task field name restored to contract",
+  "calls_before": 20
+}

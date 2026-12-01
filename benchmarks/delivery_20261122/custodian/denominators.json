@@ -1,0 +1,16 @@
+{
+  "requests_including_failures": 40,
+  "response_records": 39,
+  "missing_response_ids": [
+    "b1-shared"
+  ],
+  "task_deliveries": 20,
+  "complete_task_passes": 1,
+  "qualification_decisions": 40,
+  "checkpoint_positions": 5,
+  "physical_sources": 2,
+  "all_deployments": "parent",
+  "adapter_correction_verified_hash": "18ff68813b28fb31a2d37d71f6850276093f8528a6dba37ad4be5d1c061eec96",
+  "maintenance_model_calls": 0,
+  "exposure_after_release": "development/regression"
+}

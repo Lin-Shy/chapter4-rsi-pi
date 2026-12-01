@@ -1,0 +1,6 @@
+engine=scipy.solve_ivp RK45 scipy=1.11.1
+run=flow-F04
+integrator_success=True nfev=206
+requested_end_s=10
+export_status=COMPLETE
+quantity=Compute the change in suspended solids inventory in mg, initial minus last available. Use the two sampled layers, with volumes 8 L (upper) and 12 L (lower); concentrations are mg/L.

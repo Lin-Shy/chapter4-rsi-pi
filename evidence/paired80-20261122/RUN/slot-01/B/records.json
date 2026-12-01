@@ -1,0 +1,16 @@
+[
+  {
+    "bilateral_tolerance_mm": 0.1,
+    "feature": "pocket",
+    "installed": true,
+    "nominal_mm": 10,
+    "quantity": 1
+  },
+  {
+    "bilateral_tolerance_mm": 0.2,
+    "feature": "insert",
+    "installed": true,
+    "nominal_mm": 9.5,
+    "quantity": 1
+  }
+]

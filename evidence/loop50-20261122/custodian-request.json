@@ -1,0 +1,1 @@
+{"study":"loop50-20261122","protocol":"LOOP_PROTOCOL.md","requested_package":"loop_20261122","arms":["single","fixed","evolved"],"tasks":4,"cases":8,"expected_deliveries":12,"expected_judgments":24,"require_new_physical_sources":true,"release_after_version_lock":true,"primary":"complete delivery; fixed two-stage parent versus two-round evolved policy"}

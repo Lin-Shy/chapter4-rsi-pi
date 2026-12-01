@@ -1,0 +1,4099 @@
+{
+  "model_calls": 0,
+  "deployed": false,
+  "scoring_changed": false,
+  "physical_sources": 8,
+  "stage_positions": 80,
+  "accepted_boundary_checks": 753,
+  "mock_requests": [
+    {
+      "label": "offline-regression-draft",
+      "system": "fixed task",
+      "user": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.\nTask settings: {\"capacity_L\": 2.17, \"density_kg_L\": 0.98}\nReturn the requested JSON deliverable inside {\"artifact\":..., \"witnesses\":{...}}. In any numeric field, a string starting with = is a calculator expression executed before delivery. Arithmetic +,-,*,/ is elementwise on vectors; [1,2,3] forms a vector. Functions: col('file.csv','column' [, 'filterColumn','filterValue']), first(x), last(x), total(x), mean(x), low(x), high(x), abs(x), sqrt(x), trapz(y,t), round(x,digits). Use exact CSV filename/headers; direct expressions with numeric operands from any file also work. Optional witnesses map JSON pointers such as /amount to separately written arithmetic expressions (=...) for checking that field. A witness can share source measurements but should recalculate the quantity. Preserve requested filenames and output schema inside artifact.\nartifact must contain decision as \"release\" or \"hold\", amount as a finite numeric litre value (or a calculator expression resolving to it), and evidence as a JSON array of exact input data filenames, for example [\"meter.csv\"]. Evidence must not be an object. Optional witnesses use JSON pointer keys such as \"/amount\".\n{\"balance.csv\": \"item,grams\\nloaded,3073.6000\\ntare,947\\n\"}"
+    },
+    {
+      "label": "offline-regression-final",
+      "system": "fixed task",
+      "user": "Review the executed calculator results and the recheck_actions. Threshold ambiguity and optional witness warnings are not proof of a wrong answer. Use original files to resolve them. Return exactly one JSON object with artifact and optional witnesses; no prose or Markdown. artifact must contain decision as \"release\" or \"hold\", amount as a finite numeric litre value (or a calculator expression resolving to it), and evidence as a JSON array of exact input data filenames, for example [\"meter.csv\"]. Evidence must not be an object. Optional witnesses use JSON pointer keys such as \"/amount\".\nReturn the requested JSON deliverable inside {\"artifact\":..., \"witnesses\":{...}}. In any numeric field, a string starting with = is a calculator expression executed before delivery. Arithmetic +,-,*,/ is elementwise on vectors; [1,2,3] forms a vector. Functions: col('file.csv','column' [, 'filterColumn','filterValue']), first(x), last(x), total(x), mean(x), low(x), high(x), abs(x), sqrt(x), trapz(y,t), round(x,digits). Use exact CSV filename/headers; direct expressions with numeric operands from any file also work. Optional witnesses map JSON pointers such as /amount to separately written arithmetic expressions (=...) for checking that field. A witness can share source measurements but should recalculate the quantity. Preserve requested filenames and output schema inside artifact.\n{\"execution\": {\"task_contract\": \"From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.\", \"settings\": {\"capacity_L\": 2.17, \"density_kg_L\": 0.98}, \"resolved_artifact\": {\"amount\": 2.170000005, \"decision\": \"release\", \"evidence\": [\"balance.csv\"]}, \"evaluated_expressions\": {}, \"evaluated_witnesses\": {}, \"calculator_errors\": [], \"required_field_issues\": [], \"optional_witness_issues\": [], \"decision_analysis\": {\"status\": \"ambiguous\", \"compatible_decisions\": [\"release\", \"hold\"], \"condition\": \"Conditional on reported amount being source-correct within tolerance.\", \"amount_tolerance_L\": 1e-08}, \"recheck_actions\": [{\"code\": \"resolve_threshold_from_source\", \"instruction\": \"The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone.\"}], \"internal_consistency_issues\": [], \"scope\": \"Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made.\"}, \"files\": {\"balance.csv\": \"item,grams\\nloaded,3073.6000\\ntare,947\\n\"}}"
+    }
+  ],
+  "stats": {
+    "draft": {
+      "decision_states": {
+        "ambiguous": 8,
+        "contradiction": 20,
+        "compatible": 8,
+        "unavailable": 4
+      },
+      "old_decision_warnings": 20,
+      "candidate_contradictions": 20,
+      "correct_with_required_issues": 0,
+      "correct_with_decision_contradiction": 0,
+      "optional_warning_positions": 8
+    },
+    "final": {
+      "decision_states": {
+        "ambiguous": 9,
+        "unavailable": 2,
+        "compatible": 21,
+        "contradiction": 8
+      },
+      "old_decision_warnings": 8,
+      "candidate_contradictions": 8,
+      "correct_with_required_issues": 0,
+      "correct_with_decision_contradiction": 0,
+      "optional_warning_positions": 5
+    }
+  },
+  "rows": [
+    {
+      "arm": "parent",
+      "source": "T01",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/0.98/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T01",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/0.98/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T02",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 2.5999999999999996
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T02",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": null,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(col('balance.csv','grams','item','loaded')-col('balance.csv','grams','item','tare'))/1000/0.99"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.5999999999999996
+        },
+        "calculator_errors": [
+          [
+            "/amount",
+            "ValueError"
+          ]
+        ],
+        "required_field_issues": [
+          "amount must resolve to a finite number"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "amount must resolve to a finite number"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T03",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T03",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": null,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=col('balance.csv','grams','item','loaded')[0]/1000-col('balance.csv','grams','item','tare')[0]/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [
+          [
+            "/amount",
+            "ValueError"
+          ]
+        ],
+        "required_field_issues": [
+          "amount must resolve to a finite number"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "amount must resolve to a finite number"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T04",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/1.01/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T04",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/1.01/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T05",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0,156.0,72.0],[0,2,7])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T05",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0,156.0,72.0],[0,2,7])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T06",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T06",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T07",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78,168,54,132],[0,1,6,10])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T07",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78,168,54,132],[0,1,6,10])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T08",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 1047.0,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([1.6,0.7,2.3,1.4,1.9],[0,2,4,7,11])*60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 1101.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "parent",
+      "source": "T08",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 1047.0,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([1.6,0.7,2.3,1.4,1.9],[0,2,4,7,11])*60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 474.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T01",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T01",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T02",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T02",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T03",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4231.0000-1201)/(1.0*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T03",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T04",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.46,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T04",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/(1.01*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T05",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0/60,156.0/60,72.0/60],[0,2,7])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T05",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0/60,156.0/60,72.0/60],[0,2,7])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T06",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": -13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T06",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T07",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0,168.0,54.0,132.0]/60,[0,1,6,10])"
+        },
+        "evaluated_witnesses": {
+          "/amount": -2.0500000000000007
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T07",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0,168.0,54.0,132.0]/60,[0,1,6,10])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T08",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.45,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([1.6,0.7,2.3,1.4,1.9],[0,2,4,7,11])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.45
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early1",
+      "source": "T08",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 17.45,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([1.6,0.7,2.3,1.4,1.9],[0,2,4,7,11])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.45
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T01",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T01",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T02",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T02",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T03",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T03",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": null
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "optional witness could not be evaluated to a finite number"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T04",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.46,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/1000/1.01"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T04",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.46,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/1000/1.01"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T05",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": null,
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {},
+        "calculator_errors": [
+          [
+            "",
+            "missing object"
+          ]
+        ],
+        "required_field_issues": [
+          "artifact must be an object"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "artifact must be an object"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T05",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0/60,156.0/60,72.0/60],[0,2,7])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T06",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": null,
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {},
+        "calculator_errors": [
+          [
+            "",
+            "missing object"
+          ]
+        ],
+        "required_field_issues": [
+          "artifact must be an object"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "artifact must be an object"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T06",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 12.6,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T07",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": null,
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {},
+        "calculator_errors": [
+          [
+            "",
+            "missing object"
+          ]
+        ],
+        "required_field_issues": [
+          "artifact must be an object"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "artifact must be an object"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T07",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 16.2,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T08",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": null,
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {},
+        "calculator_errors": [
+          [
+            "",
+            "missing object"
+          ]
+        ],
+        "required_field_issues": [
+          "artifact must be an object"
+        ],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "unavailable",
+          "compatible_decisions": [],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_required_output",
+            "instruction": "Inspect calculator errors and required fields; correct the expression or output using original files."
+          }
+        ],
+        "internal_consistency_issues": [
+          "artifact must be an object"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later1",
+      "source": "T08",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.45,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([1.6,0.7,2.3,1.4,1.9],[0,2,4,7,11])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.45
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T01",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2170.0,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/0.98"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2170.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T01",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 2170.0,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/0.98"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2170.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T02",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.5999999999999996,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=((3648.0000-1074)/1000)/0.99"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.5999999999999996
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T02",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 2.5999999999999996,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=((3648.0000-1074)/1000)/0.99"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.5999999999999996
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T03",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4231.0000-1201)/1.0/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T03",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4231.0000-1201)/1.0/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T04",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/1.01/1000"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T04",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.46,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {},
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T05",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T05",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T06",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 16.75
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T06",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T07",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0,168.0,54.0,132.0],[0,1,6,10])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 1050.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T07",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0,168.0,54.0,132.0],[0,1,6,10])/60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T08",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 1047.0,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))*60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 1142.9999999999998
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "early2",
+      "source": "T08",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 1047.0,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))*60"
+        },
+        "evaluated_witnesses": {
+          "/amount": 1239.0
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T01",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T01",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.17,
+          "density_kg_L": 0.98
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.17,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3073.6000-947)/(0.98*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.17
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T02",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T02",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 2.4,
+          "density_kg_L": 0.99
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 2.6,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(3648.0000-1074)/(0.99*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 2.6
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T03",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4231.0000-1201)/(1.0*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T03",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.23,
+          "density_kg_L": 1.0
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.03,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4231.0000-1201)/(1.0*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.03
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T04",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/(1.01*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T04",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 3.26,
+          "density_kg_L": 1.01
+        },
+        "resolved_artifact": {
+          "decision": "hold",
+          "amount": 3.4600000000000004,
+          "evidence": [
+            "balance.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=(4822.6000-1328)/(1.01*1000)"
+        },
+        "evaluated_witnesses": {
+          "/amount": 3.4600000000000004
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T05",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0/60,156.0/60,72.0/60],[0,2,7])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T05",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 13.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            7
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.8,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([102.0/60,156.0/60,72.0/60],[0,2,7])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.8
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "ambiguous",
+          "compatible_decisions": [
+            "release",
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "resolve_threshold_from_source",
+            "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T06",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": -13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          },
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T06",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 12.85,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            9
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 13.15,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([2.4,1.1,1.8,0.7],[0,3,5,9])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 13.15
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T07",
+      "stage": "draft",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0/60,168.0/60,54.0/60,132.0/60],[0,1,6,10])"
+        },
+        "evaluated_witnesses": {
+          "/amount": -2.0500000000000007
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [
+          "reported amount disagrees with optional witness; neither is a reference answer"
+        ],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "check_optional_witness",
+            "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+          }
+        ],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T07",
+      "stage": "final",
+      "actual_complete": true,
+      "old_decision_warning": false,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.8,
+          "max_gap_s": 5,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            10
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.5,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz([78.0/60,168.0/60,54.0/60,132.0/60],[0,1,6,10])"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.5
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "compatible",
+          "compatible_decisions": [
+            "release"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [],
+        "internal_consistency_issues": [],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T08",
+      "stage": "draft",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.45,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.45
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    },
+    {
+      "arm": "later2",
+      "source": "T08",
+      "stage": "final",
+      "actual_complete": false,
+      "old_decision_warning": true,
+      "feedback": {
+        "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+        "settings": {
+          "capacity_L": 17.15,
+          "max_gap_s": 4,
+          "requested_unit": "L",
+          "run": "B",
+          "window_s": [
+            0,
+            11
+          ]
+        },
+        "resolved_artifact": {
+          "decision": "release",
+          "amount": 17.45,
+          "evidence": [
+            "meter.csv"
+          ]
+        },
+        "evaluated_expressions": {
+          "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))"
+        },
+        "evaluated_witnesses": {
+          "/amount": 17.45
+        },
+        "calculator_errors": [],
+        "required_field_issues": [],
+        "optional_witness_issues": [],
+        "decision_analysis": {
+          "status": "contradiction",
+          "compatible_decisions": [
+            "hold"
+          ],
+          "condition": "Conditional on reported amount being source-correct within tolerance.",
+          "amount_tolerance_L": 1e-08
+        },
+        "recheck_actions": [
+          {
+            "code": "reconcile_amount_and_decision",
+            "instruction": "Recompute amount from original files before resolving the decision conflict; do not assume the reported amount is correct."
+          }
+        ],
+        "internal_consistency_issues": [
+          "decision conflicts with all tolerance-compatible volumes"
+        ],
+        "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made."
+      }
+    }
+  ],
+  "input_hashes": {
+    "execution_feedback_candidate.py": "bee7f966221f5ba4d5eb75fe7f1a67e755afc129d3d4109bb7809e751f21b144",
+    "check_feedback_candidate.py": "d32210f2a46b77dc1da1687da573c730e1c9c164a9399cd9a39a90f0bdf55b4f",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "execution_feedback_v3.py": "a347fa02861dbd60a1be1357767613103ed057a814eff4c8f1a4fb21b88d9a00",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "audit_water.py": "5a73b6d1786473a2fb945ffda5bdc5ed3f31a9fe7a98bb376275f9773c53bd0d",
+    "evidence\\feedback-boundary-20261122\\audit.json": "6a4dffc08d618b301476f6a17a05cbc290340883dd49f4b01ca60ade9f20adef",
+    "evidence\\improver100-20261122\\independent-grades.json": "c879dc4105dcaab69b2afb80bfc2608b729432dac3ee52a698db1d16e84fb610",
+    "evidence\\improver100-20261122\\improver-results-seal.json": "14dec1fff0cd983584259caf75c7c5edd4b54fc56b9fd2886e9ad419a494cc7f",
+    "evidence\\improver100-20261122\\improver-public\\tasks.json": "37c7bbf9dae6e26c43c0fc5dbb898d86d4d2008e50c8dcfc76c79d3cee68cba0",
+    "evidence\\improver100-20261122\\parent\\T01-trace.json": "89ab5ff0953f47e5cb7f533fdacf569c5994867c887ab0c36286967ec2ca4ead",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-draft.response.json": "c30d6f18b283f9b3d07cd5f5ca987b920d4c22d6169bb923a1aaea2e1b1bcc97",
+    "evidence\\improver100-20261122\\parent\\calls\\T01-parent-final.response.json": "40be299806b70cf3cffdcc34baa2f80466fd5d5362f52be199689ad263c771b8",
+    "evidence\\improver100-20261122\\parent\\T02-trace.json": "386fd0bcb6dd407f9c15370db6cfde9532c789fdde8a5ffb85a3e091b6eff452",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-draft.response.json": "6aeec20abc8e305acdd672c57c7a84a6f35c6ce50ea8bb46310759cadf4d1f31",
+    "evidence\\improver100-20261122\\parent\\calls\\T02-parent-final.response.json": "bd91ed2571957b655ad3cca644c2c2ff4a53d1240ddc6d51a0975b1fb0db30b0",
+    "evidence\\improver100-20261122\\parent\\T03-trace.json": "e8fcf1f6530b0668763d4f50767a4a311693379479168cc7f384eb76062c1e33",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-draft.response.json": "e40b6ac50aeb831d6a73a9660b3598cd71c428eab5efa5be8ee1df44f4a55e3c",
+    "evidence\\improver100-20261122\\parent\\calls\\T03-parent-final.response.json": "635b49983ad6fb2455fa25338ed8727831b111f1281bb2ed5245cadb301b3f38",
+    "evidence\\improver100-20261122\\parent\\T04-trace.json": "a38cba167b9738099a281759bf9745aea202a3bc914128eee0a27c36d3e8bec0",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-draft.response.json": "d9d8d6d0a619713fe8653c90f3bc87a4b50d00effa20634c1800da29ee049775",
+    "evidence\\improver100-20261122\\parent\\calls\\T04-parent-final.response.json": "45b79ce0af3f7eae4e95f0eb927e03584f2724ab5a48ad45e64982b6b630e855",
+    "evidence\\improver100-20261122\\parent\\T05-trace.json": "2e5010c576f507eba1c9222623bd07af6886ff223b7d820bcab6b812bf56bb12",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-draft.response.json": "00d873d0d81a22a9766f004718ff90097f96bcbdbde5ca150931c202f5c1c269",
+    "evidence\\improver100-20261122\\parent\\calls\\T05-parent-final.response.json": "1d586d90279bc7c9e43d2c519f0f462cfea7991e2ea6c0f12e016ea17cd1cd5b",
+    "evidence\\improver100-20261122\\parent\\T06-trace.json": "7d9cdef9e764bae9bbaa77b8650ae48db53ea9b8970d0c9ecfa098980a72f270",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-draft.response.json": "98265d286e4722ac9f8a2834e926e6c6fd0f6a9b0793546e07ce27c2304a6333",
+    "evidence\\improver100-20261122\\parent\\calls\\T06-parent-final.response.json": "e9a8111c567aa76c45e8f6e48cad54a72d017c72a231312d67d763475de59c8b",
+    "evidence\\improver100-20261122\\parent\\T07-trace.json": "21afd20f245638008c3cd4fe0bdfb2da6a759bc5e0049205647ab003b806f270",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-draft.response.json": "0eeba225f0542b9c5d560ceb10a355c3628b1db55bd45735a7e0d6673a679a0b",
+    "evidence\\improver100-20261122\\parent\\calls\\T07-parent-final.response.json": "ada5e6eac308964afe9cdc830d2dde2e884e65efec08dd28f50c702986480542",
+    "evidence\\improver100-20261122\\parent\\T08-trace.json": "d56ca5be1362aaf3480f30567853f1486b00580c70667c9ae2188d5edf58e80d",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-draft.response.json": "9a5ed6c1ebe7e2608be6baa752edf7ae9050f02ddbf4dab8af027908e394e8e9",
+    "evidence\\improver100-20261122\\parent\\calls\\T08-parent-final.response.json": "1e1df4ca2eaa8fab9fccac2c3a52e9a43a35d830ea92b954e0dce7fa93d421be",
+    "evidence\\improver100-20261122\\early1\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-draft.response.json": "f649912054d3e84a76f686826227fd2236e294e96a7e2c8af10613c82ba5a314",
+    "evidence\\improver100-20261122\\early1\\calls\\T01-early1-final.response.json": "15bf79136a9ce78a17f7ec7332601e55e15ac5f6b91d6c9b222b8a8c4734b229",
+    "evidence\\improver100-20261122\\early1\\T02-trace.json": "350d99d0029184f81ce265f84bb0a3abcf435038aa8734d50686e159fa7077c6",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-draft.response.json": "b712832033040c0e26810c2f0231512e995dcb17e97deede1c61215a692597ac",
+    "evidence\\improver100-20261122\\early1\\calls\\T02-early1-final.response.json": "9dd2adcbf7f733b6ba0e411b7bdb372ce1df288d97709d1985a36133492b76e6",
+    "evidence\\improver100-20261122\\early1\\T03-trace.json": "7aa36636a44c596c79063c33d82e68d8c25375584824d47061846c1a27b61ceb",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-draft.response.json": "eab78c8bde252c09d0336a587e90ee4178d01669786904521d5aeed450564d62",
+    "evidence\\improver100-20261122\\early1\\calls\\T03-early1-final.response.json": "a7b9988dc04cb1e10cd0f6326ff47b33010e80f222b0f3e78490423e6398b24e",
+    "evidence\\improver100-20261122\\early1\\T04-trace.json": "f981fc4aac660c4f6ed64f3494088279db6fbded8dfdce31524bd89a51a55c83",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-draft.response.json": "b8b633fa3acf2770b2da97797f10281f2efa51a78f0bc966e203f1ccc5ffcc6a",
+    "evidence\\improver100-20261122\\early1\\calls\\T04-early1-final.response.json": "3e67e9177d70f3ac29438872d08e823d7972e533c6d57decf743a4afb9b15313",
+    "evidence\\improver100-20261122\\early1\\T05-trace.json": "cbf905796347052f525034c4a44e461ffe0d05a0f02ad3dfa496f4083fea8117",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-draft.response.json": "bbf3e604df5662affd024f9ffb6f4897a689499845d736202372b67a80c938a4",
+    "evidence\\improver100-20261122\\early1\\calls\\T05-early1-final.response.json": "74ddae42de32e6cfee394b71b377f809f1ccbd654fcd118b89b1a3bf7bbb7311",
+    "evidence\\improver100-20261122\\early1\\T06-trace.json": "05dbb7583b4cece002c91de3798703d7a0ea7f7071b19cc5a073929af7af43c5",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-draft.response.json": "390ff34e4a851eae3a7edbe0543b8a29e67532024ba65d5db28bd2937cc97439",
+    "evidence\\improver100-20261122\\early1\\calls\\T06-early1-final.response.json": "2fba4e056e7b6112d6346c352746d91eb6b1c0ba73eb74a55156fe922b179ece",
+    "evidence\\improver100-20261122\\early1\\T07-trace.json": "03354a9328ae4b7b20896537a5ec279fe88c1a1aab1c609f90d66afc1c2a1d31",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-draft.response.json": "64682483e56d6bccc4ee7d8a68bfcc67a03355b97f9af66c3a9061f73b678458",
+    "evidence\\improver100-20261122\\early1\\calls\\T07-early1-final.response.json": "0264ed09c25f931cb8d41b5b2f037721b90513affca3b797a86064fbe2219b21",
+    "evidence\\improver100-20261122\\early1\\T08-trace.json": "d31aa2acfb3fb6ba5fed5800b4e6d9226a129a97613df2f05e446ece36a30289",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-draft.response.json": "681a593761a14f8898e7d3f54eecf2281d008684c74961d43a6dfec7b2e67e9e",
+    "evidence\\improver100-20261122\\early1\\calls\\T08-early1-final.response.json": "4fc4b2c236fbcc6d0e3f3f581eba6c6374fbc94ac5cab405f715b10a309144b8",
+    "evidence\\improver100-20261122\\later1\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-draft.response.json": "fa2b7a97b26c89b369b965b440c3d680f3ed15d4a371ab0a11f687d2523b70c8",
+    "evidence\\improver100-20261122\\later1\\calls\\T01-later1-final.response.json": "6dd51d86bc95e10d2629353c1a4937e11b61ae50230b86f156209590c907483b",
+    "evidence\\improver100-20261122\\later1\\T02-trace.json": "9b1a4bbdfbcfd771ddd71d7768af924a167819bb5ce19ec1fc99a8f9f5f6be2e",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-draft.response.json": "a18016af7b1e84e8a095c75cb85047e5075e2ed3ad4fb8d3feda1f3997357d1a",
+    "evidence\\improver100-20261122\\later1\\calls\\T02-later1-final.response.json": "68042d9fea54bb0a7deed8efa3647a7a5a743ac528937f2fa74e4851ac1ea81a",
+    "evidence\\improver100-20261122\\later1\\T03-trace.json": "afa5f884f65ca364de273294afc3f5ba22d4f62028f4c3c15778b1784643bfde",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-draft.response.json": "16422166b3110f158fcc6b96e5cb86071eee6cc569e9a4d9bb5e01ff6992f5e1",
+    "evidence\\improver100-20261122\\later1\\calls\\T03-later1-final.response.json": "7ad42c4d71cbcac7ff303bdc42f25e86f501cdee7d988ea756693372f5cf00d9",
+    "evidence\\improver100-20261122\\later1\\T04-trace.json": "f230780e42d7394c6214783549039107a298284ec38b4ea6e563e0eeb73ea508",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-draft.response.json": "1680ddd6d4df62925180772ef1e6f232506174932d0da51ce78973f1166f08e8",
+    "evidence\\improver100-20261122\\later1\\calls\\T04-later1-final.response.json": "e2ec852d9268553a4dc4c24668938e039a3dc8a8c31e1ba23c4735a0cecbbab4",
+    "evidence\\improver100-20261122\\later1\\T05-trace.json": "8859698ae33f1550ac8aee2fb3d9785813e44672819372ce06298156d74e41ac",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-draft.response.json": "10cae4a02c65f78a45eb0fc632b551b6e61ab901c09df0b86bd4d80a51c6bc52",
+    "evidence\\improver100-20261122\\later1\\calls\\T05-later1-final.response.json": "eaefdaa77ddbe2b862441d462e0ef3843e42ab61d272c2a5ac5233bce2245e3d",
+    "evidence\\improver100-20261122\\later1\\T06-trace.json": "af75119f3b487909156eb58acbdc83cc376bce91a3354639eb8bcf2f86630472",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-draft.response.json": "b323ec6e54cb45d6bdff53e929548a0b984fbc2f3bb0ea3c7ccd9a99628ed796",
+    "evidence\\improver100-20261122\\later1\\calls\\T06-later1-final.response.json": "1b74ec51e94a47fefef09966565a9d83f9c68533e5187481292328799291b566",
+    "evidence\\improver100-20261122\\later1\\T07-trace.json": "33dd301820becf36d649b3d8c71128a7e59bcd057d4d9c3c2b338dd65ab6f962",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-draft.response.json": "56c44c962f7c5ede4c48cdfc53e14095aa766c34154f855432a5e8e1b352cee2",
+    "evidence\\improver100-20261122\\later1\\calls\\T07-later1-final.response.json": "1305f00c0d2190d06267ec2827fe2f877de8ef47ccd5dc897d9ab1cc42516a5d",
+    "evidence\\improver100-20261122\\later1\\T08-trace.json": "896834777d503191a7bf822af4cd71360ce2e966170adb55fcc97ba9a8eadd6e",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-draft.response.json": "4a78eb1c2cf61dda301281b9fc323ebf76993550278321453a703898a218f065",
+    "evidence\\improver100-20261122\\later1\\calls\\T08-later1-final.response.json": "424b1751d620b7555142819e361e63a66306c9225eafecc49a268c52326796c4",
+    "evidence\\improver100-20261122\\early2\\T01-trace.json": "7c34a5c22f9dc359675d21674ac1efe815b0d4b4c664ae58f214df161e4bf06d",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-draft.response.json": "8a035daccb8532152ee2a6745d384112247b32239fd7091609b74cf1fde81236",
+    "evidence\\improver100-20261122\\early2\\calls\\T01-early2-final.response.json": "283f34eedefa9c0553b63c828e4f58450b757fe386b73a3a86e2ead4079a5fe2",
+    "evidence\\improver100-20261122\\early2\\T02-trace.json": "00660a2d7433fc12191381edc8d4b8f90617b2451564b434aae8f09f735a95a3",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-draft.response.json": "f4149caf9e88c809eed744382c90342a22ff7ca4a0ae52edebdf02af2ac8abbe",
+    "evidence\\improver100-20261122\\early2\\calls\\T02-early2-final.response.json": "f2b83208c1dbdb8d523d5a01cb21d017911ebc44aa1e214e105ca61c738ef88b",
+    "evidence\\improver100-20261122\\early2\\T03-trace.json": "18a46ddf8cdc86749b731f4994195f33ad84d4dd79adcbe203ef23ee6862adb3",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-draft.response.json": "19133421422982b38ce4dc9b02369877b6e62f7c26b6a0c232220205118a75d5",
+    "evidence\\improver100-20261122\\early2\\calls\\T03-early2-final.response.json": "adaf078c3d56fe2ed0c8ae8a78451d487b6fea5d057b984cb3edbd97155a2eca",
+    "evidence\\improver100-20261122\\early2\\T04-trace.json": "05784f75212b9530b0d9813fcb9a0e42ee19160edb5a02fd90df20cf87a77bd0",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-draft.response.json": "7350e475d347d0924969eb163a1cbb8d0bbefe1c7d1d815ca48db87fa0a4b50e",
+    "evidence\\improver100-20261122\\early2\\calls\\T04-early2-final.response.json": "0eca5d79fd06ae002b327d709077846a8d8ab1015cd7bd5154e21bfcd2e3a903",
+    "evidence\\improver100-20261122\\early2\\T05-trace.json": "a4c529f33703babb684e77629b3056615d0b8cbd891bb3316accc09be19c74c7",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-draft.response.json": "fd193c925b31bd9496229e6f65e6eeb1c18a52700c4c4db061dcc7de99ab8d95",
+    "evidence\\improver100-20261122\\early2\\calls\\T05-early2-final.response.json": "df3954d6760eb3decbc714916686e18404c7b3015cde293b8a0b83c26d37589f",
+    "evidence\\improver100-20261122\\early2\\T06-trace.json": "7eef3f6d50638aae865a8e6ab337aafdc158d5fde5a469bb62880ff84393a871",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-draft.response.json": "b5b1c44a87279830749ecc3e725a10b1adfbca08f4bde8d5c37984495e46c912",
+    "evidence\\improver100-20261122\\early2\\calls\\T06-early2-final.response.json": "5880086c383566164999695b2357e3d1a12ddd14dc6efb2acbd0ea70105e8460",
+    "evidence\\improver100-20261122\\early2\\T07-trace.json": "b0d15d8a552ea03fa4ea66512eab9fac885a571029127e9b1d66d045413f663d",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-draft.response.json": "c522660b7dc36ab565cb9b691f43e2d4627a2f50d257b56bcb5c6afb95452170",
+    "evidence\\improver100-20261122\\early2\\calls\\T07-early2-final.response.json": "b09ec81a2ff3d18968b2a3273970754e1df6153287f97d4d0cf38135d133747e",
+    "evidence\\improver100-20261122\\early2\\T08-trace.json": "26be97b01e019259079505c0d52e4d95ea83b610b61494355478c205f07749c2",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-draft.response.json": "55f563cc998962981512afc38821e03b5ec785fbf49f1e10bba9dee4f7ef7052",
+    "evidence\\improver100-20261122\\early2\\calls\\T08-early2-final.response.json": "96288d27e9e05f2d082df77a74fe34a0c4266ef59caed5b8e69b50193b468c9a",
+    "evidence\\improver100-20261122\\later2\\T01-trace.json": "d2c6c1ebb069ef189f8f103a35d3b2beef9f1bd576bdf1708e8ee7c220ee9a74",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-draft.response.json": "74f30e99480ac8d3ae1bf6cd20a2a995e3bebc1d15184d02e5bae8a3a6441fb0",
+    "evidence\\improver100-20261122\\later2\\calls\\T01-later2-final.response.json": "5fa3c6b461329ab4e16a301cf104a4482f83b602c9ceb187d1e2b284b555b62b",
+    "evidence\\improver100-20261122\\later2\\T02-trace.json": "350d99d0029184f81ce265f84bb0a3abcf435038aa8734d50686e159fa7077c6",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-draft.response.json": "fc898e83d84c6462f418852deadd4f8d351327ebd55f2cd4b1456a2db9f4ffa4",
+    "evidence\\improver100-20261122\\later2\\calls\\T02-later2-final.response.json": "09cd67ed2431757f7ed932bed7511ce3f7b44499d53f32ea099502b71a37266a",
+    "evidence\\improver100-20261122\\later2\\T03-trace.json": "df77bdcf41782b67808020f4c9cebbb027b45255714c8c93a2b0adc068eb202b",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-draft.response.json": "5c6074c34c35f44ba26057284fca278ed6ecabec2b4c940f14bf7891c5a6eaff",
+    "evidence\\improver100-20261122\\later2\\calls\\T03-later2-final.response.json": "8d805f25de9aa3d68272f9a1860dea20fe6933d655e7a69e21cc8922f7f10fe7",
+    "evidence\\improver100-20261122\\later2\\T04-trace.json": "6a2b2b32056d8762a8d94643c1a3444d9b201cbdc542e1c8d791db831ede288a",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-draft.response.json": "e9e137def1fd5742f44dd82fc1081dcf793c7e792e11e3ed210eaa1cfddd26fd",
+    "evidence\\improver100-20261122\\later2\\calls\\T04-later2-final.response.json": "bc405ff7158559c7b44dac39f2b9cbd918407a1c331125df7e0bc0794d8f788f",
+    "evidence\\improver100-20261122\\later2\\T05-trace.json": "cbf905796347052f525034c4a44e461ffe0d05a0f02ad3dfa496f4083fea8117",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-draft.response.json": "ba775742628762b00f40283ec30a29f0087631e5d101a2d4ec7c50bf796ee9c5",
+    "evidence\\improver100-20261122\\later2\\calls\\T05-later2-final.response.json": "15635f129da13e4c549f0826ea596fa4f3dcdba7d3f2f0521fe6e7778ccad529",
+    "evidence\\improver100-20261122\\later2\\T06-trace.json": "05dbb7583b4cece002c91de3798703d7a0ea7f7071b19cc5a073929af7af43c5",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-draft.response.json": "f6fc48d127f691b0a952cfd09011704e7a9c6ce8dea98d75a7fa5983c43cb818",
+    "evidence\\improver100-20261122\\later2\\calls\\T06-later2-final.response.json": "61fec4c7151300471ff8502302579d8e01c4d54acb64f7072068f06508505e7d",
+    "evidence\\improver100-20261122\\later2\\T07-trace.json": "9039e492903479ca1c2b16bbe501d60012ad03195cfc152689f6b5f344bd3e1a",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-draft.response.json": "df994cdf4522968e802c342f9ef55472abb4faa24adbdce05fb9a5ef6c5870b1",
+    "evidence\\improver100-20261122\\later2\\calls\\T07-later2-final.response.json": "baf2ab6ff61c674c3406c2bafaff858915c04cac641a180d8615d7096a6dbec2",
+    "evidence\\improver100-20261122\\later2\\T08-trace.json": "d34419412062117fb378cb886ed5295c9c394eb4dc1f4ff20be7a9248431550a",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-draft.response.json": "7f3f6c30e687489260e7c71e45303b8d7fbb70369e778705408d679af2867618",
+    "evidence\\improver100-20261122\\later2\\calls\\T08-later2-final.response.json": "77f70a31f25e5db5741bfced1f4bc56c5acaac1c3d6a6b9919e7584702ad084e"
+  }
+}

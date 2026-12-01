@@ -1,0 +1,22 @@
+{
+  "sources": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12"
+  ],
+  "physical_sources": 12,
+  "artificial_fixtures": 12,
+  "model_outputs": 48,
+  "status": "evaluated",
+  "used_for_policy_selection": false,
+  "accepted_versions": 0
+}

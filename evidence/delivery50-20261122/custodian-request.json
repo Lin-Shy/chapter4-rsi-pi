@@ -1,0 +1,1 @@
+{"study":"delivery50-20261122","protocol":"DELIVERY_PROTOCOL.md","requested_package":"delivery_20261122","arms":["parent","C1","R1","C2","R2"],"tasks":4,"cases":8,"require_new_physical_sources":true,"release_after_version_lock":true,"primary":"actual complete task delivery; qualify separately"}

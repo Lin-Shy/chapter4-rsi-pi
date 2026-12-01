@@ -1,0 +1,26 @@
+{
+  "approved_for_offline_preparation": true,
+  "approved_for_model_execution": false,
+  "startpoint_replay_matches": true,
+  "record_unchanged": true,
+  "actual_accepted_and_loaded_task_only_checkpoint_verified": true,
+  "non_task_fields_identical": true,
+  "planned_normal_calls": 86,
+  "planned_max_calls": 88,
+  "budget_allocated": false,
+  "new_sources_created": false,
+  "conditional_on_one_historical_acceptance": true,
+  "not_equal_cumulative_rsi_comparison": true,
+  "not_improver_enhancement_test": true,
+  "new_acceptance_not_guaranteed": true,
+  "new_acceptance_without_later_loading_not_new_recursive_link": true,
+  "source_selection_and_gate_saturation_need_future_preflight": true,
+  "model_calls": 0,
+  "node_jobs": 0,
+  "local_solver_calls": 0,
+  "files_sha256": {
+    "prepare_continuation_reset.py": "d86b968a14097669b421de0d392603b0116f49dd63c415fcbcb5c0da5adf40f8",
+    "CONTINUATION_RESET_PREPARATION.md": "4c33505d45fe3b19d5de6915b0848eaa30b34aec57a611271e6e0eacf0429036",
+    "evidence\\continuation-reset-preparation-20261122\\startpoints.json": "5520c17a926390086e6d64855e71060de7a3e9cb8e84ed0a29b08e723fbc05bb"
+  }
+}

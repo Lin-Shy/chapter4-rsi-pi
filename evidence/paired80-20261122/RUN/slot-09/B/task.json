@@ -1,0 +1,5 @@
+{
+  "delivery": "Return one JSON object with decision (release/hold), amount (finite number), evidence (both filenames settings.json and records.json). Absolute numeric tolerance 1e-8.",
+  "goal": "Find the minimum count of fresh uniform stock bars needed to cut all required orders. Every finished piece consumes its listed length plus one kerf, including the last cut on a bar. A bar may supply many pieces of the same alloy; distinct alloys require separate bars. Release if this count fits the bar allowance.",
+  "id": "H09"
+}

@@ -1,0 +1,28 @@
+{
+  "artifact": null,
+  "expressions": {},
+  "witnesses": {},
+  "errors": [
+    [
+      "",
+      "missing object"
+    ]
+  ],
+  "passed": false,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": null,
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": false
+  },
+  "success": false,
+  "official": {
+    "id": "C4X01",
+    "pass": false,
+    "fields": {
+      "valid_submission": false
+    }
+  },
+  "sample": "C4X01"
+}

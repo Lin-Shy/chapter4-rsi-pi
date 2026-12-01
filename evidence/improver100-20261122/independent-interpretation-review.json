@@ -1,0 +1,34 @@
+{
+  "date": "2026-11-22",
+  "reviewed_report": "IMPROVER_RESULTS.md",
+  "report_sha256": "7505dd42c6e37763555ef3d6e098c801920363fc1664a63d219553dd9d9109ce",
+  "version_sha256": "baebafda1e2d49fb64718f0de3b1d562f23e3a1971d91875145945dc03310bfd",
+  "grades_sha256": "c879dc4105dcaab69b2afb80bfc2608b729432dac3ee52a698db1d16e84fb610",
+  "checks": [
+    {
+      "experience": 1,
+      "family": "flow",
+      "user_byte_equal": true,
+      "system_exact_archived_I": true,
+      "non_task_fields_identical": true,
+      "later_minus_early": -5
+    },
+    {
+      "experience": 2,
+      "family": "mass",
+      "user_byte_equal": true,
+      "system_exact_archived_I": true,
+      "non_task_fields_identical": true,
+      "later_minus_early": 1
+    }
+  ],
+  "donor_utf8_bytes": {
+    "early": 324,
+    "later": 825
+  },
+  "all_deployed_parent": true,
+  "interpretation_pass": true,
+  "scope": "fixed-target diagnostic only; no stable later-I superiority, general optimizer claim, new recursive chain or change to formal acceptance",
+  "prior_results_replaced": false,
+  "maintenance_model_calls": 0
+}

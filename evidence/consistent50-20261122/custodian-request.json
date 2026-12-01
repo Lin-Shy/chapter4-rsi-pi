@@ -1,0 +1,1 @@
+{"study":"consistent50-20261122","protocol":"CONSISTENT_PROTOCOL.md","requested_package":"consistent_20261122","arms":["previous","fixed","evolved"],"tasks":4,"cases":8,"expected_deliveries":12,"expected_judgments":24,"require_new_physical_sources":true,"release_after_version_lock":true}

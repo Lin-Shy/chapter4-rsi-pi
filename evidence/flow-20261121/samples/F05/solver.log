@@ -1,0 +1,6 @@
+engine=scipy.solve_ivp RK45 scipy=1.11.1
+run=flow-F05
+integrator_success=True nfev=140
+requested_end_s=10
+export_status=COMPLETE
+quantity=Compute average recovered heat rate in kW over the available interval. Form instantaneous heat rate = 4.18 * water flow (L/s) * temperature difference (K), integrate by trapezoids, and divide by elapsed seconds.

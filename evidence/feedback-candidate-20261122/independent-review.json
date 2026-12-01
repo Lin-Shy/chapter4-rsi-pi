@@ -1,0 +1,45 @@
+{
+  "checks_sha256": "71dd6552a369f1afc5fd93505e75408daa31ef4d88f65ca266444f4a9d8bf954",
+  "candidate_sha256": "bee7f966221f5ba4d5eb75fe7f1a67e755afc129d3d4109bb7809e751f21b144",
+  "report_sha256": "0e758f22120841180311a0919993ff6154b66b7be20da54a82308299f374f3db",
+  "independent_check_sha256": "23f2dfebe04cc6e50a6f8b23fbbb2b5d29312341d924a691ba55caeb6979a13c",
+  "researcher_checks_reproduced_exactly": true,
+  "original_accepted_boundary_checks": 753,
+  "additional_accepted_exact_source_combinations": 12766,
+  "additional_unavailable": 0,
+  "additional_false_contradictions": 0,
+  "historical_stages_replayed": 80,
+  "stage_statistics": {
+    "draft": {
+      "decision_states": {
+        "ambiguous": 8,
+        "contradiction": 20,
+        "compatible": 8,
+        "unavailable": 4
+      },
+      "old_decision_warnings": 20,
+      "candidate_contradictions": 20,
+      "correct_with_required_issues": 0,
+      "correct_with_decision_contradiction": 0,
+      "optional_warning_positions": 8
+    },
+    "final": {
+      "decision_states": {
+        "ambiguous": 9,
+        "unavailable": 2,
+        "compatible": 21,
+        "contradiction": 8
+      },
+      "old_decision_warnings": 8,
+      "candidate_contradictions": 8,
+      "correct_with_required_issues": 0,
+      "correct_with_decision_contradiction": 0,
+      "optional_warning_positions": 5
+    }
+  },
+  "production_imports_observed": [],
+  "frozen_grades_unchanged": true,
+  "maintenance_model_calls": 0,
+  "scope": "Finite deterministic tests, not a full-domain proof or model-behavior evaluation",
+  "future_50_call_design_status": "Unexecuted proposal only; no authorization or implementation inferred"
+}

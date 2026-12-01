@@ -1,0 +1,20 @@
+[
+  {
+    "alloy": "Al",
+    "piece_dm": 5,
+    "qty": 1,
+    "required": true
+  },
+  {
+    "alloy": "Cu",
+    "piece_dm": 5,
+    "qty": 1,
+    "required": true
+  },
+  {
+    "alloy": "Al",
+    "piece_dm": 9,
+    "qty": 3,
+    "required": false
+  }
+]

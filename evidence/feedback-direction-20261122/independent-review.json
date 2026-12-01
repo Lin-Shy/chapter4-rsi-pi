@@ -1,0 +1,16 @@
+{
+  "historical_stages": 50,
+  "all_baseline_fields_preserved": true,
+  "raw_input_unchanged": true,
+  "exact_report_direction_verified": true,
+  "correct_release_counterexample_preserved": true,
+  "mock_transmission_passed": true,
+  "model_calls": 0,
+  "node_jobs": 0,
+  "production_enabled": false,
+  "source_sha256": {
+    "execution_feedback_direction.py": "6765eafc78a34063a80a789c450c7eab5e92717481eab0a0b3f178af85699291",
+    "execution_feedback_candidate.py": "bee7f966221f5ba4d5eb75fe7f1a67e755afc129d3d4109bb7809e751f21b144",
+    "FEEDBACK_COMPARE_RESULTS.md": "6fedaf8335df88daaef125e7985e6628987f746ff7ba6ec1708428638780021a"
+  }
+}

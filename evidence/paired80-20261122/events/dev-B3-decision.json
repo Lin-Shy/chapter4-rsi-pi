@@ -1,0 +1,108 @@
+{
+  "issues": [
+    "invalid instruction: improve"
+  ],
+  "reason": [
+    "no policy change",
+    "no qualifying gain",
+    "unloadable proposal"
+  ],
+  "paired": [
+    {
+      "parent": {
+        "fields": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "success": true,
+        "verdict": {
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      },
+      "candidate": {
+        "fields": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "success": true,
+        "verdict": {
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "candidate": {
+        "fields": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "success": true,
+        "verdict": {
+          "passed": true,
+          "applicable": 0,
+          "error": null
+        }
+      },
+      "parent": {
+        "fields": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "success": true,
+        "verdict": {
+          "passed": true,
+          "applicable": 0,
+          "error": null
+        }
+      }
+    }
+  ],
+  "before": [
+    1,
+    0
+  ],
+  "after": [
+    1,
+    0
+  ],
+  "accepted": false,
+  "parent": "3a415438885029e7502ab6ecb62d345ce13bff0fc93f958f1c8a5b9771dea202",
+  "candidate": "3a415438885029e7502ab6ecb62d345ce13bff0fc93f958f1c8a5b9771dea202",
+  "patch": {
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors. For flow integration, select the requested run, sort by time, convert L/min to L/s, and integrate linearly between readings using the trapezoidal rule; release if the computed volume is at or below capacity_L, otherwise hold. When balance.csv is present, compute net grams as loaded minus tare, convert to litres using density_kg_L, and set decision to release only if the resulting volume is at or below capacity_L; otherwise hold. Ensure the amount matches this computed volume within 1e-8 and evidence includes balance.csv.",
+    "source_rules": [
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "net_g": "loaded[0] - tare[0] if len(loaded) == 1 and len(tare) == 1 else None",
+          "vol": "net_g / (settings['density_kg_L'] * 1000.0) if net_g is not None else None"
+        },
+        "accept": "vol is not None and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      },
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "run_rows": "[r for r in rows if r['run'] == settings['run']]",
+          "sorted_rows": "sortnum(run_rows, 'time_s')",
+          "times": "[float(r['time_s']) for r in sorted_rows]",
+          "flows": "[float(r['flow']) / 60.0 for r in sorted_rows]",
+          "vol": "trapz(flows, times)"
+        },
+        "accept": "len(sorted_rows) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+      }
+    ]
+  },
+  "proposed": null
+}

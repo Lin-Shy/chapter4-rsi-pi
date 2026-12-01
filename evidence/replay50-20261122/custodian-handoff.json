@@ -1,0 +1,16 @@
+{
+  "versions_sha256": "1013d9d66e7e3975a9d88dffd0d6f9ee183b8e61433678ed7189f4a92711c112",
+  "seal_sha256": "da98715b88b86e891a2fb32c5840a3611047de62022cf36aef74c856b7647f58",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\replay50-20261122\\retention-results",
+  "qualification": "ARM-decisions.json maps R IDs to Booleans",
+  "deliveries": "TID-ARM.json is final materialized artifact",
+  "deployed": {
+    "parent": "parent",
+    "C1": "parent",
+    "R1": "parent",
+    "C2": "parent",
+    "R2": "R2"
+  },
+  "source_variants": 6,
+  "qualification_positions": 12
+}

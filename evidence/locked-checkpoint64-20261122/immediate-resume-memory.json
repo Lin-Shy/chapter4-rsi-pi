@@ -1,0 +1,8 @@
+{
+  "utc": "2026-11-22T13:15:44.655456+00:00",
+  "available_physical_GiB": 46.595829010009766,
+  "commit_headroom_GiB": 51.77104949951172,
+  "total_physical_GiB": 63.78999328613281,
+  "commit_limit_GiB": 78.61960983276367,
+  "acceptable": true
+}

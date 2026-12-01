@@ -1,0 +1,25 @@
+{
+  "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 3.93,
+    "density_kg_L": 1.0
+  },
+  "resolved_artifact": {
+    "decision": "release",
+    "amount": 4.13,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "evaluated_expressions": {
+    "/amount": "=(5589.0000-1459)/1000"
+  },
+  "evaluated_witnesses": {
+    "/amount": 4.13
+  },
+  "calculator_errors": [],
+  "internal_consistency_issues": [
+    "decision contradicts the reported amount and capacity_L"
+  ],
+  "scope": "These checks do not establish the correct volume from source data."
+}

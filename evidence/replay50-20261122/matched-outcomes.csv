@@ -1,0 +1,6 @@
+﻿arm,retained,acquired,joint,weighing_FA,weighing_FR,flow_FA,flow_FR,full,deployment
+parent,True,False,False,0,0,3,0,2,parent
+C1,False,True,False,3,0,0,0,2,parent
+R1,True,False,False,0,0,0,3,2,parent
+C2,True,False,False,0,0,3,0,2,parent
+R2,True,False,False,0,0,0,3,2,R2

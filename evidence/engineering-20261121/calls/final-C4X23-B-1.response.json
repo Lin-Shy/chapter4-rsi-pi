@@ -1,0 +1,33 @@
+{
+  "session": "01a1fcc1-cddf-70c9-a52c-961f0dd31c4e",
+  "sent": {
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Complete the water laboratory handoff accurately from the supplied files."
+      },
+      {
+        "role": "user",
+        "content": "{\"delivery\": \"Return a JSON object with decision (release/hold), amount (number), and evidence (both input filenames). Absolute numeric tolerance 1e-8.\", \"goal\": \"Compute the earliest completion time in hours of the specified commissioning milestone. Start at zero, obey all finish-to-start predecessors, and assume unlimited crews. Release if completion meets the deadline.\", \"id\": \"C4X23\"}\nReturn the requested JSON deliverable inside {\"artifact\":..., \"witnesses\":{...}}. In any numeric field, a string starting with = is a calculator expression executed before delivery. Arithmetic +,-,*,/ is elementwise on vectors; [1,2,3] forms a vector. Functions: col('file.csv','column' [, 'filterColumn','filterValue']), first(x), last(x), total(x), mean(x), low(x), high(x), abs(x), sqrt(x), trapz(y,t), round(x,digits). Use exact CSV filename/headers; direct expressions with numeric operands from any file also work. Optional witnesses map JSON pointers such as /amount to separately written arithmetic expressions (=...) for checking that field. A witness can share source measurements but should recalculate the quantity. Preserve requested filenames and output schema inside artifact.\n{\"records.json\": \"[\\n  {\\n    \\\"activity\\\": \\\"paint\\\",\\n    \\\"duration_h\\\": 17,\\n    \\\"predecessors\\\": []\\n  },\\n  {\\n    \\\"activity\\\": \\\"test\\\",\\n    \\\"duration_h\\\": 3,\\n    \\\"predecessors\\\": [\\n      \\\"setup\\\"\\n    ]\\n  },\\n  {\\n    \\\"activity\\\": \\\"align\\\",\\n    \\\"duration_h\\\": 4,\\n    \\\"predecessors\\\": [\\n      \\\"setup\\\"\\n    ]\\n  },\\n  {\\n    \\\"activity\\\": \\\"wire\\\",\\n    \\\"duration_h\\\": 4,\\n    \\\"predecessors\\\": [\\n      \\\"setup\\\"\\n    ]\\n  },\\n  {\\n    \\\"activity\\\": \\\"setup\\\",\\n    \\\"duration_h\\\": 2,\\n    \\\"predecessors\\\": []\\n  }\\n]\\n\", \"settings.json\": \"{\\n  \\\"deadline\\\": 9,\\n  \\\"milestone\\\": \\\"test\\\"\\n}\\n\"}"
+      }
+    ],
+    "max_tokens": 1200,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "httpStatus": 200,
+  "calls": 1,
+  "transportError": null,
+  "ms": 2328,
+  "stop": "stop",
+  "usage": {
+    "input": 521,
+    "output": 44,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "output": "{\"artifact\": {\"decision\": \"release\", \"amount\": 5, \"evidence\": [\"records.json\", \"settings.json\"]}, \"witnesses\": {\"/amount\": \"=2+3\"}}"
+}

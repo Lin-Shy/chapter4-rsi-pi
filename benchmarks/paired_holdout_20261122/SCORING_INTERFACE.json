@@ -1,0 +1,17 @@
+{
+  "schema": "paired-results-v1",
+  "grade_schema": "paired-grades-v1",
+  "release_version": "1.0.0",
+  "ready_sha256": "84d9e7a208b76de2503ef674d1bf4b38783fcc51059542f0985101cd78a4a3e1",
+  "files": {
+    "seal_results.py": "58b448ef87cca789c972c842b1003701942eb6e06a97b49656d9d22dd5764b13",
+    "custodian/score_results.py": "886513bd4843ea23fb6b75aaa6d06074c19731110665445c01b0ddd66b1e4556",
+    "custodian/check_handoff.py": "59f5f9e424a0341b3f6ee9478c5058a3724f263432d516d4001b64bd19a8628c"
+  },
+  "development_check": {
+    "denominator": 36,
+    "passed": 33,
+    "model_calls": 0,
+    "real_slots_dispatched": 0
+  }
+}

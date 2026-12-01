@@ -1,0 +1,133 @@
+{
+  "main_experiment_requests": 42,
+  "additional_request_ids_at_audit": [
+    "format-dev1-draft",
+    "format-dev1-final",
+    "format-dev2-draft",
+    "format-dev2-final"
+  ],
+  "evaluation_requests": 20,
+  "single_requests": 4,
+  "fixed_requests": 8,
+  "evolved_requests": 8,
+  "request_sent_equal": true,
+  "calculator_feedback_verified": 8,
+  "task_deliveries": 12,
+  "qualification_judgments": 24,
+  "physical_sources": 2,
+  "policy_updates_accepted": 0,
+  "stages": {
+    "fixed": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": true,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      }
+    ],
+    "evolved": [
+      {
+        "task": "T01",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T02",
+        "draft": {
+          "amount": false,
+          "decision": true,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T03",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      },
+      {
+        "task": "T04",
+        "draft": {
+          "amount": false,
+          "decision": false,
+          "evidence": true
+        },
+        "final": {
+          "amount": false,
+          "decision": false,
+          "evidence": false
+        }
+      }
+    ]
+  },
+  "maintenance_model_calls": 0,
+  "closed_total_requests": 46,
+  "closed_format_diagnostic_requests": 4,
+  "closed_request_hashes_verified": true
+}

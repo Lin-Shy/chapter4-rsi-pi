@@ -1,0 +1,21 @@
+{
+  "policy": "eccf6b9b9d7cf626723c32588bea62693c9cf3e84fd3d5d1faf09cd53df0a25d",
+  "artifact": {
+    "decision": "release",
+    "amount": 7,
+    "evidence": [
+      "settings.json",
+      "records.json"
+    ]
+  },
+  "verdict": {
+    "passed": true,
+    "applicable": 0,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "/amount": 7.0
+  }
+}

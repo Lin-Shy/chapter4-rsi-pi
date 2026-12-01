@@ -1,0 +1,27 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "artifact": {
+    "decision": "release",
+    "amount": 14.0,
+    "unit": "L",
+    "evidence": {
+      "filename": "meter.csv",
+      "run": "B",
+      "window_s": [
+        0,
+        9
+      ],
+      "method": "linear interpolation of flow over available readings; 60 s/min"
+    }
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {},
+  "errors": [],
+  "witnesses": {
+    "/amount": 13.0
+  }
+}

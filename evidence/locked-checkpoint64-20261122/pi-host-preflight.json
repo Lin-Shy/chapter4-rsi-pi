@@ -1,0 +1,23 @@
+{
+  "utc": "2026-11-22T13:06:03.655091+00:00",
+  "before": {
+    "utc": "2026-11-22T13:06:01.976568+00:00",
+    "available_physical_GiB": 46.70145797729492,
+    "commit_headroom_GiB": 51.889015197753906,
+    "total_physical_GiB": 63.78999328613281,
+    "commit_limit_GiB": 78.61960983276367,
+    "acceptable": true
+  },
+  "after": {
+    "utc": "2026-11-22T13:06:03.655091+00:00",
+    "available_physical_GiB": 46.79336929321289,
+    "commit_headroom_GiB": 51.97489929199219,
+    "total_physical_GiB": 63.78999328613281,
+    "commit_limit_GiB": 78.61960983276367,
+    "acceptable": true
+  },
+  "plan_sha256": "f112ce7dba82419f2e8e38d45483090ef46544d06c63362e8786cb362a88f148",
+  "paid_calls": 0,
+  "mock_fetches": 1,
+  "normal_entry": true
+}

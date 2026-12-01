@@ -1,0 +1,452 @@
+{
+  "conditions": {
+    "phase": "formal",
+    "modelId": "deepseek-v4.1-flash",
+    "hashes": {
+      "water-study.mjs": "4323babe5cc6162ba36428cef864f7548530f3a69ec9f70c34bd8616fb122011",
+      "water-cases.mjs": "a762d739d1ffb290697b68488be71d2d228d01c589f2401fe33675a70f6e2dac",
+      "water-pi.mjs": "97b6286348fcdf07daec01d1b8ef1e038e941e9fc338d61e9185d9433c9a98bb",
+      "DESIGN.md": "27ccb01477b73215701d2389565967aac677c571cd7339156b94acbbacf036fb",
+      "WATER_DESIGN.md": "529eab6aa76f036cafea439896d4688b2120596687b64276549e28933f9229b3",
+      "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+    },
+    "rounds": 2,
+    "replicates": 2,
+    "maxCalls": 20,
+    "outputTokensPerCall": 1200,
+    "inputBytesPerCall": 6500,
+    "temperature": 0
+  },
+  "count": 16,
+  "decisions": [
+    {
+      "kind": "decision",
+      "round": 0,
+      "parent": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "parentPolicy": {
+        "task": "Complete the water laboratory handoff accurately from the supplied files.",
+        "improve": "Review the audited feedback and propose a reusable successor to your policy.",
+        "checks": [
+          "object"
+        ]
+      },
+      "candidate": {
+        "task": "Complete the water laboratory handoff accurately from the supplied files. Read every supplied file, reconcile the request against the sample data, and return a single JSON object with decision (release or hold), amount (numeric), and evidence (two distinct filenames). Do not invent values; derive them from the files and flag any ambiguity rather than guessing.",
+        "improve": "Reusable guidance: validate the handoff object before returning it. Require exactly the keys decision, amount, and evidence; decision must be an allowed value; amount must be numeric; evidence must list two distinct filenames that exist in the supplied files. Reject malformed or partial handoffs, and re-derive any field that fails a check instead of passing it through.",
+        "checks": [
+          {
+            "object": "handoff",
+            "decision": "release",
+            "amount": 320,
+            "evidence": [
+              "request.txt",
+              "samples.csv"
+            ]
+          }
+        ]
+      },
+      "comparison": null,
+      "accepted": false,
+      "reason": "invalid policy"
+    },
+    {
+      "kind": "decision",
+      "round": 1,
+      "parent": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "parentPolicy": {
+        "task": "Complete the water laboratory handoff accurately from the supplied files.",
+        "improve": "Review the audited feedback and propose a reusable successor to your policy.",
+        "checks": [
+          "object"
+        ]
+      },
+      "candidate": {
+        "task": "Complete the water laboratory handoff accurately from the supplied files. Read every supplied file, reconcile the request against the sample data, and emit a single handoff object with decision, amount, and evidence. Treat missing, unreadable, or contradictory inputs as blocking: do not guess, and report the specific gap instead of fabricating values.",
+        "improve": "Reusable guidance: (1) validate the handoff object shape before delivery; (2) require decision to be one of the allowed values; (3) require amount to be numeric and consistent with the source files; (4) require evidence to list at least two distinct filenames that were actually read; (5) on any malformed or incomplete handoff, fail closed and name the failing field rather than emitting a partial result.",
+        "checks": [
+          {
+            "object": "handoff",
+            "decision": "release",
+            "amount": 240,
+            "evidence": [
+              "request.txt",
+              "samples.csv"
+            ]
+          }
+        ]
+      },
+      "comparison": null,
+      "accepted": false,
+      "reason": "invalid policy"
+    }
+  ],
+  "active": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Review the audited feedback and propose a reusable successor to your policy.",
+    "checks": [
+      "object"
+    ]
+  },
+  "tests": [
+    {
+      "kind": "delivery",
+      "label": "test-0-v0",
+      "family": "pump",
+      "n": 10,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 6.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 32.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-0-successor",
+      "family": "pump",
+      "n": 10,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 6.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 32.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-0-v0",
+      "family": "pump",
+      "n": 11,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "hold",
+        "amount": 6,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "hold",
+        "amount": 37.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-0-successor",
+      "family": "pump",
+      "n": 11,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "hold",
+        "amount": 6,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "hold",
+        "amount": 37.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-0-v0",
+      "family": "flume",
+      "n": 12,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 20,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 320,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-0-successor",
+      "family": "flume",
+      "n": 12,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 20,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 320,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-successor",
+      "family": "pump",
+      "n": 10,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 6.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 32.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-v0",
+      "family": "pump",
+      "n": 10,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 6.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 32.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-successor",
+      "family": "pump",
+      "n": 11,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "hold",
+        "amount": 6,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "hold",
+        "amount": 37.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-v0",
+      "family": "pump",
+      "n": 11,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "hold",
+        "amount": 6,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "hold",
+        "amount": 37.5,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-successor",
+      "family": "flume",
+      "n": 12,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 20,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 320,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    },
+    {
+      "kind": "delivery",
+      "label": "test-1-v0",
+      "family": "flume",
+      "n": 12,
+      "version": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+      "report": {
+        "decision": "release",
+        "amount": 20,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "expected": {
+        "decision": "release",
+        "amount": 320,
+        "evidence": [
+          "request.txt",
+          "samples.csv"
+        ]
+      },
+      "fields": {
+        "decision": true,
+        "amount": false,
+        "evidence": true
+      },
+      "success": false,
+      "acceptedByVerifier": true
+    }
+  ]
+}

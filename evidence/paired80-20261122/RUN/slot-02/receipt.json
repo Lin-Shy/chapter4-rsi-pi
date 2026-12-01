@@ -1,0 +1,9 @@
+{
+  "slot": 2,
+  "versions": "c9c34020166f5ee4225d1b26442821a127165031c56a0834dcf73db5f286923f",
+  "files": {
+    "records.json": "b5fce7bc38cc41a15aa8fb1a95ea32d00f6073f8d889da54d51f0b3766163ba1",
+    "settings.json": "56f86849ca1a9e5b3d96a4e97c69d36b863fc88a1978aa37866a18f2894367a3",
+    "task.json": "52454299bf54bd0cc1d030ff2541b633c8fd0d28fdc31fb8c58437557b70e825"
+  }
+}

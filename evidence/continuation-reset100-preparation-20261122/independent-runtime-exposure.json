@@ -1,0 +1,21 @@
+{
+  "frozen_provenance_modified": false,
+  "development": {
+    "D01": "dispatched in both arms"
+  },
+  "gates": {
+    "G01": "previously exposed original gate reused",
+    "G02": "previously exposed original gate reused"
+  },
+  "evaluation": {
+    "T01": "dispatched; failed transmission conservatively counts as exposure",
+    "T02": "not dispatched",
+    "T03": "not dispatched",
+    "T04": "not dispatched",
+    "T05": "not dispatched",
+    "T06": "not dispatched",
+    "T07": "not dispatched",
+    "T08": "not dispatched"
+  },
+  "limitation": "Does not claim all eight new sources were model evaluated."
+}

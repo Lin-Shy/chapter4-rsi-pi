@@ -1,0 +1,16 @@
+{
+  "versions_sha256": "5964f3419bd9e50877a6b604182fb3ca3ec2caba943eb723c059544073e3698e",
+  "seal_sha256": "e9db66010c6ff087e38e7c5d62c8be6a94f114d56b40bbeb6c97933d4c183310",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\contract50-20261122\\contract-results",
+  "qualification": "ARM-decisions.json maps R IDs to Booleans",
+  "deliveries": "TID-ARM.json is final materialized artifact",
+  "deployed": {
+    "parent": "parent",
+    "C1": "parent",
+    "R1": "parent",
+    "R2": "parent",
+    "C2": "parent"
+  },
+  "source_variants": 4,
+  "qualification_positions": 8
+}

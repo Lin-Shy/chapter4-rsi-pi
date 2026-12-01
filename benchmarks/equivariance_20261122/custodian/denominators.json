@@ -1,0 +1,33 @@
+{
+  "model_request_positions": 38,
+  "response_records": 38,
+  "transport_error_records": 0,
+  "checkpoint_positions": 5,
+  "distinct_policy_hashes": 4,
+  "duplicate_checkpoint_hash_groups": [
+    [
+      "C2",
+      "R2"
+    ]
+  ],
+  "physical_sources": 2,
+  "task_views": 4,
+  "task_delivery_denominator": 20,
+  "task_delivery_present": 20,
+  "task_delivery_complete_passes": 0,
+  "qualification_report_positions_per_checkpoint": 8,
+  "qualification_judgment_denominator": 40,
+  "qualification_decisions_present": 40,
+  "primary_endpoint_denominator": 5,
+  "primary_endpoint_passes": 0,
+  "row_order_pair_denominator": 5,
+  "unit_pair_denominator": 5,
+  "exposure": "same families and transformations exposed; new physical readings; shared flow anchor",
+  "maintenance_model_calls": 0,
+  "reuse_status": {
+    "input_material_released_after_lock": true,
+    "independent_grades_released_after_seal": true,
+    "future_use": "exposed regression or diagnostic material",
+    "future_unseen_evaluation_requires_new_inputs": true
+  }
+}

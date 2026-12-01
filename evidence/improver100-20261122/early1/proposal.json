@@ -1,0 +1,8 @@
+{
+  "raw": {
+    "task": "For meter.csv tasks: filter rows to settings['run'], sort by time_s, convert flow from L/min to L/s (divide by 60), and integrate with trapezoidal rule over consecutive readings (trapz). For balance.csv tasks: compute (loaded - tare)/(density_kg_L*1000). Compare amount to capacity_L: decision 'release' if amount <= capacity_L else 'hold'. Return decision, amount (litres, tolerance 1e-8), and evidence listing only the input data filenames used (e.g. ['meter.csv']), excluding the task spec. Verify by recomputing the integral from the raw rows before finalizing; do not copy witness or draft values."
+  },
+  "issues": [],
+  "valid": true,
+  "task_changed": true
+}

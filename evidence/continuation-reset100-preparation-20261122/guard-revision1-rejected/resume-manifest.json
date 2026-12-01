@@ -1,0 +1,14 @@
+{
+  "plan_sha256": "8911b0b82b3ee7402003235c42f0754421e9a8cd9a31a6bb7d5c11a159d89769",
+  "bindings": {
+    "guarded_continuation_reset100.py": "35696fd7b0c3e2dd301f138f8f0319d0f62b2167728fae9f66cb1581afac7ac6",
+    "pi_offline_transport.mjs": "6dcfefb5b0133e3f85a14f96fe833226ef9f2c184075175a7e83ad933d407017",
+    "CONTINUATION_RESET100_RESUME.md": "d43747862a7100d7b99671b015cdfcd0825d6f864347e24296f1e63bc8edd306"
+  },
+  "preflight_sha256": "af6b8e077839a72df6e1ddaac9b7e64ac4353beeb8963c01b0dfdc314f521dca",
+  "sampling_interval_seconds": 2,
+  "min_physical_GiB": 16,
+  "min_commit_headroom_GiB": 16,
+  "hard_limit": 100,
+  "automatic_restart": false
+}

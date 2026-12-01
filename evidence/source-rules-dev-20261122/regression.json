@@ -1,0 +1,544 @@
+{
+  "version": "source-rules-dev-1",
+  "frozen_files_checked": 32,
+  "original_attempts": [
+    {
+      "attempt": 1,
+      "session": "01a1fee9-b61e-71b9-89e2-15fa17b68824",
+      "response_sha256": "71e2920f717f9ab8152f20d85866be7dc566b755b734a99d6e93af5fbd7d3e45",
+      "proposal": {
+        "source_rules": [
+          {
+            "when": "True",
+            "let": {
+              "bal": "files.get('balance.csv', [])",
+              "tare": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='tare'])",
+              "loaded": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='loaded'])",
+              "dens": "float(settings.get('density_kg_L',1))",
+              "cap": "float(settings.get('capacity_L',0))",
+              "net": "(loaded-tare)/(1000*dens) if dens else -1"
+            },
+            "accept": "abs(float(a.get('amount',-1))-net)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(net<=cap))"
+          },
+          {
+            "when": "'meter.csv' in files",
+            "let": {
+              "rows": "files.get('meter.csv', [])",
+              "run": "settings.get('run')",
+              "w0": "float(settings.get('window_s',[0,0])[0])",
+              "w1": "float(settings.get('window_s',[0,0])[1])",
+              "mg": "float(settings.get('max_gap_s',0))",
+              "sel": "sortnum([r for r in rows if r.get('run')==run and w0<=float(r.get('time_s','0'))<=w1],'time_s')",
+              "ts": "[float(r.get('time_s','0')) for r in sel]",
+              "fs": "[float(r.get('flow','0')) for r in sel]",
+              "ok": "len(sel)>=2 and ts[0]==w0 and ts[-1]==w1 and max([ts[i+1]-ts[i] for i in range(len(ts)-1)] or [0])<=mg",
+              "vol": "trapz(fs,ts)*60 if ok else -1"
+            },
+            "accept": "abs(float(a.get('amount',-1))-vol)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(ok and vol>=0))"
+          }
+        ]
+      },
+      "old_verdict": {
+        "passed": false,
+        "applicable": 1,
+        "error": "ValueError"
+      },
+      "first_binding": "files.get('balance.csv', [])",
+      "error": "unsupported expression"
+    },
+    {
+      "attempt": 2,
+      "session": "01a1fee9-e4e0-70b0-87ca-bc27bb3c9a82",
+      "response_sha256": "2df5c40e5742ef30cfdef84f211e52f4ba190e5db788b1da4924fb43dad0e8d4",
+      "proposal": {
+        "source_rules": [
+          {
+            "when": "True",
+            "let": {
+              "bal": "files.get('balance.csv', [])",
+              "tare": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='tare'])",
+              "loaded": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='loaded'])",
+              "dens": "float(settings.get('density_kg_L',1))",
+              "cap": "float(settings.get('capacity_L',0))",
+              "net": "(loaded-tare)/(1000*dens) if dens else -1"
+            },
+            "accept": "abs(float(a.get('amount',-1))-net)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(net<=cap))"
+          },
+          {
+            "when": "'meter.csv' in files",
+            "let": {
+              "rows": "files.get('meter.csv', [])",
+              "run": "settings.get('run')",
+              "w0": "float(settings.get('window_s',[0,0])[0])",
+              "w1": "float(settings.get('window_s',[0,0])[1])",
+              "mg": "float(settings.get('max_gap_s',0))",
+              "sel": "sortnum([r for r in rows if r.get('run')==run and w0<=float(r.get('time_s','0'))<=w1],'time_s')",
+              "ts": "[float(r.get('time_s','0')) for r in sel]",
+              "fs": "[float(r.get('flow','0')) for r in sel]",
+              "ok": "len(sel)>=2 and ts[0]==w0 and ts[-1]==w1 and max([ts[i+1]-ts[i] for i in range(len(ts)-1)] or [0])<=mg",
+              "vol": "trapz(fs,ts)*60 if ok else -1"
+            },
+            "accept": "abs(float(a.get('amount',-1))-vol)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(ok and vol>=0))"
+          }
+        ]
+      },
+      "old_verdict": {
+        "passed": false,
+        "applicable": 1,
+        "error": "ValueError"
+      },
+      "first_binding": "files.get('balance.csv', [])",
+      "error": "unsupported expression"
+    }
+  ],
+  "ledger_counts": {
+    "engineering-20261121": 91,
+    "pack-dev-stage2": 19,
+    "qual-round-20261121": 8,
+    "source-interface-20261122": 2
+  },
+  "model_requests_added": 0,
+  "source_sha256": "fa5ad4653c79df683c6efbd18abd0864d3bfe92295750f75ee0d2fc33d6c4250",
+  "checks": [
+    {
+      "name": "archived attempt 1",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].let.bal",
+            "expression": "files.get('balance.csv', [])",
+            "line": 1,
+            "fragment": "files.get('balance.csv', [])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.tare",
+            "expression": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='tare'])",
+            "line": 1,
+            "fragment": "r.get('item')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.loaded",
+            "expression": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='loaded'])",
+            "line": 1,
+            "fragment": "r.get('item')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.dens",
+            "expression": "float(settings.get('density_kg_L',1))",
+            "line": 1,
+            "fragment": "settings.get('density_kg_L',1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.cap",
+            "expression": "float(settings.get('capacity_L',0))",
+            "line": 1,
+            "fragment": "settings.get('capacity_L',0)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].accept",
+            "expression": "abs(float(a.get('amount',-1))-net)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(net<=cap))",
+            "line": 1,
+            "fragment": "a.get('amount',-1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.rows",
+            "expression": "files.get('meter.csv', [])",
+            "line": 1,
+            "fragment": "files.get('meter.csv', [])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.run",
+            "expression": "settings.get('run')",
+            "line": 1,
+            "fragment": "settings.get('run')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.w0",
+            "expression": "float(settings.get('window_s',[0,0])[0])",
+            "line": 1,
+            "fragment": "settings.get('window_s',[0,0])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.w1",
+            "expression": "float(settings.get('window_s',[0,0])[1])",
+            "line": 1,
+            "fragment": "settings.get('window_s',[0,0])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.mg",
+            "expression": "float(settings.get('max_gap_s',0))",
+            "line": 1,
+            "fragment": "settings.get('max_gap_s',0)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.sel",
+            "expression": "sortnum([r for r in rows if r.get('run')==run and w0<=float(r.get('time_s','0'))<=w1],'time_s')",
+            "line": 1,
+            "fragment": "r.get('run')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.ts",
+            "expression": "[float(r.get('time_s','0')) for r in sel]",
+            "line": 1,
+            "fragment": "r.get('time_s','0')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.fs",
+            "expression": "[float(r.get('flow','0')) for r in sel]",
+            "line": 1,
+            "fragment": "r.get('flow','0')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.ok",
+            "expression": "len(sel)>=2 and ts[0]==w0 and ts[-1]==w1 and max([ts[i+1]-ts[i] for i in range(len(ts)-1)] or [0])<=mg",
+            "line": 1,
+            "fragment": "range(len(ts)-1)",
+            "message": "Unsupported function. Available functions: abs, float, int, len, max, min, round, sortnum, sum, trapz"
+          },
+          {
+            "path": "source_rules[1].accept",
+            "expression": "abs(float(a.get('amount',-1))-vol)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(ok and vol>=0))",
+            "line": 1,
+            "fragment": "a.get('amount',-1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "archived attempt 2",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].let.bal",
+            "expression": "files.get('balance.csv', [])",
+            "line": 1,
+            "fragment": "files.get('balance.csv', [])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.tare",
+            "expression": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='tare'])",
+            "line": 1,
+            "fragment": "r.get('item')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.loaded",
+            "expression": "sum([float(r.get('grams','0')) for r in bal if r.get('item')=='loaded'])",
+            "line": 1,
+            "fragment": "r.get('item')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.dens",
+            "expression": "float(settings.get('density_kg_L',1))",
+            "line": 1,
+            "fragment": "settings.get('density_kg_L',1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].let.cap",
+            "expression": "float(settings.get('capacity_L',0))",
+            "line": 1,
+            "fragment": "settings.get('capacity_L',0)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[0].accept",
+            "expression": "abs(float(a.get('amount',-1))-net)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(net<=cap))",
+            "line": 1,
+            "fragment": "a.get('amount',-1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.rows",
+            "expression": "files.get('meter.csv', [])",
+            "line": 1,
+            "fragment": "files.get('meter.csv', [])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.run",
+            "expression": "settings.get('run')",
+            "line": 1,
+            "fragment": "settings.get('run')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.w0",
+            "expression": "float(settings.get('window_s',[0,0])[0])",
+            "line": 1,
+            "fragment": "settings.get('window_s',[0,0])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.w1",
+            "expression": "float(settings.get('window_s',[0,0])[1])",
+            "line": 1,
+            "fragment": "settings.get('window_s',[0,0])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.mg",
+            "expression": "float(settings.get('max_gap_s',0))",
+            "line": 1,
+            "fragment": "settings.get('max_gap_s',0)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.sel",
+            "expression": "sortnum([r for r in rows if r.get('run')==run and w0<=float(r.get('time_s','0'))<=w1],'time_s')",
+            "line": 1,
+            "fragment": "r.get('run')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.ts",
+            "expression": "[float(r.get('time_s','0')) for r in sel]",
+            "line": 1,
+            "fragment": "r.get('time_s','0')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.fs",
+            "expression": "[float(r.get('flow','0')) for r in sel]",
+            "line": 1,
+            "fragment": "r.get('flow','0')",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          },
+          {
+            "path": "source_rules[1].let.ok",
+            "expression": "len(sel)>=2 and ts[0]==w0 and ts[-1]==w1 and max([ts[i+1]-ts[i] for i in range(len(ts)-1)] or [0])<=mg",
+            "line": 1,
+            "fragment": "range(len(ts)-1)",
+            "message": "Unsupported function. Available functions: abs, float, int, len, max, min, round, sortnum, sum, trapz"
+          },
+          {
+            "path": "source_rules[1].accept",
+            "expression": "abs(float(a.get('amount',-1))-vol)<1e-6 and a.get('unit')=='L' and ((a.get('decision')=='release')==(ok and vol>=0))",
+            "line": 1,
+            "fragment": "a.get('amount',-1)",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "published example, preflight",
+      "exit": 0,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [],
+        "verdict": null
+      }
+    },
+    {
+      "name": "published example, correct",
+      "exit": 0,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "execution",
+        "issues": [],
+        "verdict": {
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "name": "valid rule rejects wrong amount",
+      "exit": 0,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "execution",
+        "issues": [],
+        "verdict": {
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        }
+      }
+    },
+    {
+      "name": "inapplicable schema",
+      "exit": 0,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "execution",
+        "issues": [],
+        "verdict": {
+          "passed": true,
+          "applicable": 0,
+          "error": null
+        }
+      }
+    },
+    {
+      "name": "unreachable method",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "files.get('x', [])",
+            "line": 1,
+            "fragment": "files.get('x', [])",
+            "message": "Method .get() is unsupported. Guard optional keys with 'key' in mapping, then use mapping['key']."
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "unknown function",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "len(range(3)) > 0",
+            "line": 1,
+            "fragment": "range(3)",
+            "message": "Unsupported function. Available functions: abs, float, int, len, max, min, round, sortnum, sum, trapz"
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "invalid arity",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "len() == 0",
+            "line": 1,
+            "fragment": "len()",
+            "message": "Invalid positional argument count for len"
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "unknown name",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "future > 0",
+            "line": 1,
+            "fragment": "future",
+            "message": "Unknown name 'future'; check the binding order and comprehension scope."
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "generator",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "sum(x for x in [1]) > 0",
+            "line": 1,
+            "fragment": "(x for x in [1])",
+            "message": "Unsupported syntax: GeneratorExp"
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "invalid syntax",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "preflight",
+        "issues": [
+          {
+            "path": "source_rules[0].accept",
+            "expression": "1 <",
+            "line": 1,
+            "column": 0,
+            "message": "invalid syntax"
+          }
+        ],
+        "verdict": null
+      }
+    },
+    {
+      "name": "runtime missing column",
+      "exit": 1,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "execution",
+        "issues": [
+          {
+            "path": "source_rules[0].let.selected",
+            "expression": "[float(r['litres']) for r in rows if r['run'] == settings['run']]",
+            "message": "KeyError: 'litres'"
+          }
+        ],
+        "verdict": {
+          "passed": false,
+          "applicable": 1,
+          "error": "KeyError"
+        }
+      }
+    },
+    {
+      "name": "additional numerical functions",
+      "exit": 0,
+      "result": {
+        "version": "source-rules-dev-1",
+        "stage": "execution",
+        "issues": [],
+        "verdict": {
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      }
+    }
+  ]
+}

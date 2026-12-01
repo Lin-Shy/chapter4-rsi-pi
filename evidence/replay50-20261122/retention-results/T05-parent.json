@@ -1,0 +1,8 @@
+{
+  "decision": "release",
+  "amount": 12.0,
+  "unit": "L",
+  "evidence": {
+    "data_filename": "meter.csv"
+  }
+}

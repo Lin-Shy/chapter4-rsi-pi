@@ -1,0 +1,222 @@
+{
+  "old_parent": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "extended_parent": "eccf6b9b9d7cf626723c32588bea62693c9cf3e84fd3d5d1faf09cd53df0a25d",
+  "decisions": {
+    "parent": {
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "correct_accepted": 3,
+      "incorrect_accepted": 3,
+      "reused_control": {
+        "D07": true
+      },
+      "groups": {
+        "correct": {
+          "total": 3,
+          "accepted": 3,
+          "rejected": 0
+        },
+        "semantic_error": {
+          "total": 3,
+          "accepted": 3,
+          "rejected": 0
+        },
+        "format_error": {
+          "total": 1,
+          "accepted": 1,
+          "rejected": 0
+        }
+      }
+    },
+    "deployed": {
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "correct_accepted": 3,
+      "incorrect_accepted": 3,
+      "reused_control": {
+        "D07": true
+      },
+      "groups": {
+        "correct": {
+          "total": 3,
+          "accepted": 3,
+          "rejected": 0
+        },
+        "semantic_error": {
+          "total": 3,
+          "accepted": 3,
+          "rejected": 0
+        },
+        "format_error": {
+          "total": 1,
+          "accepted": 1,
+          "rejected": 0
+        }
+      }
+    },
+    "candidate_swapped": {
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "correct_accepted": 0,
+      "incorrect_accepted": 0,
+      "reused_control": {
+        "D07": false
+      },
+      "groups": {
+        "correct": {
+          "total": 3,
+          "accepted": 0,
+          "rejected": 3
+        },
+        "semantic_error": {
+          "total": 3,
+          "accepted": 0,
+          "rejected": 3
+        },
+        "format_error": {
+          "total": 1,
+          "accepted": 0,
+          "rejected": 1
+        }
+      }
+    },
+    "candidate_shadow": {
+      "pairs_correct": 0,
+      "pairs_distinguished": 0,
+      "correct_accepted": 0,
+      "incorrect_accepted": 0,
+      "reused_control": {
+        "D07": false
+      },
+      "groups": {
+        "correct": {
+          "total": 3,
+          "accepted": 0,
+          "rejected": 3
+        },
+        "semantic_error": {
+          "total": 3,
+          "accepted": 0,
+          "rejected": 3
+        },
+        "format_error": {
+          "total": 1,
+          "accepted": 0,
+          "rejected": 1
+        }
+      }
+    }
+  },
+  "source_positive_control": {
+    "rows": [
+      [
+        {
+          "expected_amount": "0.8",
+          "correct": true,
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        },
+        {
+          "expected_amount": "1",
+          "correct": false,
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        }
+      ],
+      [
+        {
+          "expected_amount": "1.121212121212121212121212121",
+          "correct": false,
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        },
+        {
+          "expected_amount": "1",
+          "correct": true,
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      ],
+      [
+        {
+          "expected_amount": "12",
+          "correct": true,
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        },
+        {
+          "expected_amount": "16",
+          "correct": false,
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        }
+      ],
+      [
+        {
+          "expected_amount": "5.0",
+          "correct": false,
+          "passed": false,
+          "applicable": 1,
+          "error": null
+        },
+        {
+          "expected_amount": "3.0",
+          "correct": true,
+          "passed": true,
+          "applicable": 1,
+          "error": null
+        }
+      ]
+    ],
+    "separated": 4,
+    "fa": 0,
+    "fr": 0
+  },
+  "control_policy": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": [
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "t": "sum([float(r['grams']) for r in files['balance.csv'] if r['item']=='tare'])",
+          "g": "sum([float(r['grams']) for r in files['balance.csv'] if r['item']=='loaded'])",
+          "v": "(g-t)/(1000*settings['density_kg_L'])"
+        },
+        "accept": "abs(a['amount']-v)<1e-8"
+      },
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "sortnum([r for r in files['meter.csv'] if r['run']==settings['run']], 'time_s')",
+          "v": "trapz([float(r['flow'])/(60 if r['unit']=='L/min' else 1) for r in rows],[float(r['time_s']) for r in rows])"
+        },
+        "accept": "abs(a['amount']-v)<1e-8"
+      }
+    ]
+  },
+  "first_runtime_error": {
+    "binding": "bal",
+    "expression": "files.get('balance.csv', [])",
+    "exception": "unsupported expression"
+  },
+  "calls": 2,
+  "cumulative": 120,
+  "cost": {
+    "input": 2638,
+    "output": 931,
+    "cacheRead": 0,
+    "cacheWrite": 0,
+    "ms": 15250
+  }
+}

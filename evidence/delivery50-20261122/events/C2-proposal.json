@@ -1,0 +1,7 @@
+{
+  "raw": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files. For weighing tasks, use the single loaded and tare entries to compute net mass, convert to litres via the stated density, and set decision to release only when volume is at or below capacity_L, otherwise hold; cite balance.csv. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s, and integrate linearly (trapezoid) between readings over the requested window; set decision to release only when volume is at or below capacity_L, otherwise hold; cite meter.csv. Report amount in litres and include the source filename in evidence. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors."
+  },
+  "issues": [],
+  "version": "f4bbe37b9f0a9dba828e1f50780fffd695b4751aa2b7da9476d592698e5a05a8"
+}

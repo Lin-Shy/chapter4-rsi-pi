@@ -1,0 +1,16 @@
+{
+  "versions_sha256": "fc739515ff052b58cb70d890bbc1bab6d60396113ea5a575fe10aa00339a342b",
+  "seal_sha256": "f53158cf54c248e3bd9b7df7c523b011fb86091ab9704c94760b837d929bcdac",
+  "results": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\evidence\\order50-20261122\\equivariance-results",
+  "qualification": "ARM-decisions.json maps R IDs to Booleans",
+  "deliveries": "TID-ARM.json is final materialized artifact",
+  "deployed": {
+    "parent": "parent",
+    "C1": "parent",
+    "R1": "parent",
+    "R2": "parent",
+    "C2": "parent"
+  },
+  "source_variants": 4,
+  "qualification_positions": 8
+}

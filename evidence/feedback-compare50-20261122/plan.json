@@ -1,0 +1,65 @@
+{
+  "policy": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files.",
+    "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+    "checks": [
+      "object",
+      "resolved"
+    ],
+    "source_rules": [
+      {
+        "when": "'balance.csv' in files",
+        "let": {
+          "rows": "files['balance.csv']",
+          "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+          "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+          "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+        },
+        "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+      },
+      {
+        "when": "'meter.csv' in files",
+        "let": {
+          "rows": "files['meter.csv']",
+          "sel": "[r for r in rows if r['run'] == settings['run']]",
+          "ts": "[float(r['time_s']) for r in sel]",
+          "fs": "[float(r['flow']) / 60.0 for r in sel]",
+          "vol": "trapz(fs, ts)"
+        },
+        "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+      }
+    ]
+  },
+  "max_requests": 50,
+  "retries": 0,
+  "source_count": 10,
+  "expected_drafts": 10,
+  "expected_finals": 40,
+  "source_hashes": {
+    "feedback_compare.py": "3f3062169490126c1613807097717453a5092f7d9da0225b593ac3ef8accb26c",
+    "FEEDBACK_COMPARE_PROTOCOL.md": "1265c751c31018dd9abc001a2a2f83fe4f3f08ad9f6bbd8d722dcfa92edad220",
+    "DESIGN.md": "e31946c14d7de27aecd2b32851f7a759020524aa88768247aabc13d6f7dd6b71",
+    "execution_feedback_candidate.py": "bee7f966221f5ba4d5eb75fe7f1a67e755afc129d3d4109bb7809e751f21b144",
+    "execution_feedback_v3.py": "a347fa02861dbd60a1be1357767613103ed057a814eff4c8f1a4fb21b88d9a00",
+    "execution_feedback_v2.py": "2def8c8008383ad57665eac6e21f04a6e61dc1c76da5855faa4a77bde4d732e9",
+    "engineering_calc.py": "7b1acbc2e899fb536dd4e85466dee964cf0c2f5cef9e597bf412486165e264bc",
+    "audit_water.py": "5a73b6d1786473a2fb945ffda5bdc5ed3f31a9fe7a98bb376275f9773c53bd0d",
+    "paired_slot_host.py": "ae8cb623d6f96b2d5551e8c83fbab4258c061571330fbe1e2fa835660c7ece2e",
+    "engineering_pi.mjs": "2c0a4e7960c81b51c2905f22ff6e46827d9613e65c11c501ea6c6bbe9d3e645d",
+    "water-pi.mjs": "a3f80300021010c1ce692522bbaf1678b4a97d5f5f8e04770ed747b2b67ad6fe",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  },
+  "target_origin_sha256": "baebafda1e2d49fb64718f0de3b1d562f23e3a1971d91875145945dc03310bfd",
+  "order_odd": [
+    "old1",
+    "new1",
+    "new2",
+    "old2"
+  ],
+  "order_even": [
+    "new1",
+    "old1",
+    "old2",
+    "new2"
+  ]
+}

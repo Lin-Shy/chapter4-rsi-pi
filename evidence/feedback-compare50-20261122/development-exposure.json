@@ -1,0 +1,20 @@
+{
+  "sources": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "physical_sources": 10,
+  "used_for_method_design": true,
+  "purpose": "Post-hoc failure diagnosis and reported-direction successor invariance checks",
+  "used_for_policy_selection": false,
+  "original_scores_unchanged": true,
+  "original_evaluation_exposure_sha256": "a014d9f43dfaa39342e89f516aa016f1e2a03b22cf6edc281e9e550b05aeaf89"
+}

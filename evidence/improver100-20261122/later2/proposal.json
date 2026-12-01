@@ -1,0 +1,8 @@
+{
+  "raw": {
+    "task": "Complete the water laboratory handoff accurately from the supplied files. For balance data, compute net volume as (loaded grams - tare grams) / (density_kg_L * 1000), release if volume <= capacity_L else hold, and cite balance.csv. For meter data, filter rows to the requested run, sort by time_s, convert flow L/min to L/s by dividing by 60, integrate linearly (trapezoid) over the window, apply the same release/hold rule, and cite meter.csv. Return decision, amount in litres, and evidence filenames."
+  },
+  "issues": [],
+  "valid": true,
+  "task_changed": true
+}

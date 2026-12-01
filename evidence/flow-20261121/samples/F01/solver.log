@@ -1,0 +1,6 @@
+engine=scipy.solve_ivp RK45 scipy=1.11.1
+run=flow-F01
+integrator_success=True nfev=254
+requested_end_s=10
+export_status=COMPLETE
+quantity=Compute the percent of the combined discharge volume carried by branch B. Integrate each branch flow (L/s) separately over available time by trapezoids, then form the volume ratio.

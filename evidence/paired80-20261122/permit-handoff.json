@@ -1,0 +1,9 @@
+{
+  "ready": true,
+  "release": "85dce173de3b98a3eab5ac26bb34a3c2",
+  "versions_sha256": "c9c34020166f5ee4225d1b26442821a127165031c56a0834dcf73db5f286923f",
+  "slots": 12,
+  "permit_directory": "D:\\1\\graduation-projects\\chapter4-rsi-pi\\.runs\\paired80-permits",
+  "filename_pattern": "NN.json",
+  "transport": "send the permit filepath on stdin; do not include contents in model messages"
+}

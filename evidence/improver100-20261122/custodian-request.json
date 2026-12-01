@@ -1,0 +1,1 @@
+{"study":"improver100-20261122","protocol":"IMPROVER_PROTOCOL.md","requested_package":"improver_20261122","arms":["parent","early1","later1","early2","later2"],"tasks":8,"cases":16,"expected_deliveries":40,"expected_judgments":80,"physical_sources":8,"mass_sources":4,"flow_sources":4,"one_view_per_source":true,"new_sources_required":true,"release_after_version_lock":true}

@@ -1,0 +1,7 @@
+{
+  "raw": {
+    "task": "From the supplied files, compute the requested water volume in litres and decide release (volume <= capacity_L) or hold (volume > capacity_L). For balance.csv, use the single 'loaded' and single 'tare' gram rows: net mass = loaded - tare, volume = net_mass / (density_kg_L * 1000). For meter.csv, keep only rows whose run equals settings.run, sort by time_s, convert each flow from L/min to L/s by dividing by 60, and integrate linearly (trapezoid) over the requested window. Return amount, decision, and evidence filenames; witnesses are optional."
+  },
+  "issues": [],
+  "version": "db2b7e910bc5e5d124450f1bd9ec91089854ca3335f54be37ef4c612116cdd00"
+}

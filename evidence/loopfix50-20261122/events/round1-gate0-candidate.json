@@ -1,0 +1,63 @@
+{
+  "policy": "3aa52fa06457edeba8e75dc0fa3978a31c45c0c87827566d7e77de276d2b5038",
+  "trace": {
+    "draft": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.346
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 7.646,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 7.646
+      },
+      "calculator_errors": []
+    },
+    "final": {
+      "task_contract": "Compute net volume from the tare and loaded masses in grams and water density in kg/L. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.",
+      "settings": {
+        "density_kg_L": 1,
+        "capacity_L": 7.346
+      },
+      "resolved_artifact": {
+        "decision": "hold",
+        "amount": 7.646,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 7.646
+      },
+      "calculator_errors": []
+    }
+  },
+  "artifact": {
+    "decision": "hold",
+    "amount": 7.646,
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "reference": {
+    "amount": 7.646,
+    "decision": "hold",
+    "evidence": [
+      "balance.csv"
+    ]
+  },
+  "fields": {
+    "amount": true,
+    "decision": true,
+    "evidence": true
+  },
+  "success": true
+}

@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10",
+    "T11",
+    "T12"
+  ],
+  "physical_sources": 12,
+  "used_for_posthoc_interpretation": true,
+  "used_to_generate_new_feedback_candidate": false,
+  "original_evaluation_exposure_sha256": "c210ea26ddc203d8f3824639a66f06eefb04479db42429a01a1d4c4f62ddc4de",
+  "future_status": "exposed; do not reuse as unseen"
+}

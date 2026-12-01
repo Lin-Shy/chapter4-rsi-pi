@@ -1,0 +1,21 @@
+{
+  "sources": [
+    "T01",
+    "T02",
+    "T03",
+    "T04",
+    "T05",
+    "T06",
+    "T07",
+    "T08",
+    "T09",
+    "T10"
+  ],
+  "physical_sources": 10,
+  "views_per_source": 1,
+  "status": "evaluated",
+  "used_for_policy_selection": false,
+  "accepted_versions": 0,
+  "warning": "Do not reuse these sources as unseen evaluation after diagnostic analysis.",
+  "tasks_sha256": "59b69082fae228ce2f20f2d9480d7bf39ac9192aee8463c5ce25153e14caa083"
+}

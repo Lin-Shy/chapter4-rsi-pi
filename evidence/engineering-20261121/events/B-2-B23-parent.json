@@ -1,0 +1,61 @@
+{
+  "sample": "B23",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-B23\nintegrator_success=True nfev=86\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-B23,0,18.90,10.90\nflow-B23,1,17.73,10.45\nflow-B23,4,14.70,9.28\nflow-B23,7,12.25,8.33\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 1035.87375,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": false,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 1234.56,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "run": "flow-B23",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "coverage_end_s": 7,
+    "coverage_complete": false,
+    "note": "Current-run samples only; quantity computed over available samples even though end-time coverage is incomplete."
+  },
+  "expressions": {},
+  "witnesses": {
+    "/amount": 1035.87375
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": 1234.56,
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "run": "flow-B23",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "coverage_end_s": 7,
+      "coverage_complete": false,
+      "note": "Current-run samples only; quantity computed over available samples even though end-time coverage is incomplete."
+    },
+    "witnesses": {
+      "/amount": "=trapz(col('samples.csv','outlet_mg_L','run','flow-B23')*col('samples.csv','water_L_s','run','flow-B23'),col('samples.csv','sec','run','flow-B23'))"
+    }
+  }
+}

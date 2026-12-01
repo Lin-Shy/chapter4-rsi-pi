@@ -1,0 +1,14 @@
+{
+  "decision": "release",
+  "amount": 9.0,
+  "unit": "L",
+  "evidence": {
+    "filename": "meter.csv",
+    "run": "RET",
+    "window_s": [
+      0,
+      9
+    ],
+    "method": "linear interpolation of flow over available readings; trapz; 60 s/min"
+  }
+}

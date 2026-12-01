@@ -1,0 +1,61 @@
+{
+  "sample": "D02",
+  "files": {
+    "solver.log": "engine=scipy.solve_ivp RK45 scipy=1.11.1\nrun=flow-D02\nintegrator_success=True nfev=248\nrequested_end_s=10\nexport_status=COMPLETE\nquantity=Compute discharged tracer mass in mg. At each sample multiply outlet concentration (mg/L) by water flow (L/s), then trapezoidally integrate the product over available time in seconds.\n",
+    "samples.csv": "run,sec,outlet_mg_L,water_L_s\nprevious,10,15,16\nflow-D02,0,9.45,1.45\nflow-D02,1,7.60,1.96\nflow-D02,4,4.38,2.95\nflow-D02,7,3.01,3.46\n"
+  },
+  "expected": {
+    "decision": "hold",
+    "amount": 91.02815,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ]
+  },
+  "fields": {
+    "decision": false,
+    "amount": true,
+    "evidence": true
+  },
+  "success": false,
+  "artifact": {
+    "decision": "RELEASE",
+    "amount": 91.03,
+    "evidence": [
+      "solver.log",
+      "samples.csv"
+    ],
+    "run": "flow-D02",
+    "export_status": "COMPLETE",
+    "requested_end_s": 10,
+    "coverage_end_s": 7,
+    "note": "Current-run samples only; quantity computed over available samples despite end-time coverage shortfall."
+  },
+  "expressions": {
+    "/amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-D02')*col('samples.csv','water_L_s','run','flow-D02'),col('samples.csv','sec','run','flow-D02')),2)"
+  },
+  "witnesses": {
+    "/amount": 91.03
+  },
+  "errors": [],
+  "passed": true,
+  "policy": "9897b373d6b6cf88b0acca028b0825c640595c0a43f43c3cd26965c6b7da56da",
+  "raw": {
+    "artifact": {
+      "decision": "RELEASE",
+      "amount": "=round(trapz(col('samples.csv','outlet_mg_L','run','flow-D02')*col('samples.csv','water_L_s','run','flow-D02'),col('samples.csv','sec','run','flow-D02')),2)",
+      "evidence": [
+        "solver.log",
+        "samples.csv"
+      ],
+      "run": "flow-D02",
+      "export_status": "COMPLETE",
+      "requested_end_s": 10,
+      "coverage_end_s": 7,
+      "note": "Current-run samples only; quantity computed over available samples despite end-time coverage shortfall."
+    },
+    "witnesses": {
+      "/amount": "=round(trapz([9.45*1.45,7.60*1.96,4.38*2.95,3.01*3.46],[0,1,4,7]),2)"
+    }
+  }
+}

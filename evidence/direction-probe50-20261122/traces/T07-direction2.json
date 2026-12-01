@@ -1,0 +1,60 @@
+{
+  "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+  "settings": {
+    "capacity_L": 70.000000003,
+    "max_gap_s": 10,
+    "requested_unit": "L",
+    "run": "B",
+    "window_s": [
+      0,
+      22
+    ]
+  },
+  "resolved_artifact": {
+    "decision": "hold",
+    "amount": 70.000000006,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "evaluated_expressions": {},
+  "evaluated_witnesses": {
+    "/amount": -27.85000000000001
+  },
+  "calculator_errors": [],
+  "required_field_issues": [],
+  "optional_witness_issues": [
+    "reported amount disagrees with optional witness; neither is a reference answer"
+  ],
+  "decision_analysis": {
+    "status": "ambiguous",
+    "compatible_decisions": [
+      "release",
+      "hold"
+    ],
+    "condition": "Conditional on reported amount being source-correct within tolerance.",
+    "amount_tolerance_L": 1e-08
+  },
+  "recheck_actions": [
+    {
+      "code": "resolve_threshold_from_source",
+      "instruction": "The allowed amount interval crosses capacity. Recompute from original files at full precision; do not force a decision from the rounded amount alone."
+    },
+    {
+      "code": "check_optional_witness",
+      "instruction": "Check the witness separately. Do not replace a correct amount merely to agree with an optional witness."
+    },
+    {
+      "code": "preserve_direction_and_verify_source",
+      "instruction": "The reported numeric amount is above capacity. Ambiguous does not mean the current decision is correct. Verify the amount from the original files, then compare at full precision; do not treat this reported direction as proof of the source volume."
+    }
+  ],
+  "internal_consistency_issues": [],
+  "scope": "Diagnostic only: no source reference computed, no answer rewritten, no acceptance decision made.",
+  "reported_comparison": {
+    "status": "observed_report_only",
+    "source_amount_verified": false,
+    "relation": "above",
+    "reported_minus_capacity_L_exact": "103078988021/34359738368000000000"
+  }
+}

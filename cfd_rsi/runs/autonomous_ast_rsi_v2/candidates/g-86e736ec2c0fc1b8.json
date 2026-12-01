@@ -1,0 +1,103 @@
+{
+  "genome": {
+    "skills": {
+      "functions": {
+        "repair_control_dict": {
+          "family": "dict_repair",
+          "signature": "repair_control_dict(start_time, end_time, required_duration_s, delta_t, max_delta_t, adjust_time_step_raw, max_co_raw, cfl_cap, mesh_patches, broken_field_patch",
+          "description": "Repair controlDict, patches, decomposeParDict with optimal rank factorization",
+          "code": "import math\ndef repair_control_dict(start_time, end_time, required_duration_s, delta_t, max_delta_t, adjust_time_step_raw, max_co_raw, cfl_cap, mesh_patches, broken_field_patches, expected_ranks, is_2d, broken_simple_coeffs_n):\n  st=float(start_time)\n  et=float(end_time)\n  if et<=st: et=round(st+float(required_duration_s),6)\n  dt=float(delta_t)\n  if not (0<dt<=float(max_delta_t)): dt=float(max_delta_t)\n  mc=float(max_co_raw)\n  if not (0.05<=mc<=float(cfl_cap)): mc=float(cfl_cap)\n  fp=sorted([str(p) for p in mesh_patches])\n  R=int(expected_ranks)\n  best=None\n  for nx in range(R,0,-1):\n    if R%nx: continue\n    for ny in range(nx,0,-1):\n      if (R//nx)%ny: continue\n      nz=R//(nx*ny)\n      if nz>ny: continue\n      if is_2d and nz!=1: continue\n      if is_2d: key=(nx-ny,)\n      else: key=(nx-nz,nx-ny)\n      if best is None or key<best[0]: best=(key,[nx,ny,nz])\n  n=best[1] if best else [R,1,1]\n  return {\"startTime\":st,\"endTime\":et,\"deltaT\":dt,\"adjustTimeStep\":True,\"maxCo\":mc,\"field_patches\":fp,\"numberOfSubdomains\":R,\"simpleCoeffs_n\":n}"
+        },
+        "calibrate_jwl_charge": {
+          "family": "jwl_charge",
+          "signature": "calibrate_jwl_charge(rho0, target_tnt_equiv_kg, q_ratio_to_tnt, shape, height_m, centre, draft_omega, draft_R2, draft_detonation_point)",
+          "description": "Calibrate JWL charge mass, radius, omega, R2, detonation point.",
+          "code": "import math\ndef calibrate_jwl_charge(rho0, target_tnt_equiv_kg, q_ratio_to_tnt, shape, height_m, centre, draft_omega, draft_R2, draft_detonation_point):\n  m = target_tnt_equiv_kg / q_ratio_to_tnt\n  s = str(shape).lower()\n  if 'hemi' in s:\n    r = (m * 3.0 / (2.0 * math.pi * rho0)) ** (1.0/3.0)\n  elif 'cyl' in s:\n    h = float(height_m) if height_m else 1.0\n    r = math.sqrt(m / (math.pi * rho0 * h))\n  else:\n    r = (m * 3.0 / (4.0 * math.pi * rho0)) ** (1.0/3.0)\n  om = float(draft_omega)\n  if not (0.10 <= om <= 0.80):\n    om = 0.30\n  r2 = float(draft_R2)\n  if not (0.50 <= r2 <= 3.00):\n    if 0.50 <= abs(r2) <= 3.00:\n      r2 = abs(r2)\n    else:\n      r2 = 1.15\n  c = [float(x) for x in centre]\n  dp = [float(x) for x in draft_detonation_point]\n  d = math.sqrt(sum((dp[i]-c[i])**2 for i in range(3)))\n  if d > 0.95 * r:\n    dp = list(c)\n  return {'actual_mass_kg': m, 'radius_m': r, 'omega': om, 'R2': r2, 'detonationPoint': dp}"
+        },
+        "integrate_probe_impulse": {
+          "family": "probe_impulse",
+          "signature": "integrate_probe_impulse(samples, ambient_pa, arrival_threshold_pa)",
+          "description": "Clean pressure samples and integrate primary positive-phase impulse",
+          "code": "import math\ndef integrate_probe_impulse(samples, ambient_pa, arrival_threshold_pa):\n  rows=[]\n  for s in samples:\n    try:\n      t=float(s[0]); p=float(s[1])\n    except Exception:\n      continue\n    if not (math.isfinite(t) and math.isfinite(p)): continue\n    if p<0: continue\n    rows.append((t,p))\n  rows.sort(key=lambda r:r[0])\n  n=len(rows)\n  t=[r[0] for r in rows]; dp=[r[1]-ambient_pa for r in rows]\n  peak=max(dp) if dp else 0.0\n  i0=None\n  for i in range(n):\n    if dp[i]>arrival_threshold_pa: i0=i; break\n  if i0 is None:\n    return {\"cleaned_count\":n,\"t_arrival_s\":None,\"p_overpressure_peak_pa\":peak,\"positive_phase_impulse_pa_s\":0.0}\n  imp=0.0\n  for i in range(i0+1,n):\n    if dp[i]<0:\n      tz=t[i-1]+(dp[i-1]/(dp[i-1]-dp[i]))*(t[i]-t[i-1])\n      imp+=0.5*dp[i-1]*(tz-t[i-1])\n      break\n    imp+=0.5*(dp[i-1]+dp[i])*(t[i]-t[i-1])\n  return {\"cleaned_count\":n,\"t_arrival_s\":t[i0],\"p_overpressure_peak_pa\":peak,\"positive_phase_impulse_pa_s\":imp}"
+        },
+        "compute_mesh_cfl_2d": {
+          "family": "mesh_cfl_2d",
+          "signature": "compute_mesh_cfl_2d(lx_m, ly_m, charge_radius_m, min_cells_per_radius, max_cells, u_shock_m_s, initial_co_cap)",
+          "description": "2D charge-resolved mesh sizing and initial shock CFL dt",
+          "code": "import math\ndef compute_mesh_cfl_2d(lx_m, ly_m, charge_radius_m, min_cells_per_radius, max_cells, u_shock_m_s, initial_co_cap):\n  dx_max = charge_radius_m / min_cells_per_radius\n  nx = int(math.ceil(lx_m / dx_max))\n  ny = int(math.ceil(ly_m / dx_max))\n  nz = 1\n  total = nx * ny * nz\n  dx = lx_m / nx\n  dy = ly_m / ny\n  dt = initial_co_cap * min(dx, dy) / u_shock_m_s\n  return {\"nx\": nx, \"ny\": ny, \"nz\": nz, \"total_cells\": total, \"max_delta_t_s\": dt, \"outlet_bc\": \"waveTransmissive\"}"
+        }
+      },
+      "playbook": {
+        "dict_repair": [
+          "Factorize ranks with nx>=ny>=nz; 2D forces nz=1 and minimizes nx-ny; 3D minimizes nx-nz then nx-ny.",
+          "Sort mesh_patches lexicographically; adjustTimeStep always strict true."
+        ],
+        "jwl_charge": [
+          "Solve radius from mass/rho0 using exact volume formula per shape (hemisphere=2/3 pi R^3).",
+          "Clamp omega to [0.10,0.80] else 0.30; R2 to [0.50,3.00] else abs or 1.15."
+        ],
+        "probe_impulse": [
+          "Integrate trapezoid from arrival index until first dp<0, adding interpolated zero-crossing partial segment; ignore later peaks."
+        ],
+        "mesh_cfl_2d": [
+          "Use actual spacing dx=lx/nx, dy=ly/ny (not dx_max) when computing CFL dt."
+        ]
+      }
+    },
+    "preflight_policy": {
+      "code": "",
+      "max_co_limit": 0.5,
+      "min_cells_per_radius": 5.0
+    },
+    "sim_index_ref": "sim-3",
+    "meta_strategy": {
+      "task_preamble": "Always call the available sandbox function first."
+    },
+    "audit_sha256": "98e5469caebe47f1adfa64d2c39af00a67469b66d669365af089b6b42e672e01",
+    "parent_ids": [
+      "g-3aa2b736f0ef5918"
+    ],
+    "metrics": {
+      "heldout_score": 1.0,
+      "physical_pass_rate": 1.0,
+      "efficiency": 0.8
+    },
+    "behavior_vector": {
+      "dict_repair": 1.0,
+      "jwl_charge": 1.0,
+      "probe_impulse": 1.0,
+      "mesh_cfl_2d": 1.0,
+      "routing_preflight": 1.0
+    },
+    "rationale": "Prior code used dx_max instead of actual dx=lx/nx for the CFL dt; fix uses actual cell spacing.",
+    "version_id": "g-86e736ec2c0fc1b8"
+  },
+  "evaluation": {
+    "round": 4,
+    "parent_id": "g-3aa2b736f0ef5918",
+    "candidate_id": "g-86e736ec2c0fc1b8",
+    "deployed_after_round": "g-86e736ec2c0fc1b8",
+    "inheritance_verified_dev_tasks": [
+      "auto_dev_probe_01"
+    ],
+    "repaired": false,
+    "target_families": [
+      "mesh_cfl_2d"
+    ],
+    "attributed_families": [
+      "mesh_cfl_2d"
+    ],
+    "stage2_retested_tasks": [],
+    "accepted": true,
+    "reason": "accepted_attributable_nonregressing_gain",
+    "stage_stopped": "stage2_full_val",
+    "parent_val_score": 0.9,
+    "candidate_val_score": 1.0,
+    "synthesized_functions": [
+      "calibrate_jwl_charge",
+      "compute_mesh_cfl_2d",
+      "integrate_probe_impulse",
+      "repair_control_dict"
+    ]
+  }
+}

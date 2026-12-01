@@ -1,0 +1,9 @@
+{
+  "release": "85dce173de3b98a3eab5ac26bb34a3c2",
+  "budget": 80,
+  "protocol": "PAIRED80_PROTOCOL.md",
+  "protocol_sha256": "0fcbec6dff1d46ceed063c54867ba338877316599a643dd2ec4b0e326764bb51",
+  "release_ready_sha256": "84d9e7a208b76de2503ef674d1bf4b38783fcc51059542f0985101cd78a4a3e1",
+  "grading_interface_sha256": "c57f77e09c45fc5b8f9a7c8a13dbc9bde73497108ee8fea7a53fea9fe36ad108",
+  "phase": "protocol observed before version lock; no permits issued at this checkpoint"
+}

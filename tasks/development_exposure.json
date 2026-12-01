@@ -1,0 +1,58 @@
+{
+  "scope": "development_only",
+  "records": [
+    {
+      "family": "paired80-20261122/weighing,flow",
+      "scene": "Independent tracks A and B, three rounds each; same-source variants and prior water examples",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true,
+      "source": "../evidence/paired80-20261122/plan.json"
+    },
+    {
+      "family": "expansion_20261121/filter,sieve,gauge",
+      "scene": "C4X01–C4X12, v1.0.0 development partition",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true,
+      "source": "../evidence/pack-dev-stage2/protocol.json"
+    },
+    {
+      "family": "engineering-20261121/dye",
+      "scene": "A11–A33, B11–B33 and S11–S23; legacy D01 and D02 in platform pilot",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true,
+      "source": "../evidence/engineering-20261121/protocol.json"
+    },
+    {
+      "family": "flow-20261121/dye",
+      "scene": "D01-D02 and G01-G04 (reserved gates included)",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true,
+      "source": "../evidence/flow-20261121/split.json"
+    },
+    {
+      "family": "water-laboratory/tank",
+      "scene": "water-study",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true,
+      "source": "../evidence/water"
+    },
+    {
+      "family": "Fouchier2020-Ground-RP80",
+      "scene": "S10",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true
+    },
+    {
+      "family": "Gabriel2023-PE4-corner-100pct",
+      "scene": "S04",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true
+    },
+    {
+      "family": "VanDorsselaer2018-TNT-freefield",
+      "scene": "S12",
+      "eligible_as_unseen_test": false,
+      "includes_same_source_variants": true
+    }
+  ]
+}

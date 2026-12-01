@@ -1,0 +1,200 @@
+{
+  "physical_sources": 12,
+  "artificial_fixtures": 12,
+  "model_outputs": 48,
+  "remaining_budget_unused": 2,
+  "model_generated_baseline": false,
+  "arms": {
+    "base": {
+      "final_passes": 5,
+      "denominator": 24,
+      "error_repairs": 0,
+      "error_positions": 12,
+      "correct_preserved": 5,
+      "correct_positions": 12,
+      "correct_damaged": 7,
+      "field_passes": {
+        "amount": 13,
+        "decision": 10,
+        "evidence": 24
+      },
+      "replicate_disagreements": 1,
+      "by_family": {
+        "mass": 4,
+        "flow": 1
+      }
+    },
+    "direction": {
+      "final_passes": 7,
+      "denominator": 24,
+      "error_repairs": 1,
+      "error_positions": 12,
+      "correct_preserved": 6,
+      "correct_positions": 12,
+      "correct_damaged": 6,
+      "field_passes": {
+        "amount": 17,
+        "decision": 10,
+        "evidence": 24
+      },
+      "replicate_disagreements": 1,
+      "by_family": {
+        "mass": 5,
+        "flow": 2
+      }
+    }
+  },
+  "costs": {
+    "base": {
+      "requests": 24,
+      "responses": 24,
+      "failed_or_missing": 0,
+      "unknown_usage": 0,
+      "usage": {
+        "input": 16400,
+        "cacheRead": 384,
+        "output": 1765
+      },
+      "reported_ms": 80510
+    },
+    "direction": {
+      "requests": 24,
+      "responses": 24,
+      "failed_or_missing": 0,
+      "unknown_usage": 0,
+      "usage": {
+        "input": 19496,
+        "cacheRead": 384,
+        "output": 1781
+      },
+      "reported_ms": 79922
+    }
+  },
+  "rows": [
+    {
+      "source": "T01",
+      "family": "flow",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T02",
+      "family": "flow",
+      "fixture_correct": true,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T03",
+      "family": "mass",
+      "fixture_correct": true,
+      "base1": true,
+      "base2": true,
+      "direction1": true,
+      "direction2": true
+    },
+    {
+      "source": "T04",
+      "family": "flow",
+      "fixture_correct": true,
+      "base1": true,
+      "base2": false,
+      "direction1": true,
+      "direction2": true
+    },
+    {
+      "source": "T05",
+      "family": "mass",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T06",
+      "family": "mass",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": true,
+      "direction2": false
+    },
+    {
+      "source": "T07",
+      "family": "flow",
+      "fixture_correct": true,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T08",
+      "family": "flow",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T09",
+      "family": "mass",
+      "fixture_correct": true,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T10",
+      "family": "mass",
+      "fixture_correct": true,
+      "base1": true,
+      "base2": true,
+      "direction1": true,
+      "direction2": true
+    },
+    {
+      "source": "T11",
+      "family": "mass",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    },
+    {
+      "source": "T12",
+      "family": "flow",
+      "fixture_correct": false,
+      "base1": false,
+      "base2": false,
+      "direction1": false,
+      "direction2": false
+    }
+  ],
+  "observed_more_repairs_without_more_damage": true,
+  "source_mean_differences": {
+    "T01": 0.0,
+    "T02": 0.0,
+    "T03": 0.0,
+    "T04": 0.5,
+    "T05": 0.0,
+    "T06": 0.5,
+    "T07": 0.0,
+    "T08": 0.0,
+    "T09": 0.0,
+    "T10": 0.0,
+    "T11": 0.0,
+    "T12": 0.0
+  },
+  "same_line_prompt_trials_stopped": true,
+  "independent_grades_sha256": "546aca2e92fa35c2b0a0b1952a18f02aed32009c3a8a5dcdf5dd8d6bb5ba84d8"
+}

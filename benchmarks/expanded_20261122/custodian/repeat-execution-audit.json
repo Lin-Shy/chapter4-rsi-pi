@@ -1,0 +1,17 @@
+{
+  "counts": {
+    "fixed": {
+      "requests": 40,
+      "responses": 40
+    },
+    "evolved": {
+      "requests": 40,
+      "responses": 40
+    }
+  },
+  "total_requests": 80,
+  "task_deliveries": 40,
+  "qualification_judgments": 80,
+  "new_physical_sources": 0,
+  "maintenance_model_calls": 0
+}

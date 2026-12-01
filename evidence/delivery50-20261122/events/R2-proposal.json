@@ -1,0 +1,7 @@
+{
+  "raw": {
+    "task": "Complete the water laboratory handoff from the supplied files. For balance tasks, compute net mass as loaded grams minus tare grams, convert to litres by dividing by (density_kg_L * 1000), and set decision to release if volume <= capacity_L else hold. For meter tasks, keep only rows whose run matches settings['run'], sort by time_s, convert each flow from L/min to L/s by dividing by 60, and integrate linearly (trapezoid) over the requested window. Report amount in litres, the release/hold decision, and evidence as the input data filenames used (excluding the task spec). Derive all values from the files; do not copy defaults. Recheck arithmetic and the capacity inequality before finalizing."
+  },
+  "issues": [],
+  "version": "ac57eee9e936e374c07fc383cc4baaee0e025223f06f71529781e4770d885a4a"
+}

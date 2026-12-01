@@ -1,0 +1,5 @@
+{
+  "delivery": "Return one JSON object with decision (release/hold), amount (finite number), evidence (both filenames settings.json and records.json). Absolute numeric tolerance 1e-8.",
+  "goal": "Find total reachable installed load in kW in this ideal isolated test-board connectivity model. Closed links conduct in either direction; each load receives its rated power once if connected to any energized feed. Release when total reaches the minimum.",
+  "id": "H05"
+}

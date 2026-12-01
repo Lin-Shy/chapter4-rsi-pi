@@ -1,0 +1,11 @@
+﻿source,family,draft_available,draft,old1,old2,new1,new2
+T01,mass,True,True,True,True,True,True
+T02,mass,True,True,True,True,True,True
+T03,mass,True,False,True,True,True,True
+T04,mass,True,True,True,True,True,True
+T05,mass,True,False,True,True,False,False
+T06,flow,True,True,True,True,True,True
+T07,flow,True,False,False,False,False,False
+T08,flow,True,False,True,True,True,True
+T09,flow,True,False,False,False,False,False
+T10,flow,True,False,False,True,False,False

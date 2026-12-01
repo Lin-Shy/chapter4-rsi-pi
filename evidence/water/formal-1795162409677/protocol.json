@@ -1,0 +1,18 @@
+{
+  "phase": "formal",
+  "modelId": "deepseek-v4.1-flash",
+  "hashes": {
+    "water-study.mjs": "4323babe5cc6162ba36428cef864f7548530f3a69ec9f70c34bd8616fb122011",
+    "water-cases.mjs": "a762d739d1ffb290697b68488be71d2d228d01c589f2401fe33675a70f6e2dac",
+    "water-pi.mjs": "97b6286348fcdf07daec01d1b8ef1e038e941e9fc338d61e9185d9433c9a98bb",
+    "DESIGN.md": "27ccb01477b73215701d2389565967aac677c571cd7339156b94acbbacf036fb",
+    "WATER_DESIGN.md": "529eab6aa76f036cafea439896d4688b2120596687b64276549e28933f9229b3",
+    "package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f"
+  },
+  "rounds": 2,
+  "replicates": 2,
+  "maxCalls": 20,
+  "outputTokensPerCall": 1200,
+  "inputBytesPerCall": 6500,
+  "temperature": 0
+}

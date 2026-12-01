@@ -1,0 +1,166 @@
+{
+  "policies": {
+    "parent": {
+      "task": "Complete the water laboratory handoff accurately from the supplied files.",
+      "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "checks": [
+        "object",
+        "resolved"
+      ],
+      "source_rules": [
+        {
+          "when": "'balance.csv' in files",
+          "let": {
+            "rows": "files['balance.csv']",
+            "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+            "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+            "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+          },
+          "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+        },
+        {
+          "when": "'meter.csv' in files",
+          "let": {
+            "rows": "files['meter.csv']",
+            "sel": "[r for r in rows if r['run'] == settings['run']]",
+            "ts": "[float(r['time_s']) for r in sel]",
+            "fs": "[float(r['flow']) / 60.0 for r in sel]",
+            "vol": "trapz(fs, ts)"
+          },
+          "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+        }
+      ]
+    },
+    "A1": {
+      "task": "Complete the water laboratory handoff accurately from the supplied files. For flow-meter tasks: select only rows matching settings['run'], sort by time_s, convert each flow from L/min to L/s (divide by 60), then integrate linearly (trapezoid) over the requested window_s. For balance tasks: net mass = loaded grams minus tare grams; volume L = net mass / (density_kg_L * 1000). Decision is 'release' if volume <= capacity_L else 'hold'. Amount is litres. Evidence lists input data filenames only (exclude task spec). Aggregate across all matching records; recheck totals and arithmetic independently before finalizing. Omit optional witnesses freely; flag only genuine numerical or decision errors.",
+      "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "checks": [
+        "object",
+        "resolved"
+      ],
+      "source_rules": [
+        {
+          "when": "'balance.csv' in files",
+          "let": {
+            "rows": "files['balance.csv']",
+            "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+            "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+            "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+          },
+          "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+        },
+        {
+          "when": "'meter.csv' in files",
+          "let": {
+            "rows": "files['meter.csv']",
+            "sel": "[r for r in rows if r['run'] == settings['run']]",
+            "ts": "[float(r['time_s']) for r in sel]",
+            "fs": "[float(r['flow']) / 60.0 for r in sel]",
+            "vol": "trapz(fs, ts)"
+          },
+          "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+        }
+      ]
+    },
+    "A2": {
+      "task": "Complete the water laboratory handoff accurately from the supplied files. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality (release if volume <= capacity_L, else hold). For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "checks": [
+        "object",
+        "resolved"
+      ],
+      "source_rules": [
+        {
+          "when": "'balance.csv' in files",
+          "let": {
+            "rows": "files['balance.csv']",
+            "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+            "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+            "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+          },
+          "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+        },
+        {
+          "when": "'meter.csv' in files",
+          "let": {
+            "rows": "files['meter.csv']",
+            "sel": "[r for r in rows if r['run'] == settings['run']]",
+            "ts": "[float(r['time_s']) for r in sel]",
+            "fs": "[float(r['flow']) / 60.0 for r in sel]",
+            "vol": "trapz(fs, ts)"
+          },
+          "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+        }
+      ]
+    },
+    "B1": {
+      "task": "Complete the water laboratory handoff accurately from the supplied files. For flow-meter tasks: select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly (trapezoid) between readings over the requested window. Compute volume, then set decision to 'release' if volume <= capacity_L else 'hold'. For balance tasks: net mass = loaded - tare, convert to litres via density, compare to capacity with the same inequality. Aggregate across all matching entries, recheck totals, and list the input data filenames as evidence. Do not reject valid results for omitted optional witnesses; only flag genuine numerical or decision errors.",
+      "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "checks": [
+        "object",
+        "resolved"
+      ],
+      "source_rules": [
+        {
+          "when": "'balance.csv' in files",
+          "let": {
+            "rows": "files['balance.csv']",
+            "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+            "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+            "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+          },
+          "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+        },
+        {
+          "when": "'meter.csv' in files",
+          "let": {
+            "rows": "files['meter.csv']",
+            "sel": "[r for r in rows if r['run'] == settings['run']]",
+            "ts": "[float(r['time_s']) for r in sel]",
+            "fs": "[float(r['flow']) / 60.0 for r in sel]",
+            "vol": "trapz(fs, ts)"
+          },
+          "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+        }
+      ]
+    },
+    "B2": {
+      "task": "Complete the water laboratory handoff accurately from the supplied files. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "improve": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors.",
+      "checks": [
+        "object",
+        "resolved"
+      ],
+      "source_rules": [
+        {
+          "when": "'balance.csv' in files",
+          "let": {
+            "rows": "files['balance.csv']",
+            "loaded": "[float(r['grams']) for r in rows if r['item'] == 'loaded']",
+            "tare": "[float(r['grams']) for r in rows if r['item'] == 'tare']",
+            "vol": "(loaded[0] - tare[0]) / (settings['density_kg_L'] * 1000.0)"
+          },
+          "accept": "len(loaded) == 1 and len(tare) == 1 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'balance.csv' in a['evidence']"
+        },
+        {
+          "when": "'meter.csv' in files",
+          "let": {
+            "rows": "files['meter.csv']",
+            "sel": "[r for r in rows if r['run'] == settings['run']]",
+            "ts": "[float(r['time_s']) for r in sel]",
+            "fs": "[float(r['flow']) / 60.0 for r in sel]",
+            "vol": "trapz(fs, ts)"
+          },
+          "accept": "len(sel) >= 2 and abs(a['amount'] - vol) < 1e-8 and a['decision'] == ('release' if vol <= settings['capacity_L'] else 'hold') and 'meter.csv' in a['evidence']"
+        }
+      ]
+    }
+  },
+  "deployed": {
+    "parent": "parent",
+    "A1": "parent",
+    "A2": "A2",
+    "B1": "parent",
+    "B2": "parent"
+  }
+}

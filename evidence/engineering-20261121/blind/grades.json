@@ -1,0 +1,326 @@
+{
+  "C4X13-base": {
+    "id": "C4X13",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X13-A": {
+    "id": "C4X13",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X13-B": {
+    "id": "C4X13",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X17-A": {
+    "id": "C4X17",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X17-B": {
+    "id": "C4X17",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X17-base": {
+    "id": "C4X17",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X21-B": {
+    "id": "C4X21",
+    "pass": false,
+    "fields": {
+      "decision": true,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X21-base": {
+    "id": "C4X21",
+    "pass": false,
+    "fields": {
+      "decision": true,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X21-A": {
+    "id": "C4X21",
+    "pass": false,
+    "fields": {
+      "decision": true,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X14-base": {
+    "id": "C4X14",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X14-A": {
+    "id": "C4X14",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X14-B": {
+    "id": "C4X14",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X18-A": {
+    "id": "C4X18",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X18-B": {
+    "id": "C4X18",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X18-base": {
+    "id": "C4X18",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X22-B": {
+    "id": "C4X22",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X22-base": {
+    "id": "C4X22",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X22-A": {
+    "id": "C4X22",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X15-base": {
+    "id": "C4X15",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X15-A": {
+    "id": "C4X15",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X15-B": {
+    "id": "C4X15",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X19-A": {
+    "id": "C4X19",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X19-B": {
+    "id": "C4X19",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X19-base": {
+    "id": "C4X19",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X23-B": {
+    "id": "C4X23",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X23-base": {
+    "id": "C4X23",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X23-A": {
+    "id": "C4X23",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X16-base": {
+    "id": "C4X16",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X16-A": {
+    "id": "C4X16",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X16-B": {
+    "id": "C4X16",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X20-A": {
+    "id": "C4X20",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X20-B": {
+    "id": "C4X20",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X20-base": {
+    "id": "C4X20",
+    "pass": true,
+    "fields": {
+      "decision": true,
+      "amount": true,
+      "evidence": true
+    }
+  },
+  "C4X24-B": {
+    "id": "C4X24",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X24-base": {
+    "id": "C4X24",
+    "pass": false,
+    "fields": {
+      "decision": false,
+      "amount": false,
+      "evidence": true
+    }
+  },
+  "C4X24-A": {
+    "id": "C4X24",
+    "pass": false,
+    "fields": {
+      "decision": true,
+      "amount": false,
+      "evidence": true
+    }
+  }
+}

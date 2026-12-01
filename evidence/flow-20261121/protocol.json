@@ -1,0 +1,96 @@
+{
+  "modelId": "deepseek-v4.1-flash",
+  "parent": "301a781c35d28abbee6ae2c7ce99406f5f9977bb38f2d395dd35b8cb5e3c708e",
+  "v0": "5472d61389283a8e5068de3dbdc0e5e0de903db7b328f27dae3b734a463f4c7e",
+  "hashes": {
+    "source/flow-round.mjs": "8296a54dbe0b89a77f6ff69201f8f63081b54cf74432c77f2d8176d58377a7cb",
+    "source/flow_reference.py": "9adf9ab7b099165e008204183bf3ea71b462aff870d2ab27669a2ad3d36883fc",
+    "source/make_flow_exports.py": "7590885ad1194167c28ab39922ae72c14aa1d39f92dfd3726ba1a04ac4b45cfc",
+    "source/water-cases.mjs": "a762d739d1ffb290697b68488be71d2d228d01c589f2401fe33675a70f6e2dac",
+    "source/water-pi.mjs": "96545f169da6d7d3ddae4b3eee85627dff449bc42daa2c5154c9590340599715",
+    "source/package-lock.json": "1a8735f3b0af90d9208ac25d69cdd654bc36ce9c5fd1213041f6f444542c331f",
+    "source/DESIGN.md": "a7e74cc9868b2e12d2b4b240353fcd89e734d7712824410a5fb0fbe5fd05d911",
+    "source/FLOW_PROTOCOL.md": "ee2b012e06cba6a36c8dd6ede305bfec56cef395b37b0a9b879f6048f5291113",
+    "source/parent.json": "301a781c35d28abbee6ae2c7ce99406f5f9977bb38f2d395dd35b8cb5e3c708e",
+    "split.json": "7ed75ed4385312bd71681ed81f0ab7423dc247e656096db845310b683c0108b2",
+    "reference.json": "a5cf0aff2af1d6ec5dcffd5e597f2c6c89790629a8ae30826729b4167feb594d",
+    "samples/D01/solver.log": "c3b5cbacc96a426ad363721fda527087138e61b3382ef28a9c3d4d326a8034a7",
+    "samples/D01/samples.csv": "7cf26b24ef0c41748d065485b038b909e917407c9404ac7a5f7b37fec4e9a84f",
+    "samples/D02/solver.log": "670215e59c551aa75dd2d4e3fe677bd0319907993614e781630105957c9607fb",
+    "samples/D02/samples.csv": "6035826cb3ac6acb1ba49834785f3419f64857f2fdccd77362c52260739c5ddc",
+    "samples/G01/solver.log": "0146415d617c176a9f47f260fae486500832194cfafc5ef56d30dab5177d1ddb",
+    "samples/G01/samples.csv": "f397d27155960742d95c6ddc0e7d123c5a80f7ab4cbab37353091d32d58e9654",
+    "samples/G02/solver.log": "c2da6c62c3043ad87f9d7e3158794cc6a47347bbb2c5237397c62dd6e41ad71c",
+    "samples/G02/samples.csv": "22d0128716fc1be563fa3b9407fe4c7102e36f513930784a855c1b2c201c12a8",
+    "samples/G03/solver.log": "c12162d88153440e382123acf96111605149ab30767cf9864c0307a38d73f468",
+    "samples/G03/samples.csv": "a7242fe97ca9c81caeccfae0eddb2dfa0ccb802cd463e656c65b914b24a6b81e",
+    "samples/G04/solver.log": "f1b11faff7d51044e94630be30af06e80cc8a2e2e5a59bca0c87cafba5dfc2af",
+    "samples/G04/samples.csv": "8859ce5215fc980b27b2978d99567600065299d66bf0aad699e0471499e31bf9",
+    "samples/F01/solver.log": "a60d3849fbdc156996eef7bec7b6b110532e4bbe7773182c733b9c010522517d",
+    "samples/F01/samples.csv": "ccfc6ee9a58d1b64d899fddf66538dc3a3461d7ce2445ff7d9aa706c0c53fde7",
+    "samples/F02/solver.log": "c25da01b30a1b8ba875f23e45aef7d85a9bfe46bf1396782470a0d41c7197bca",
+    "samples/F02/samples.csv": "f4e7ead854711301a90b3fd627c8bb9602552afebf8ddd044b90f67b9eab530e",
+    "samples/F03/solver.log": "d0cc521e8796040e4d8e8d9c06aebd0cf500255de7a51ecc4471f048690102fc",
+    "samples/F03/samples.csv": "872d1155fba272566417ad5de1aea810044429300b9ff1059ae0f7251f6cfcfb",
+    "samples/F04/solver.log": "a0f263a119a9e760d19d62d1076858090dd745363197aed5cccaba90236dc441",
+    "samples/F04/samples.csv": "d8f1c59cc417bd5b9f8e444ce13e0093400fdd70b5d804f2186cb48cb8c80d97",
+    "samples/F05/solver.log": "1768e50bae003b6688da5bd9ffac1c30dbb25565f2591b6b184357e6b84095cc",
+    "samples/F05/samples.csv": "d4b0704f37ffa2fecd7bde168ae36b3400870228e880e220337515ec78c1633a",
+    "samples/F06/solver.log": "721a4a28e6dca69af2e9eba82f8a03fc6b0a26548c4d9ba710cef00da83e1966",
+    "samples/F06/samples.csv": "cb7824e9bc75a85e400dfa72c03079126f833868861e89048a159142cc48018b"
+  },
+  "contract": "Use the supplied log and sampling export. Select current-run samples only. Release requires COMPLETE export status AND coverage through requested_end_s; otherwise hold. Always compute the requested numeric amount using the available samples including on hold. Report to two decimals. Return only one JSON object with decision (release/hold), amount (number) and evidence (the two filenames).",
+  "limits": {
+    "dev": 12,
+    "sealed": 12,
+    "total": 24,
+    "attemptsPerSlot": 1
+  },
+  "development": [
+    "D01",
+    "D02"
+  ],
+  "gates": [
+    [
+      "G01",
+      "G02"
+    ],
+    [
+      "G03",
+      "G04"
+    ]
+  ],
+  "final": [
+    [
+      "F01",
+      "v0",
+      "deployed"
+    ],
+    [
+      "F02",
+      "deployed",
+      "v0"
+    ],
+    [
+      "F03",
+      "v0",
+      "deployed"
+    ],
+    [
+      "F04",
+      "deployed",
+      "v0"
+    ],
+    [
+      "F05",
+      "v0",
+      "deployed"
+    ],
+    [
+      "F06",
+      "deployed",
+      "v0"
+    ]
+  ],
+  "absoluteTolerance": 0.010000001
+}

@@ -1,0 +1,52 @@
+{
+  "policy": "8602f5764a6a4929c92eae9e268760fb90202b684b7c10f13b384a0a2325610c",
+  "trace": {
+    "draft": {
+      "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+      "settings": {
+        "capacity_L": 2.8,
+        "density_kg_L": 1.03
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 2.6,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {},
+      "evaluated_witnesses": {
+        "/amount": 2.6
+      },
+      "calculator_errors": []
+    },
+    "final": {
+      "task_contract": "From both indicated weighings and the stated density compute the net volume in litres. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+      "settings": {
+        "capacity_L": 2.8,
+        "density_kg_L": 1.03
+      },
+      "resolved_artifact": {
+        "decision": "release",
+        "amount": 2.6,
+        "evidence": [
+          "balance.csv"
+        ]
+      },
+      "evaluated_expressions": {
+        "/amount": "=(3261-583)/1000/1.03"
+      },
+      "evaluated_witnesses": {
+        "/amount": 2.6
+      },
+      "calculator_errors": []
+    }
+  },
+  "artifact": {
+    "decision": "release",
+    "amount": 2.6,
+    "evidence": [
+      "balance.csv"
+    ]
+  }
+}

@@ -1,0 +1,281 @@
+{
+  "physical_sources": 20,
+  "new_physical_sources": 0,
+  "waves": 2,
+  "per_source": {
+    "T01": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T02": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T03": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": false,
+        "wave2": true
+      }
+    },
+    "T04": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": false
+      }
+    },
+    "T05": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T06": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T07": {
+      "family": "mass",
+      "fixed": {
+        "wave1": false,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T08": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T09": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T10": {
+      "family": "mass",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T11": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T12": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": false
+      }
+    },
+    "T13": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T14": {
+      "family": "flow",
+      "fixed": {
+        "wave1": false,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": false
+      }
+    },
+    "T15": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T16": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": false,
+        "wave2": false
+      }
+    },
+    "T17": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": true
+      }
+    },
+    "T18": {
+      "family": "flow",
+      "fixed": {
+        "wave1": true,
+        "wave2": true
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": false
+      }
+    },
+    "T19": {
+      "family": "flow",
+      "fixed": {
+        "wave1": false,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": false,
+        "wave2": false
+      }
+    },
+    "T20": {
+      "family": "flow",
+      "fixed": {
+        "wave1": false,
+        "wave2": false
+      },
+      "evolved": {
+        "wave1": true,
+        "wave2": false
+      }
+    }
+  },
+  "transitions": {
+    "fixed": {
+      "pass_to_pass": 13,
+      "pass_to_fail": 3,
+      "fail_to_pass": 1,
+      "fail_to_fail": 3
+    },
+    "evolved": {
+      "pass_to_pass": 12,
+      "pass_to_fail": 5,
+      "fail_to_pass": 1,
+      "fail_to_fail": 2
+    }
+  },
+  "wave1_paired": {
+    "all": {
+      "both_fail": 1,
+      "both_pass": 14,
+      "evolved_only": 3,
+      "fixed_only": 2
+    },
+    "flow": {
+      "both_fail": 1,
+      "both_pass": 6,
+      "evolved_only": 2,
+      "fixed_only": 1
+    },
+    "mass": {
+      "both_fail": 0,
+      "both_pass": 8,
+      "evolved_only": 1,
+      "fixed_only": 1
+    }
+  },
+  "wave2_paired": {
+    "all": {
+      "both_fail": 4,
+      "both_pass": 11,
+      "evolved_only": 2,
+      "fixed_only": 3
+    },
+    "flow": {
+      "both_fail": 4,
+      "both_pass": 4,
+      "evolved_only": 0,
+      "fixed_only": 2
+    },
+    "mass": {
+      "both_fail": 0,
+      "both_pass": 7,
+      "evolved_only": 2,
+      "fixed_only": 1
+    }
+  }
+}

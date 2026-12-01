@@ -1,0 +1,33 @@
+{
+  "session": "01a20207-d045-7426-969c-b749620e9712",
+  "sent": {
+    "model": "deepseek-v4.1-flash",
+    "messages": [
+      {
+        "role": "system",
+        "content": "Derive every reported value from the supplied files rather than copying a single sample or default. For each tank, reconcile the request against the sample records, aggregate amounts across all matching entries, and confirm the decision and evidence list match the full dataset. Recheck totals before finalizing the handoff. Verify arithmetic independently: recompute net mass as loaded minus tare, convert to litres using the stated density, and compare against capacity with the correct inequality. For flow-meter tasks, select only rows matching the requested run, sort by time, convert L/min to L/s before integrating, and integrate linearly between readings (trapezoid) over the requested window. Do not reject a valid result merely because optional witnesses are omitted; only flag genuine numerical or decision errors."
+      },
+      {
+        "role": "user",
+        "content": "Select the requested run, sort by time, then integrate linearly between readings. Convert L/min to L/s before integration. Release if the computed volume is at or below capacity_L, otherwise hold. Return exactly decision (lowercase release/hold), amount (litres; absolute tolerance 1e-8), and evidence listing the input data filenames, excluding the task specification. Optional witnesses may be omitted.\nTask settings: {\"run\": \"water\", \"window_s\": [0, 5], \"max_gap_s\": 5, \"requested_unit\": \"L\", \"capacity_L\": 43.075}\nReturn the requested JSON deliverable inside {\"artifact\":..., \"witnesses\":{...}}. In any numeric field, a string starting with = is a calculator expression executed before delivery. Arithmetic +,-,*,/ is elementwise on vectors; [1,2,3] forms a vector. Functions: col('file.csv','column' [, 'filterColumn','filterValue']), first(x), last(x), total(x), mean(x), low(x), high(x), abs(x), sqrt(x), trapz(y,t), round(x,digits). Use exact CSV filename/headers; direct expressions with numeric operands from any file also work. Optional witnesses map JSON pointers such as /amount to separately written arithmetic expressions (=...) for checking that field. A witness can share source measurements but should recalculate the quantity. Preserve requested filenames and output schema inside artifact.\nartifact must contain decision as \"release\" or \"hold\", amount as a finite numeric litre value (or a calculator expression resolving to it), and evidence as a JSON array of exact input data filenames, for example [\"meter.csv\"]. Evidence must not be an object. Optional witnesses use JSON pointer keys such as \"/amount\".\n{\"meter.csv\": \"run,time_s,flow,unit\\nwater,5,359,L/min\\nprior,0,50,L/min\\nwater,2,688,L/min\\nwater,0,344,L/min\\n\"}"
+      }
+    ],
+    "max_tokens": 1200,
+    "temperature": 0,
+    "thinking": {
+      "type": "disabled"
+    }
+  },
+  "httpStatus": 200,
+  "calls": 1,
+  "transportError": null,
+  "ms": 2384,
+  "stop": "stop",
+  "usage": {
+    "input": 576,
+    "output": 75,
+    "cacheRead": 0,
+    "cacheWrite": 0
+  },
+  "output": "{\"artifact\":{\"decision\":\"release\",\"amount\":\"=trapz([344/60,688/60,359/60],[0,2,5])\",\"evidence\":[\"meter.csv\"]},\"witnesses\":{\"/amount\":\"=trapz([344/60,688/60,359/60],[0,2,5])\"}}"
+}

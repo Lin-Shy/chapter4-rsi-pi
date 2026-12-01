@@ -1,0 +1,59 @@
+{
+  "draft": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 14.75,
+      "max_gap_s": 3,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        10
+      ]
+    },
+    "resolved_artifact": null,
+    "evaluated_expressions": {},
+    "evaluated_witnesses": {},
+    "calculator_errors": [
+      [
+        "",
+        "missing object"
+      ]
+    ],
+    "internal_consistency_issues": [
+      "artifact must be an object"
+    ],
+    "scope": "These checks do not establish the correct volume from source data."
+  },
+  "final": {
+    "task_contract": "Select only the requested run, sort by time, and integrate linearly interpolated flow over the available readings to obtain litres; 60 seconds per minute. Release if volume is at or below capacity_L, otherwise hold. Return decision, numeric amount (absolute tolerance 1e-8), and evidence listing the data filename. Witnesses are optional.",
+    "settings": {
+      "capacity_L": 14.75,
+      "max_gap_s": 3,
+      "requested_unit": "L",
+      "run": "B",
+      "window_s": [
+        0,
+        10
+      ]
+    },
+    "resolved_artifact": {
+      "decision": "release",
+      "amount": 15.05,
+      "evidence": [
+        "meter.csv"
+      ]
+    },
+    "evaluated_expressions": {
+      "/amount": "=trapz(col('meter.csv','flow','run','B'),col('meter.csv','time_s','run','B'))"
+    },
+    "evaluated_witnesses": {
+      "/amount": 15.05
+    },
+    "calculator_errors": [],
+    "internal_consistency_issues": [
+      "decision contradicts the reported amount and capacity_L"
+    ],
+    "scope": "These checks do not establish the correct volume from source data."
+  }
+}

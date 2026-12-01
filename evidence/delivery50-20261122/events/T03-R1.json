@@ -1,0 +1,22 @@
+{
+  "policy": "86f40d4c1ea961915e40f1657509445fd5baf882dc4dfbedcaa9e00bca781ff1",
+  "artifact": {
+    "decision": "release",
+    "amount": 16.900000000000002,
+    "evidence": [
+      "meter.csv"
+    ]
+  },
+  "verdict": {
+    "passed": false,
+    "applicable": 1,
+    "error": null
+  },
+  "expressions": {
+    "/amount": "=trapz([85.8,163.8,54.6,132.6]/60,[0,4,7,9])"
+  },
+  "errors": [],
+  "witnesses": {
+    "/amount": 16.900000000000002
+  }
+}

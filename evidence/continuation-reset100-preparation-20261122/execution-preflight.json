@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "plan_sha256": "8911b0b82b3ee7402003235c42f0754421e9a8cd9a31a6bb7d5c11a159d89769",
+  "paid_execution_authorized": false,
+  "hard_limit": 100,
+  "maximum_scheduled_calls": 88,
+  "requires_separate_later_resume_authorization": true,
+  "independent_review_sha256": "3be47e1bfb1e1b6e5f216c7d9774c1f9f51a491abaa31938e28bb5db80414468",
+  "source_review_sha256": "56da3d6433c374037d409b3fbfa6c6685a8ddbf9e5b1eb45ef2617cfd4b63433",
+  "model_calls": 0,
+  "node_jobs": 0
+}

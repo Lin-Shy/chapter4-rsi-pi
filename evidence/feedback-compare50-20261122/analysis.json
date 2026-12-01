@@ -1,0 +1,212 @@
+{
+  "physical_sources": 10,
+  "draft_passes": 4,
+  "arms": {
+    "old": {
+      "passed": 15,
+      "denominator": 20,
+      "transitions": {
+        "pass_to_pass": 8,
+        "fail_to_pass": 7,
+        "fail_to_fail": 5
+      },
+      "replicate_disagreements": 1,
+      "both_repeats_pass": 7,
+      "families": {
+        "mass": {
+          "passed": 10,
+          "denominator": 10
+        },
+        "flow": {
+          "passed": 5,
+          "denominator": 10
+        }
+      }
+    },
+    "new": {
+      "passed": 12,
+      "denominator": 20,
+      "transitions": {
+        "pass_to_pass": 8,
+        "fail_to_pass": 4,
+        "fail_to_fail": 8
+      },
+      "replicate_disagreements": 0,
+      "both_repeats_pass": 6,
+      "families": {
+        "mass": {
+          "passed": 8,
+          "denominator": 10
+        },
+        "flow": {
+          "passed": 4,
+          "denominator": 10
+        }
+      }
+    }
+  },
+  "costs": {
+    "draft": {
+      "request_slots": 10,
+      "responses": 10,
+      "response_failures": 0,
+      "missing_responses": 0,
+      "unknown_usage": 0,
+      "usage": {
+        "input": 4018,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 761
+      },
+      "reported_ms": 38432,
+      "unknown_duration": 0
+    },
+    "old": {
+      "request_slots": 20,
+      "responses": 20,
+      "response_failures": 0,
+      "missing_responses": 0,
+      "unknown_usage": 0,
+      "usage": {
+        "input": 10808,
+        "cacheRead": 512,
+        "cacheWrite": 0,
+        "output": 1460
+      },
+      "reported_ms": 56466,
+      "unknown_duration": 0
+    },
+    "new": {
+      "request_slots": 20,
+      "responses": 20,
+      "response_failures": 0,
+      "missing_responses": 0,
+      "unknown_usage": 0,
+      "usage": {
+        "input": 14064,
+        "cacheRead": 0,
+        "cacheWrite": 0,
+        "output": 1481
+      },
+      "reported_ms": 50920,
+      "unknown_duration": 0
+    }
+  },
+  "source_mean_differences": {
+    "T01": 0.0,
+    "T02": 0.0,
+    "T03": 0.0,
+    "T04": 0.0,
+    "T05": -1.0,
+    "T06": 0.0,
+    "T07": 0.0,
+    "T08": 0.0,
+    "T09": 0.0,
+    "T10": -0.5
+  },
+  "mean_difference": -0.15,
+  "plan_sha256": "c4fb6ae69a37e66a8fd0593973f3dee35b67e2825ac397bf33b2685c6fb6b0c7",
+  "independent_grades_sha256": "657803a1c966095f18aafe5c4efdf1a8321e0f441445269da6e1bec0149fca99",
+  "rows": [
+    {
+      "source": "T01",
+      "family": "mass",
+      "draft_available": true,
+      "draft": true,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T02",
+      "family": "mass",
+      "draft_available": true,
+      "draft": true,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T03",
+      "family": "mass",
+      "draft_available": true,
+      "draft": false,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T04",
+      "family": "mass",
+      "draft_available": true,
+      "draft": true,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T05",
+      "family": "mass",
+      "draft_available": true,
+      "draft": false,
+      "old1": true,
+      "old2": true,
+      "new1": false,
+      "new2": false
+    },
+    {
+      "source": "T06",
+      "family": "flow",
+      "draft_available": true,
+      "draft": true,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T07",
+      "family": "flow",
+      "draft_available": true,
+      "draft": false,
+      "old1": false,
+      "old2": false,
+      "new1": false,
+      "new2": false
+    },
+    {
+      "source": "T08",
+      "family": "flow",
+      "draft_available": true,
+      "draft": false,
+      "old1": true,
+      "old2": true,
+      "new1": true,
+      "new2": true
+    },
+    {
+      "source": "T09",
+      "family": "flow",
+      "draft_available": true,
+      "draft": false,
+      "old1": false,
+      "old2": false,
+      "new1": false,
+      "new2": false
+    },
+    {
+      "source": "T10",
+      "family": "flow",
+      "draft_available": true,
+      "draft": false,
+      "old1": false,
+      "old2": true,
+      "new1": false,
+      "new2": false
+    }
+  ]
+}
