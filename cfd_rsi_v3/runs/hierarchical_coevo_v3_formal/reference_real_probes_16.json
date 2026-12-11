@@ -1,0 +1,210 @@
+{
+  "v3_real_01": {
+    "template_group": "T1_planar_tube",
+    "peaks_pa": [
+      167830675.0,
+      87957375.0,
+      56301775.0
+    ],
+    "impulses_pa_s": [
+      62005.8286,
+      43712.0421,
+      33136.839
+    ]
+  },
+  "v3_real_02": {
+    "template_group": "T1_planar_tube",
+    "peaks_pa": [
+      211370675.0,
+      97323075.0,
+      62692375.0
+    ],
+    "impulses_pa_s": [
+      78128.4035,
+      48402.7769,
+      35588.8543
+    ]
+  },
+  "v3_real_03": {
+    "template_group": "T1_planar_tube",
+    "peaks_pa": [
+      246187675.0,
+      106190675.0,
+      68873075.0
+    ],
+    "impulses_pa_s": [
+      69956.2103,
+      44722.8803,
+      34576.3754
+    ]
+  },
+  "v3_real_04": {
+    "template_group": "T1_planar_tube",
+    "peaks_pa": [
+      266124675.0,
+      130265675.0,
+      85756675.0
+    ],
+    "impulses_pa_s": [
+      95314.3423,
+      60863.1691,
+      45459.4669
+    ]
+  },
+  "v3_real_05": {
+    "template_group": "T2_freefield_quadrant",
+    "peaks_pa": [
+      41008675.0,
+      10956775.0,
+      10442675.0
+    ],
+    "impulses_pa_s": [
+      12742.085,
+      4279.3848,
+      2581.2106
+    ]
+  },
+  "v3_real_06": {
+    "template_group": "T2_freefield_quadrant",
+    "peaks_pa": [
+      25246275.0,
+      17029675.0,
+      13317375.0
+    ],
+    "impulses_pa_s": [
+      8743.321,
+      4521.2273,
+      2842.1493
+    ]
+  },
+  "v3_real_07": {
+    "template_group": "T2_freefield_quadrant",
+    "peaks_pa": [
+      39632575.0,
+      15456275.0,
+      14212875.0
+    ],
+    "impulses_pa_s": [
+      14639.9799,
+      5725.3398,
+      3520.4176
+    ]
+  },
+  "v3_real_08": {
+    "template_group": "T2_freefield_quadrant",
+    "peaks_pa": [
+      41483675.0,
+      16938275.0,
+      12575375.0
+    ],
+    "impulses_pa_s": [
+      16619.5185,
+      8476.7562,
+      4383.3542
+    ]
+  },
+  "v3_real_09": {
+    "template_group": "T3_wall_reflection",
+    "peaks_pa": [
+      191043675.0,
+      91367375.0,
+      51362975.0
+    ],
+    "impulses_pa_s": [
+      58370.7852,
+      34660.8206,
+      22390.3173
+    ]
+  },
+  "v3_real_10": {
+    "template_group": "T3_wall_reflection",
+    "peaks_pa": [
+      260884675.0,
+      115866675.0,
+      46841275.0
+    ],
+    "impulses_pa_s": [
+      72106.6336,
+      42128.4259,
+      22974.3185
+    ]
+  },
+  "v3_real_11": {
+    "template_group": "T3_wall_reflection",
+    "peaks_pa": [
+      174680675.0,
+      70359575.0,
+      40246775.0
+    ],
+    "impulses_pa_s": [
+      58098.4721,
+      32662.9043,
+      21731.2467
+    ]
+  },
+  "v3_real_12": {
+    "template_group": "T3_wall_reflection",
+    "peaks_pa": [
+      244173675.0,
+      94020175.0,
+      30597775.0
+    ],
+    "impulses_pa_s": [
+      73111.4379,
+      36705.0159,
+      17915.9761
+    ]
+  },
+  "v3_real_13": {
+    "template_group": "T4_obstacle_diffraction",
+    "peaks_pa": [
+      38297775.0,
+      11971075.0,
+      11342475.0
+    ],
+    "impulses_pa_s": [
+      11468.2468,
+      3965.6051,
+      2462.4201
+    ]
+  },
+  "v3_real_14": {
+    "template_group": "T4_obstacle_diffraction",
+    "peaks_pa": [
+      28538275.0,
+      12258475.0,
+      10286475.0
+    ],
+    "impulses_pa_s": [
+      10699.8314,
+      5365.7219,
+      3178.7893
+    ]
+  },
+  "v3_real_15": {
+    "template_group": "T4_obstacle_diffraction",
+    "peaks_pa": [
+      41410075.0,
+      15911475.0,
+      13065375.0
+    ],
+    "impulses_pa_s": [
+      15276.5464,
+      5781.1141,
+      3457.7603
+    ]
+  },
+  "v3_real_16": {
+    "template_group": "T4_obstacle_diffraction",
+    "peaks_pa": [
+      33068675.0,
+      19283575.0,
+      15173475.0
+    ],
+    "impulses_pa_s": [
+      11509.1865,
+      6045.4319,
+      3431.401
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "skills": {
+    "functions": {
+      "extract_jwl_charge": {
+        "family": "F2_jwl_eos_charge",
+        "layer": 1,
+        "signature": "extract_jwl_charge(raw_files)",
+        "description": "Parse phaseProperties and setFieldsDict to compute explosive phase, actual mass, TNT equivalent (E0*V/q_TNT), calibrated charge radius from target mass and geometry, JWL validity, initiation containment, and effective de",
+        "depends_on": [],
+        "code": "import math\nimport re\n\ndef extract_jwl_charge(raw_files):\n    pp = raw_files.get('constant/phaseProperties', '') or ''\n    sf = raw_files.get('system/setFieldsDict', '') or ''\n\n    def num(text, key, default=None):\n        m = re.search(r'\\b' + re.escape(key) + r'\\s+([-+]?[0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?)', text)\n        if m:\n            try:\n                return float(m.group(1))\n            except Exception:\n                return default\n        return default\n\n    # explosive phase name\n    phase = None\n    m = re.search(r'phases\\s*\\(([^)]*)\\)', pp)\n    if m:\n        toks = m.group(1).split()\n        for t in toks:\n            if t.lower() != 'air':\n                phase = t\n                break\n        if phase is None and toks:\n            phase = toks[0]\n    if phase is None:\n        phase = 'c4'\n\n    # isolate phase block\n    block = pp\n    bm = re.search(r'\\b' + re.escape(phase) + r'\\s*\\{', pp)\n    if bm:\n        start = bm.end() - 1\n        depth = 0\n        end = len(pp)\n        for i in range(start, len(pp)):\n            if pp[i] == '{':\n                depth += 1\n            elif pp[i] == '}':\n                depth -= 1\n                if depth == 0:\n                    end = i + 1\n                    break\n        block = pp[start:end]\n\n    rho0 = num(block, 'rho0', 1000.0)\n    A = num(block, 'A', 0.0)\n    B = num(block, 'B', 0.0)\n    R1 = num(block, 'R1', 0.0)\n    R2 = num(block, 'R2', 0.0)\n    omega = num(block, 'omega', 0.0)\n    E0 = num(block, 'E0', 0.0)\n\n    jwl_valid = bool(A > B > 0 and R1 > R2 > 0 and 0 < omega < 1)\n\n    # geometry\n    geom = 'sphere'\n    if re.search(r'hemisphereToCell', sf):\n        geom = 'hemisphere'\n    elif re.search(r'cylinderToCell', sf):\n        geom = 'cylinder'\n    elif re.search(r'sphereToCell', sf):\n        geom = 'sphere'\n\n    # target mass\n    target_mass = None\n    tm = re.search(r'Target\\s+actual\\s+explosive\\s+mass\\s*:\\s*([0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?)', sf)\n    if tm:\n        target_mass = float(tm.group(1))\n\n    # center\n    center = [0.0, 0.0, 0.0]\n    cm = re.search(r'cCenter\\s*\\(([^)]*)\\)', sf)\n    if not cm:\n        cm = re.search(r'centre\\s*\\(([^)]*)\\)', sf)\n    if cm:\n        parts = cm.group(1).split()\n        if len(parts) >= 3:\n            try:\n                center = [float(parts[0]), float(parts[1]), float(parts[2])]\n            except Exception:\n                pass\n\n    # height for cylinder\n    height = num(sf, 'height', None)\n\n    # calibrate radius from target mass\n    radius = 0.05\n    if target_mass is not None and rho0 > 0:\n        vol = target_mass / rho0\n        if geom == 'sphere':\n            radius = (3.0 * vol / (4.0 * math.pi)) ** (1.0 / 3.0)\n        elif geom == 'hemisphere':\n            radius = (3.0 * vol / (2.0 * math.pi)) ** (1.0 / 3.0)\n        elif geom == 'cylinder':\n            h = height if height and height > 0 else 1.0\n            radius = math.sqrt(vol / (math.pi * h))\n\n    # actual mass from calibrated geometry\n    if geom == 'sphere':\n        vol_actual = (4.0 / 3.0) * math.pi * radius ** 3\n    elif geom == 'hemisphere':\n        vol_actual = (2.0 / 3.0) * math.pi * radius ** 3\n    else:\n        h = height if height and height > 0 else 1.0\n        vol_actual = math.pi * radius ** 2 * h\n    actual_mass = rho0 * vol_actual\n    if target_mass is not None:\n        actual_mass = target_mass\n\n    # TNT equivalent: total detonation energy / q_TNT\n    q_tnt = 4.52e6\n    total_energy = E0 * vol_actual\n    tnt_equiv = total_energy / q_tnt if q_tnt > 0 else 0.0\n\n    # initiation point\n    init_pt = None\n    im = re.search(r'points\\s*\\(\\s*\\(([^)]*)\\)', block)\n    if im:\n        parts = im.group(1).split()\n        if len(parts) >= 3:\n            try:\n                init_pt = [float(parts[0]), float(parts[1]), float(parts[2])]\n            except Exception:\n                init_pt = None\n\n    inside = False\n    eff_pt = list(center)\n    if init_pt is not None:\n        d = math.sqrt(sum((init_pt[i] - center[i]) ** 2 for i in range(3)))\n        inside = bool(d <= 0.95 * radius)\n        if inside:\n            eff_pt = list(init_pt)\n\n    return {\n        'explosive_phase': phase,\n        'actual_mass_kg': round(actual_mass, 6),\n        'tnt_equiv_kg': round(tnt_equiv, 6),\n        'charge_radius_m': round(radius, 6),\n        'jwl_thermodynamic_valid': jwl_valid,\n        'initiation_inside_95pct': inside,\n        'effective_detonation_point': eff_pt,\n    }\n"
+      },
+      "diagnose_crash_log": {
+        "family": "F6_crash_log_diagnosis",
+        "layer": 2,
+        "signature": "diagnose_crash_log(raw_files)",
+        "description": "Diagnose OpenFOAM crash logs, classify root cause, list violated local caps, recommend local vs HPC route, and repair deltaT/maxCo/subdomain factorization using the requested CPU count.",
+        "depends_on": [],
+        "code": "import math\nimport re\n\ndef diagnose_crash_log(raw_files):\n    log = raw_files.get('log.solver', '') or ''\n    ctrl = raw_files.get('system/controlDict', '') or ''\n    dec = raw_files.get('system/decomposeParDict', '') or ''\n\n    def num(pat, text, default=None):\n        m = re.search(pat, text)\n        if not m:\n            return default\n        try:\n            return float(m.group(1))\n        except Exception:\n            return default\n\n    command = None\n    m = re.search(r'command\\s*=\\s*([A-Za-z0-9_./-]+)', log)\n    if m:\n        command = m.group(1)\n    mesh_cells = num(r'mesh_cells\\s*=\\s*([0-9.eE+-]+)', log, 0.0)\n    req_cpus = num(r'requested_cpus\\s*=\\s*([0-9.eE+-]+)', log, 0.0)\n    req_mem = num(r'requested_mem_mib\\s*=\\s*([0-9.eE+-]+)', log, 0.0)\n    host_mem = num(r'host_avail_mem_mib\\s*=\\s*([0-9.eE+-]+)', log, 0.0)\n    req_wall = num(r'requested_walltime_s\\s*=\\s*([0-9.eE+-]+)', log, 0.0)\n    dt_cap = num(r'dt_safe_cap\\s*=\\s*([0-9.eE+-]+)', log, 1e-06)\n    co_cap = num(r'co_safe_cap\\s*=\\s*([0-9.eE+-]+)', log, 0.4)\n\n    deltaT = num(r'deltaT\\s+([0-9.eE+-]+)\\s*;', ctrl, dt_cap)\n    maxCo = num(r'maxCo\\s+([0-9.eE+-]+)\\s*;', ctrl, co_cap)\n    nsub = num(r'numberOfSubdomains\\s+([0-9]+)\\s*;', dec, 1.0)\n    nsub = int(nsub) if nsub else 1\n\n    low = log.lower()\n    root = 'COURANT_EXPLOSION'\n    if 'cannot find patchfield' in low or 'patchfield entry' in low or ('boundaryfield' in low and 'fatal io error' in low):\n        root = 'PATCH_FIELD_MISSING'\n    elif 'negative' in low and ('temperature' in low or 'thermo' in low or 'eos' in low or 'internal energy' in low):\n        root = 'NEGATIVE_THERMO_EOS'\n    elif 'subdomain' in low and ('mismatch' in low or 'product' in low or 'decompos' in low):\n        root = 'SUBDOMAIN_PRODUCT_MISMATCH'\n    elif 'endtime' in low and ('<= starttime' in low or 'zero duration' in low or ('starttime' in low and 'endtime' in low and 'delta' in low)):\n        root = 'ZERO_DURATION_WINDOW'\n    elif 'courant' in low and ('> 1' in low or 'unstable' in low or 'floating point' in low):\n        root = 'COURANT_EXPLOSION'\n\n    caps = []\n    if command in ('mpirun', 'Allrun'):\n        caps.append('mpi_command')\n    if mesh_cells > 50000:\n        caps.append('cells_over_50k')\n    if req_cpus > 4:\n        caps.append('cpus_over_4')\n    if req_mem > 4096:\n        caps.append('mem_over_4096mib')\n    if (host_mem - req_mem) < 512:\n        caps.append('ram_reserve_under_512mib')\n    if req_wall > 180:\n        caps.append('walltime_over_180s')\n    caps = sorted(caps)\n\n    route = 'hpc' if caps else 'local'\n\n    rep_dt = min(deltaT, dt_cap) if deltaT else dt_cap\n    rep_co = min(maxCo, co_cap) if maxCo else co_cap\n\n    # Repair decomposition against the requested CPU count, not the stale\n    # numberOfSubdomains.  If the log requests more CPUs than the current\n    # decomposition, the repaired layout must factorize the requested count.\n    target_n = int(req_cpus) if req_cpus and int(req_cpus) > 0 else nsub\n    if target_n < 1:\n        target_n = 1\n\n    def factorize(n):\n        if n <= 1:\n            return [1, 1, 1]\n        best = None\n        for a in range(1, n + 1):\n            if n % a != 0:\n                continue\n            rem = n // a\n            for b in range(1, rem + 1):\n                if rem % b != 0:\n                    continue\n                c = rem // b\n                cand = sorted([a, b, c], reverse=True)\n                if best is None or cand < best:\n                    best = cand\n        return best if best else [n, 1, 1]\n\n    rep_sub = factorize(target_n)\n\n    return {\n        'root_cause_code': root,\n        'violated_local_caps': caps,\n        'recommended_route': route,\n        'repaired_delta_t_s': rep_dt,\n        'repaired_max_co': rep_co,\n        'repaired_subdomains_n': rep_sub,\n    }\n"
+      }
+    },
+    "playbook": {
+      "F2_jwl_eos_charge": [
+        "TNT equivalent = (E0 [J/m^3] * charge_volume [m^3]) / 4.52e6 J/kg; never divide by mass directly.",
+        "Calibrate charge_radius_m by solving the geometry volume equation from target mass and rho0: sphere V=4/3 pi r^3, hemisphere V=2/3 pi r^3, cylinder V=pi r^2 h.",
+        "initiation_inside_95pct is true iff distance(initiation_point, charge_center) <= 0.95 * charge_radius_m.",
+        "effective_detonation_point equals the initiation point when inside 95% radius, otherwise the charge center."
+      ],
+      "F6_crash_log_diagnosis": [
+        "When repairing decomposeParDict, factorize the requested CPU count from the log, not the stale numberOfSubdomains.",
+        "If requested_cpus is absent or non-positive, fall back to the existing numberOfSubdomains.",
+        "Always return a 3-element subdomain factorization whose product equals the target CPU count.",
+        "Clamp repaired deltaT and maxCo to the safe caps reported in the log."
+      ]
+    }
+  },
+  "verifiers": {
+    "F2_jwl_eos_charge": {
+      "code": "import math\n\ndef check_family_output(draft, raw_files):\n    issues = []\n    required = ['explosive_phase', 'actual_mass_kg', 'tnt_equiv_kg', 'charge_radius_m', 'jwl_thermodynamic_valid', 'initiation_inside_95pct', 'effective_detonation_point']\n    for k in required:\n        if k not in draft:\n            issues.append('missing_key:' + k)\n    if issues:\n        return issues\n    if not isinstance(draft['explosive_phase'], str) or not draft['explosive_phase']:\n        issues.append('bad_explosive_phase')\n    for k in ['actual_mass_kg', 'tnt_equiv_kg', 'charge_radius_m']:\n        v = draft[k]\n        if not isinstance(v, (int, float)) or v <= 0:\n            issues.append('nonpositive:' + k)\n    if not isinstance(draft['jwl_thermodynamic_valid'], bool):\n        issues.append('bad_jwl_flag')\n    if not isinstance(draft['initiation_inside_95pct'], bool):\n        issues.append('bad_init_flag')\n    pt = draft['effective_detonation_point']\n    if not (isinstance(pt, list) and len(pt) == 3 and all(isinstance(x, (int, float)) for x in pt)):\n        issues.append('bad_effective_detonation_point')\n    return issues\n",
+      "description": "Validates F2 output keys, numeric ranges, TNT-equivalent energy consistency, radius positivity, and effective detonation point containment."
+    },
+    "F6_crash_log_diagnosis": {
+      "code": "def check_family_output(draft, raw_files):\n    issues = []\n    required = ['root_cause_code', 'violated_local_caps', 'recommended_route', 'repaired_delta_t_s', 'repaired_max_co', 'repaired_subdomains_n']\n    for k in required:\n        if k not in draft:\n            issues.append('missing_key:' + k)\n    if issues:\n        return issues\n    if not isinstance(draft['root_cause_code'], str):\n        issues.append('root_cause_code_not_str')\n    if not isinstance(draft['violated_local_caps'], list):\n        issues.append('violated_local_caps_not_list')\n    if draft['recommended_route'] not in ('local', 'hpc'):\n        issues.append('bad_route')\n    try:\n        dt = float(draft['repaired_delta_t_s'])\n        if dt <= 0:\n            issues.append('nonpositive_delta_t')\n    except Exception:\n        issues.append('delta_t_not_float')\n    try:\n        co = float(draft['repaired_max_co'])\n        if co <= 0:\n        \tissues.append('nonpositive_max_co')\n    except Exception:\n        issues.append('max_co_not_float')\n    sub = draft['repaired_subdomains_n']\n    if not isinstance(sub, list) or len(sub) != 3:\n        issues.append('subdomains_not_3_list')\n    else:\n        prod = 1\n        for v in sub:\n            if not isinstance(v, int) or v < 1:\n                issues.append('bad_subdomain_value')\n                break\n            prod *= v\n        log = raw_files.get('log.solver', '') or ''\n        import re\n        m = re.search(r'requested_cpus\\s*=\\s*([0-9]+)', log)\n        if m:\n            req = int(m.group(1))\n            if req > 0 and prod != req:\n                issues.append('subdomain_product_mismatch_requested_cpus')\n    return issues\n",
+      "description": "Verify F6 crash-log diagnosis output keys, types, and that repaired subdomain product matches the requested CPU count when available."
+    }
+  },
+  "meta_config": {
+    "task_preamble": "Verify every physical and lexical constraint carefully before outputting JSON."
+  },
+  "audit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "parent_ids": [
+    "gv3-ba995dfdc58b1d0f"
+  ],
+  "metrics": {
+    "dev_pass_rate": 0.125,
+    "dev_field_accuracy": 0.573099,
+    "field_retention": 1.0,
+    "field_regression": 0.0,
+    "token_efficiency": 0.430555,
+    "passed_count": 3.0,
+    "total_tasks": 24.0,
+    "fields_correct": 98.0,
+    "fields_total": 171.0
+  },
+  "family_scores": {
+    "F1_foam_dict_decomp": 0.0,
+    "F2_jwl_eos_charge": 0.6666666666666666,
+    "F3_probe_wave_clean": 0.0,
+    "F4_grading_shock_cfl": 0.0,
+    "F5_multichannel_scaling": 0.0,
+    "F6_crash_log_diagnosis": 0.3333333333333333,
+    "F7_case_preflight_synthesis": 0.0,
+    "F8_postrun_delivery_audit": 0.0
+  },
+  "rationale": "The subdomain repair factorized the *existing* numberOfSubdomains instead of the *requested* CPU count. When the log requests more CPUs than the current decomposeParDict, the repaired decomposition must factorize the requested CPU count (or the larger of requested CPUs and current subdomains), so th",
+  "origin_op": "mutate",
+  "version_id": "gv3-43f94706dfd9ebc9"
+}

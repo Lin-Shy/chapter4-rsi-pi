@@ -1,0 +1,59 @@
+{
+  "skills": {
+    "functions": {
+      "compute_grading_shock_cfl": {
+        "family": "F4_grading_shock_cfl",
+        "layer": 2,
+        "signature": "compute_grading_shock_cfl(raw_files)",
+        "description": "Parse blockMeshDict (convertToMeters, xSpan/ySpan, block cell counts, simpleGrading), phaseProperties (charge mass, rho0, target Co, deltaP_front), and 0/p_and_T (p0, T0). Compute physical domain, exact min cell widths u",
+        "depends_on": [],
+        "code": "import math\nimport re\n\ndef compute_grading_shock_cfl(raw_files):\n    bm = raw_files.get('system/blockMeshDict', '')\n    pp = raw_files.get('constant/phaseProperties', '')\n    pt = raw_files.get('0/p_and_T', '')\n\n    def num(pat, text, default=None):\n        m = re.search(pat, text)\n        if not m:\n            return default\n        try:\n            return float(m.group(1))\n        except Exception:\n            return default\n\n    ctm = num(r'convertToMeters\\s+([0-9eE\\.\\+\\-]+)', bm, 1.0)\n    xSpan = num(r'xSpan\\s+([0-9eE\\.\\+\\-]+)', bm, 1.0)\n    ySpan = num(r'ySpan\\s+([0-9eE\\.\\+\\-]+)', bm, 1.0)\n    Lx = xSpan * ctm\n    Ly = ySpan * ctm\n\n    # block cell counts: hex (...) (Nx Ny Nz) simpleGrading (gx gy gz)\n    nx = ny = 1\n    gx = gy = 1.0\n    m = re.search(r'hex\\s*\\([^)]*\\)\\s*\\(\\s*(\\d+)\\s+(\\d+)\\s+(\\d+)\\s*\\)\\s*simpleGrading\\s*\\(\\s*([0-9eE\\.\\+\\-]+)\\s+([0-9eE\\.\\+\\-]+)\\s+([0-9eE\\.\\+\\-]+)\\s*\\)', bm)\n    if m:\n        nx = int(m.group(1)); ny = int(m.group(2))\n        gx = float(m.group(4)); gy = float(m.group(5))\n    else:\n        m2 = re.search(r'hex\\s*\\([^)]*\\)\\s*\\(\\s*(\\d+)\\s+(\\d+)\\s+(\\d+)\\s*\\)', bm)\n        if m2:\n            nx = int(m2.group(1)); ny = int(m2.group(2))\n\n    def min_cell(L, N, r):\n        # OpenFOAM simpleGrading: ratio of last to first cell = r\n        # cell sizes geometric: dx_i = dx_0 * r^(i/(N-1))? Actually OpenFOAM uses\n        # dx_i = dx_0 * (r)^(i/(N-1)) so that dx_{N-1}/dx_0 = r\n        # Sum = dx_0 * (r - 1) / (N*(r^(1/(N-1)) - 1)) ... simpler: use geometric series\n        if N <= 1:\n            return L\n        if abs(r - 1.0) < 1e-12:\n            return L / N\n        # geometric with common ratio q = r^(1/(N-1))\n        q = r ** (1.0 / (N - 1))\n        # sum_{i=0}^{N-1} q^i = (q^N - 1)/(q - 1)\n        s = (q ** N - 1.0) / (q - 1.0)\n        dx0 = L / s\n        dxN = dx0 * q ** (N - 1)\n        return min(dx0, dxN)\n\n    min_dx = min_cell(Lx, nx, gx)\n    min_dy = min_cell(Ly, ny, gy)\n\n    # charge mass and rho0\n    mass = num(r'charge\\s+mass\\s*=\\s*([0-9eE\\.\\+\\-]+)', pp, None)\n    if mass is None:\n        mass = num(r'mass\\s*=\\s*([0-9eE\\.\\+\\-]+)', pp, 1.0)\n    rho0 = num(r'rho0\\s+([0-9eE\\.\\+\\-]+)', pp, 1600.0)\n    R = (3.0 * mass / (4.0 * math.pi * rho0)) ** (1.0 / 3.0)\n    cpr = R / min(min_dx, min_dy) if min(min_dx, min_dy) > 0 else 0.0\n    res_ok = cpr >= 6.0\n\n    # ambient state\n    p0 = num(r'p_internal\\s+uniform\\s+([0-9eE\\.\\+\\-]+)', pt, 101325.0)\n    T0 = num(r'T_internal\\s+uniform\\s+([0-9eE\\.\\+\\-]+)', pt, 288.15)\n    R_air = 287.05\n    gamma = 1.4\n    a0 = math.sqrt(gamma * R_air * T0)\n    rho_air = p0 / (R_air * T0)\n\n    # overpressure and target Co\n    dP = num(r'deltaP_front\\s*=\\s*([0-9eE\\.\\+\\-]+)', pp, 0.0)\n    Co = num(r'target\\s+initial\\s+Co\\s*=\\s*([0-9eE\\.\\+\\-]+)', pp, 0.2)\n\n    # shock speed: Rankine-Hugoniot for strong shock\n    # For weak-to-moderate: use (a0 + u_p) where u_p from overpressure\n    # u_p ~ dP / (rho_air * a0) for weak shock; for strong use sqrt(2*dP/((gamma+1)*rho_air))\n    if dP > 0:\n        # strong shock approximation\n        u_p = math.sqrt(2.0 * dP / ((gamma + 1.0) * rho_air))\n        # shock speed Ms = 1 + (gamma+1)/4 * (u_p/a0) approx; use exact RH\n        # Us = a0 * sqrt(1 + (gamma+1)/(2*gamma) * dP/p0)\n        Us = a0 * math.sqrt(1.0 + (gamma + 1.0) / (2.0 * gamma) * (dP / p0))\n    else:\n        Us = a0\n\n    # CFL: dt = Co * min_cell / Us\n    dt = Co * min(min_dx, min_dy) / Us if Us > 0 else 0.0\n\n    return {\n        'domain_lengths_m': [Lx, Ly],\n        'min_cell_dx_m': min_dx,\n        'min_cell_dy_m': min_dy,\n        'cells_per_charge_radius': cpr,\n        'resolution_adequate': res_ok,\n        'shock_speed_m_s': Us,\n        'max_safe_delta_t_s': dt,\n    }\n"
+      }
+    },
+    "playbook": {
+      "F4_grading_shock_cfl": [
+        "OpenFOAM simpleGrading ratio r = last/first cell; cell sizes form geometric series with q = r^(1/(N-1)); min cell = min(dx0, dxN).",
+        "Charge radius R = (3*m/(4*pi*rho0))^(1/3); parse mass from 'charge mass = X kg' comment, rho0 from equationOfState block.",
+        "Shock speed from Rankine-Hugoniot: Us = a0*sqrt(1 + (gamma+1)/(2*gamma)*dP/p0); a0 = sqrt(gamma*R_air*T0).",
+        "CFL dt = Co * min_cell / Us; Co parsed from 'target initial Co = X' comment."
+      ]
+    }
+  },
+  "verifiers": {
+    "F4_grading_shock_cfl": {
+      "code": "def check_family_output(draft, raw_files):\n    issues = []\n    req = ['domain_lengths_m','min_cell_dx_m','min_cell_dy_m','cells_per_charge_radius','resolution_adequate','shock_speed_m_s','max_safe_delta_t_s']\n    for k in req:\n        if k not in draft:\n            issues.append('missing:' + k)\n    if 'domain_lengths_m' in draft:\n        v = draft['domain_lengths_m']\n        if not (isinstance(v, list) and len(v) == 2 and all(isinstance(x,(int,float)) and x > 0 for x in v)):\n            issues.append('bad:domain_lengths_m')\n    for k in ['min_cell_dx_m','min_cell_dy_m','cells_per_charge_radius','shock_speed_m_s','max_safe_delta_t_s']:\n        if k in draft and not (isinstance(draft[k],(int,float)) and draft[k] > 0):\n            issues.append('bad:' + k)\n    if 'resolution_adequate' in draft and not isinstance(draft['resolution_adequate'], bool):\n        issues.append('bad:resolution_adequate')\n    if 'cells_per_charge_radius' in draft and 'resolution_adequate' in draft:\n        expected = draft['cells_per_charge_radius'] >= 6.0\n        if draft['resolution_adequate'] != expected:\n            issues.append('inconsistent:resolution_adequate')\n    return issues\n",
+      "description": "Verify F4 output keys, types, and physical consistency."
+    }
+  },
+  "meta_config": {
+    "task_preamble": "Verify every physical and lexical constraint carefully before outputting JSON."
+  },
+  "audit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "parent_ids": [
+    "gv3-c2dfd6c410cec3e1"
+  ],
+  "metrics": {
+    "dev_pass_rate": 0.125,
+    "dev_field_accuracy": 0.619883,
+    "field_retention": 1.0,
+    "field_regression": 0.0,
+    "token_efficiency": 0.46238,
+    "passed_count": 3.0,
+    "total_tasks": 24.0,
+    "fields_correct": 106.0,
+    "fields_total": 171.0
+  },
+  "family_scores": {
+    "F1_foam_dict_decomp": 0.0,
+    "F2_jwl_eos_charge": 0.0,
+    "F3_probe_wave_clean": 0.0,
+    "F4_grading_shock_cfl": 1.0,
+    "F5_multichannel_scaling": 0.0,
+    "F6_crash_log_diagnosis": 0.0,
+    "F7_case_preflight_synthesis": 0.0,
+    "F8_postrun_delivery_audit": 0.0
+  },
+  "rationale": "Previous attempts mis-parsed charge mass/rho0 and used wrong grading formula. The correct OpenFOAM simpleGrading cell widths: first cell dx = Lx*(r-1)/(r^N-1) where r = grading ratio; min cell is the smaller of first/last. Shock speed must come from ideal-gas sound speed at ambient T plus overpressu",
+  "origin_op": "mutate",
+  "version_id": "gv3-5b9ba021eed5df15"
+}

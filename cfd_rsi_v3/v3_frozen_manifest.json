@@ -1,0 +1,144 @@
+{
+  "protocol_id": "ch4-hierarchical-coevo-rsi-v3",
+  "base_model_locked": "deepseek-v4.1-flash",
+  "max_output_tokens": 4096,
+  "global_request_hard_cap": 3200,
+  "tier1_offline_benchmark": {
+    "total_tasks": 120,
+    "splits": {
+      "train": 16,
+      "dev": 24,
+      "test": 80
+    },
+    "test_verified_fields": 570,
+    "vaudit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb"
+  },
+  "tier2_linux_real_solver_transfer": {
+    "total_cases": 16,
+    "reference_probes_file": "cfd_rsi_v3/reference_real_probes_16.json",
+    "reference_probes_sha256": "5938e704854fdecd72b4107b7d459647e9f708eb7d095d72f0f4fe5f3f10c345"
+  },
+  "arms_preregistered": {
+    "B0_zero_shot": {
+      "mode": "zero_shot",
+      "allow_code_skills": false,
+      "allow_dag_composition": true,
+      "enable_verifier": false,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 0,
+      "max_rounds": 0
+    },
+    "B1_textual_playbook": {
+      "mode": "textual_playbook",
+      "allow_code_skills": false,
+      "allow_dag_composition": false,
+      "enable_verifier": false,
+      "enable_pareto_tree": false,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "B2_oneshot_4096": {
+      "mode": "oneshot_code",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": false,
+      "enable_sim": false,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 6
+    },
+    "Ours_seed1": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Ours_seed2": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.25,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Ours_seed3": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.35,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Abl1_no_dag_composition": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": false,
+      "enable_verifier": true,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Abl2_no_coevo_verifier": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": false,
+      "enable_pareto_tree": true,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Abl3_no_pareto_merge": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": false,
+      "enable_sim": true,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    },
+    "Abl4_no_sim_memory": {
+      "mode": "coevo_rsi",
+      "allow_code_skills": true,
+      "allow_dag_composition": true,
+      "enable_verifier": true,
+      "enable_pareto_tree": true,
+      "enable_sim": false,
+      "proposal_temperature": 0.0,
+      "dev_call_budget": 100,
+      "max_rounds": 12
+    }
+  },
+  "source_file_sha256": {
+    "cfd_rsi_v3/__init__.py": "7525250b84ff867b896c91ccba8d53e90e220b6a714a1c74673da7847caefd29",
+    "cfd_rsi_v3/dag_sandbox.py": "354b9cbfb9148097a856bf9d47266966242c451d4194d33c64aa9968254a5437",
+    "cfd_rsi_v3/verifier_guard.py": "18dc55343aca7791c77666f2b99099735b76ab2dc1ad516eb93a6b27f09a7428",
+    "cfd_rsi_v3/pareto_tree.py": "eace03051c2b1b8f1bd15397cd6ff6115351e40f5a4890d4040317eb9a7b4791",
+    "cfd_rsi_v3/hierarchical_benchmark.py": "9190b608bced0bc81a7a226b4633bdee2950b1b52acd8a24272261139114c4fb",
+    "cfd_rsi_v3/linux_real_transfer.py": "ebc45743df9605b1b8523f986cc60ccd3750cd5c2192a02d40ce742c2c91701f",
+    "cfd_rsi_v3/coevo_rsi_orchestrator.py": "bb9b7135ab0d8862e0a879ddbe28d8c5c89e654b0abc109db22a093ff0129c37",
+    "cfd_rsi_v3/run_v3_study.py": "b725aa79ed3cb50c79026ec5bc3670752a44b54c0377b93a9bc9f5de0a6a1fca",
+    "cfd_rsi_v3/pi_v3_bridge.mjs": "6b49337d22a11dc942ab529ff9e128c10ffc552918b11a306674ffdcadafee9f"
+  }
+}

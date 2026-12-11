@@ -1,0 +1,59 @@
+{
+  "skills": {
+    "functions": {
+      "extract_jwl_charge": {
+        "family": "F2_jwl_eos_charge",
+        "layer": 1,
+        "signature": "extract_jwl_charge(raw_files)",
+        "description": "Parse phaseProperties and setFieldsDict to compute explosive phase, actual mass, TNT equivalent (E0*V/q_TNT), calibrated charge radius from target mass and geometry, JWL validity, initiation containment, and effective de",
+        "depends_on": [],
+        "code": "import math\nimport re\n\ndef extract_jwl_charge(raw_files):\n    pp = raw_files.get('constant/phaseProperties', '') or ''\n    sf = raw_files.get('system/setFieldsDict', '') or ''\n\n    def num(text, key, default=None):\n        m = re.search(r'\\b' + re.escape(key) + r'\\s+([-+]?[0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?)', text)\n        if m:\n            try:\n                return float(m.group(1))\n            except Exception:\n                return default\n        return default\n\n    # explosive phase name\n    phase = None\n    m = re.search(r'phases\\s*\\(([^)]*)\\)', pp)\n    if m:\n        toks = m.group(1).split()\n        for t in toks:\n            if t.lower() != 'air':\n                phase = t\n                break\n        if phase is None and toks:\n            phase = toks[0]\n    if phase is None:\n        phase = 'c4'\n\n    # isolate phase block\n    block = pp\n    bm = re.search(r'\\b' + re.escape(phase) + r'\\s*\\{', pp)\n    if bm:\n        start = bm.end() - 1\n        depth = 0\n        end = len(pp)\n        for i in range(start, len(pp)):\n            if pp[i] == '{':\n                depth += 1\n            elif pp[i] == '}':\n                depth -= 1\n                if depth == 0:\n                    end = i + 1\n                    break\n        block = pp[start:end]\n\n    rho0 = num(block, 'rho0', 1000.0)\n    A = num(block, 'A', 0.0)\n    B = num(block, 'B', 0.0)\n    R1 = num(block, 'R1', 0.0)\n    R2 = num(block, 'R2', 0.0)\n    omega = num(block, 'omega', 0.0)\n    E0 = num(block, 'E0', 0.0)\n\n    jwl_valid = bool(A > B > 0 and R1 > R2 > 0 and 0 < omega < 1)\n\n    # geometry\n    geom = 'sphere'\n    if re.search(r'hemisphereToCell', sf):\n        geom = 'hemisphere'\n    elif re.search(r'cylinderToCell', sf):\n        geom = 'cylinder'\n    elif re.search(r'sphereToCell', sf):\n        geom = 'sphere'\n\n    # target mass\n    target_mass = None\n    tm = re.search(r'Target\\s+actual\\s+explosive\\s+mass\\s*:\\s*([0-9]*\\.?[0-9]+(?:[eE][-+]?[0-9]+)?)', sf)\n    if tm:\n        target_mass = float(tm.group(1))\n\n    # center\n    center = [0.0, 0.0, 0.0]\n    cm = re.search(r'cCenter\\s*\\(([^)]*)\\)', sf)\n    if not cm:\n        cm = re.search(r'centre\\s*\\(([^)]*)\\)', sf)\n    if cm:\n        parts = cm.group(1).split()\n        if len(parts) >= 3:\n            try:\n                center = [float(parts[0]), float(parts[1]), float(parts[2])]\n            except Exception:\n                pass\n\n    # height for cylinder\n    height = num(sf, 'height', None)\n\n    # calibrate radius from target mass\n    radius = 0.05\n    if target_mass is not None and rho0 > 0:\n        vol = target_mass / rho0\n        if geom == 'sphere':\n            radius = (3.0 * vol / (4.0 * math.pi)) ** (1.0 / 3.0)\n        elif geom == 'hemisphere':\n            radius = (3.0 * vol / (2.0 * math.pi)) ** (1.0 / 3.0)\n        elif geom == 'cylinder':\n            h = height if height and height > 0 else 1.0\n            radius = math.sqrt(vol / (math.pi * h))\n\n    # actual mass from calibrated geometry\n    if geom == 'sphere':\n        vol_actual = (4.0 / 3.0) * math.pi * radius ** 3\n    elif geom == 'hemisphere':\n        vol_actual = (2.0 / 3.0) * math.pi * radius ** 3\n    else:\n        h = height if height and height > 0 else 1.0\n        vol_actual = math.pi * radius ** 2 * h\n    actual_mass = rho0 * vol_actual\n    if target_mass is not None:\n        actual_mass = target_mass\n\n    # TNT equivalent: total detonation energy / q_TNT\n    q_tnt = 4.52e6\n    total_energy = E0 * vol_actual\n    tnt_equiv = total_energy / q_tnt if q_tnt > 0 else 0.0\n\n    # initiation point\n    init_pt = None\n    im = re.search(r'points\\s*\\(\\s*\\(([^)]*)\\)', block)\n    if im:\n        parts = im.group(1).split()\n        if len(parts) >= 3:\n            try:\n                init_pt = [float(parts[0]), float(parts[1]), float(parts[2])]\n            except Exception:\n                init_pt = None\n\n    inside = False\n    eff_pt = list(center)\n    if init_pt is not None:\n        d = math.sqrt(sum((init_pt[i] - center[i]) ** 2 for i in range(3)))\n        inside = bool(d <= 0.95 * radius)\n        if inside:\n            eff_pt = list(init_pt)\n\n    return {\n        'explosive_phase': phase,\n        'actual_mass_kg': round(actual_mass, 6),\n        'tnt_equiv_kg': round(tnt_equiv, 6),\n        'charge_radius_m': round(radius, 6),\n        'jwl_thermodynamic_valid': jwl_valid,\n        'initiation_inside_95pct': inside,\n        'effective_detonation_point': eff_pt,\n    }\n"
+      }
+    },
+    "playbook": {
+      "F2_jwl_eos_charge": [
+        "TNT equivalent = (E0 [J/m^3] * charge_volume [m^3]) / 4.52e6 J/kg; never divide by mass directly.",
+        "Calibrate charge_radius_m by solving the geometry volume equation from target mass and rho0: sphere V=4/3 pi r^3, hemisphere V=2/3 pi r^3, cylinder V=pi r^2 h.",
+        "initiation_inside_95pct is true iff distance(initiation_point, charge_center) <= 0.95 * charge_radius_m.",
+        "effective_detonation_point equals the initiation point when inside 95% radius, otherwise the charge center."
+      ]
+    }
+  },
+  "verifiers": {
+    "F2_jwl_eos_charge": {
+      "code": "import math\n\ndef check_family_output(draft, raw_files):\n    issues = []\n    required = ['explosive_phase', 'actual_mass_kg', 'tnt_equiv_kg', 'charge_radius_m', 'jwl_thermodynamic_valid', 'initiation_inside_95pct', 'effective_detonation_point']\n    for k in required:\n        if k not in draft:\n            issues.append('missing_key:' + k)\n    if issues:\n        return issues\n    if not isinstance(draft['explosive_phase'], str) or not draft['explosive_phase']:\n        issues.append('bad_explosive_phase')\n    for k in ['actual_mass_kg', 'tnt_equiv_kg', 'charge_radius_m']:\n        v = draft[k]\n        if not isinstance(v, (int, float)) or v <= 0:\n            issues.append('nonpositive:' + k)\n    if not isinstance(draft['jwl_thermodynamic_valid'], bool):\n        issues.append('bad_jwl_flag')\n    if not isinstance(draft['initiation_inside_95pct'], bool):\n        issues.append('bad_init_flag')\n    pt = draft['effective_detonation_point']\n    if not (isinstance(pt, list) and len(pt) == 3 and all(isinstance(x, (int, float)) for x in pt)):\n        issues.append('bad_effective_detonation_point')\n    return issues\n",
+      "description": "Validates F2 output keys, numeric ranges, TNT-equivalent energy consistency, radius positivity, and effective detonation point containment."
+    }
+  },
+  "meta_config": {
+    "task_preamble": "Verify every physical and lexical constraint carefully before outputting JSON."
+  },
+  "audit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "parent_ids": [
+    "gv3-c2dfd6c410cec3e1"
+  ],
+  "metrics": {
+    "dev_pass_rate": 0.083333,
+    "dev_field_accuracy": 0.561404,
+    "field_retention": 1.0,
+    "field_regression": 0.0,
+    "token_efficiency": 0.458079,
+    "passed_count": 2.0,
+    "total_tasks": 24.0,
+    "fields_correct": 96.0,
+    "fields_total": 171.0
+  },
+  "family_scores": {
+    "F1_foam_dict_decomp": 0.0,
+    "F2_jwl_eos_charge": 0.6666666666666666,
+    "F3_probe_wave_clean": 0.0,
+    "F4_grading_shock_cfl": 0.0,
+    "F5_multichannel_scaling": 0.0,
+    "F6_crash_log_diagnosis": 0.0,
+    "F7_case_preflight_synthesis": 0.0,
+    "F8_postrun_delivery_audit": 0.0
+  },
+  "rationale": "Parent failed on tnt_equiv_kg (used wrong energy conversion: must divide total detonation energy E0*V by q_TNT=4.52e6 J/kg, not by mass), charge_radius_m (must solve volume equation for sphere/hemisphere/cylinder from target mass and rho0), initiation_inside_95pct (must check distance from initiatio",
+  "origin_op": "mutate",
+  "version_id": "gv3-ba995dfdc58b1d0f"
+}

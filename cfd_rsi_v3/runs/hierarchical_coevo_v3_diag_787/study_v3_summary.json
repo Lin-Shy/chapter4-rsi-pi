@@ -1,0 +1,1650 @@
+{
+  "protocol_id": "ch4-hierarchical-coevo-rsi-v3",
+  "vaudit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "arms": {
+    "B0_zero_shot": {
+      "arm_id": "B0_zero_shot",
+      "deployed_version_id": "gv3-c2dfd6c410cec3e1",
+      "dev_metrics": {
+        "dev_pass_rate": 0.0,
+        "dev_field_accuracy": 0.520468,
+        "field_retention": 1.0,
+        "field_regression": 0.0,
+        "token_efficiency": 0.49065,
+        "passed_count": 0.0,
+        "total_tasks": 24.0,
+        "fields_correct": 89.0,
+        "fields_total": 171.0
+      },
+      "dev_family_scores": {
+        "F1_foam_dict_decomp": 0.0,
+        "F2_jwl_eos_charge": 0.0,
+        "F3_probe_wave_clean": 0.0,
+        "F4_grading_shock_cfl": 0.0,
+        "F5_multichannel_scaling": 0.0,
+        "F6_crash_log_diagnosis": 0.0,
+        "F7_case_preflight_synthesis": 0.0,
+        "F8_postrun_delivery_audit": 0.0
+      },
+      "rounds_log": [],
+      "merges_accepted": 0,
+      "sim_inhibited_count": 0,
+      "verifier_rejections": 0,
+      "test_evaluation": {
+        "layer_pass_rates": {
+          "L1": 0.033333,
+          "L2": 0.133333,
+          "L3": 0.0
+        },
+        "family_scores": {
+          "F1_foam_dict_decomp": 0.0,
+          "F2_jwl_eos_charge": 0.1,
+          "F3_probe_wave_clean": 0.0,
+          "F4_grading_shock_cfl": 0.0,
+          "F5_multichannel_scaling": 0.0,
+          "F6_crash_log_diagnosis": 0.4,
+          "F7_case_preflight_synthesis": 0.0,
+          "F8_postrun_delivery_audit": 0.0
+        },
+        "metrics": {
+          "test_pass_rate": 0.0625,
+          "test_field_accuracy": 0.568421,
+          "field_retention": 1.0,
+          "field_regression": 0.0,
+          "token_efficiency": 0.516476,
+          "passed_count": 5.0,
+          "total_tasks": 80.0,
+          "fields_correct": 324.0,
+          "fields_total": 570.0
+        }
+      }
+    },
+    "B1_textual_playbook": {
+      "arm_id": "B1_textual_playbook",
+      "deployed_version_id": "gv3-e7be7cc70402caa9",
+      "dev_metrics": {
+        "dev_pass_rate": 0.041667,
+        "dev_field_accuracy": 0.526316,
+        "field_retention": 0.988764,
+        "field_regression": 0.011236,
+        "token_efficiency": 0.487138,
+        "passed_count": 1.0,
+        "total_tasks": 24.0,
+        "fields_correct": 90.0,
+        "fields_total": 171.0
+      },
+      "dev_family_scores": {
+        "F1_foam_dict_decomp": 0.0,
+        "F2_jwl_eos_charge": 0.0,
+        "F3_probe_wave_clean": 0.0,
+        "F4_grading_shock_cfl": 0.0,
+        "F5_multichannel_scaling": 0.0,
+        "F6_crash_log_diagnosis": 0.3333333333333333,
+        "F7_case_preflight_synthesis": 0.0,
+        "F8_postrun_delivery_audit": 0.0
+      },
+      "pareto_frontier_ids": [
+        "gv3-e7be7cc70402caa9"
+      ],
+      "rounds_log": [
+        {
+          "round": 1,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-ecd3743fd7626721",
+          "target_family": "F1_foam_dict_decomp",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 2,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-43e4e6c8e2653939",
+          "target_family": "F2_jwl_eos_charge",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 3,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-223783247d4b7e43",
+          "target_family": "F3_probe_wave_clean",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 4,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-75aba19b074761ed",
+          "target_family": "F4_grading_shock_cfl",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 5,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-c3468743a9302c32",
+          "target_family": "F5_multichannel_scaling",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 6,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-e7be7cc70402caa9",
+          "target_family": "F6_crash_log_diagnosis",
+          "parent_dev": 0.0,
+          "cand_dev": 0.041667,
+          "accepted": true,
+          "reason": "greedy_replaced"
+        },
+        {
+          "round": 7,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-79e66356bd1b6529",
+          "target_family": "F1_foam_dict_decomp",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 8,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-1331f7a05482d12c",
+          "target_family": "F2_jwl_eos_charge",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 9,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-e8c3afd107ef71c1",
+          "target_family": "F3_probe_wave_clean",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 10,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-d665fdcabb8476e5",
+          "target_family": "F4_grading_shock_cfl",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 11,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-61741f1122804174",
+          "target_family": "F5_multichannel_scaling",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 12,
+          "parent": "gv3-e7be7cc70402caa9",
+          "candidate": "gv3-9abc60e0d9ce99c7",
+          "target_family": "F1_foam_dict_decomp",
+          "parent_dev": 0.041667,
+          "cand_dev": 0.041667,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        }
+      ],
+      "merges_accepted": 0,
+      "sim_inhibited_count": 0,
+      "verifier_rejections": 0,
+      "test_evaluation": {
+        "layer_pass_rates": {
+          "L1": 0.033333,
+          "L2": 0.133333,
+          "L3": 0.0
+        },
+        "family_scores": {
+          "F1_foam_dict_decomp": 0.0,
+          "F2_jwl_eos_charge": 0.1,
+          "F3_probe_wave_clean": 0.0,
+          "F4_grading_shock_cfl": 0.0,
+          "F5_multichannel_scaling": 0.0,
+          "F6_crash_log_diagnosis": 0.4,
+          "F7_case_preflight_synthesis": 0.0,
+          "F8_postrun_delivery_audit": 0.0
+        },
+        "metrics": {
+          "test_pass_rate": 0.0625,
+          "test_field_accuracy": 0.587719,
+          "field_retention": 0.969136,
+          "field_regression": 0.030864,
+          "token_efficiency": 0.491312,
+          "passed_count": 5.0,
+          "total_tasks": 80.0,
+          "fields_correct": 335.0,
+          "fields_total": 570.0
+        }
+      }
+    },
+    "B2_oneshot_4096": {
+      "arm_id": "B2_oneshot_4096",
+      "deployed_version_id": "gv3-c2dfd6c410cec3e1",
+      "dev_metrics": {
+        "dev_pass_rate": 0.0,
+        "dev_field_accuracy": 0.520468,
+        "field_retention": 1.0,
+        "field_regression": 0.0,
+        "token_efficiency": 0.49065,
+        "passed_count": 0.0,
+        "total_tasks": 24.0,
+        "fields_correct": 89.0,
+        "fields_total": 171.0
+      },
+      "dev_family_scores": {
+        "F1_foam_dict_decomp": 0.0,
+        "F2_jwl_eos_charge": 0.0,
+        "F3_probe_wave_clean": 0.0,
+        "F4_grading_shock_cfl": 0.0,
+        "F5_multichannel_scaling": 0.0,
+        "F6_crash_log_diagnosis": 0.0,
+        "F7_case_preflight_synthesis": 0.0,
+        "F8_postrun_delivery_audit": 0.0
+      },
+      "pareto_frontier_ids": [
+        "gv3-c2dfd6c410cec3e1"
+      ],
+      "rounds_log": [
+        {
+          "round": 1,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        },
+        {
+          "round": 2,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        },
+        {
+          "round": 3,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        },
+        {
+          "round": 4,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        },
+        {
+          "round": 5,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        },
+        {
+          "round": 6,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": null,
+          "accepted": false,
+          "reason": "proposal_truncated"
+        }
+      ],
+      "merges_accepted": 0,
+      "sim_inhibited_count": 0,
+      "verifier_rejections": 0,
+      "test_evaluation": {
+        "layer_pass_rates": {
+          "L1": 0.033333,
+          "L2": 0.133333,
+          "L3": 0.0
+        },
+        "family_scores": {
+          "F1_foam_dict_decomp": 0.0,
+          "F2_jwl_eos_charge": 0.1,
+          "F3_probe_wave_clean": 0.0,
+          "F4_grading_shock_cfl": 0.0,
+          "F5_multichannel_scaling": 0.0,
+          "F6_crash_log_diagnosis": 0.4,
+          "F7_case_preflight_synthesis": 0.0,
+          "F8_postrun_delivery_audit": 0.0
+        },
+        "metrics": {
+          "test_pass_rate": 0.0625,
+          "test_field_accuracy": 0.585965,
+          "field_retention": 0.975309,
+          "field_regression": 0.024691,
+          "token_efficiency": 0.512264,
+          "passed_count": 5.0,
+          "total_tasks": 80.0,
+          "fields_correct": 334.0,
+          "fields_total": 570.0
+        }
+      }
+    },
+    "Ours_seed1": {
+      "arm_id": "Ours_seed1",
+      "deployed_version_id": "gv3-c2dfd6c410cec3e1",
+      "dev_metrics": {
+        "dev_pass_rate": 0.0,
+        "dev_field_accuracy": 0.520468,
+        "field_retention": 1.0,
+        "field_regression": 0.0,
+        "token_efficiency": 0.49065,
+        "passed_count": 0.0,
+        "total_tasks": 24.0,
+        "fields_correct": 89.0,
+        "fields_total": 171.0
+      },
+      "dev_family_scores": {
+        "F1_foam_dict_decomp": 0.0,
+        "F2_jwl_eos_charge": 0.0,
+        "F3_probe_wave_clean": 0.0,
+        "F4_grading_shock_cfl": 0.0,
+        "F5_multichannel_scaling": 0.0,
+        "F6_crash_log_diagnosis": 0.0,
+        "F7_case_preflight_synthesis": 0.0,
+        "F8_postrun_delivery_audit": 0.0
+      },
+      "pareto_frontier_ids": [
+        "gv3-c2dfd6c410cec3e1"
+      ],
+      "rounds_log": [
+        {
+          "round": 1,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F1_foam_dict_decomp",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_solve_f1_foam_dict_decomp_ast_invalid: Code size 7066 UTF-8 bytes exceeds limit 4800."
+        },
+        {
+          "round": 2,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F2_jwl_eos_charge",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_solve_jwl_eos_charge_ast_invalid: Code size 6154 UTF-8 bytes exceeds limit 4800."
+        },
+        {
+          "round": 3,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F3_probe_wave_clean",
+          "accepted": false,
+          "reason": "proposal_json_invalid"
+        },
+        {
+          "round": 4,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F4_grading_shock_cfl",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_compute_grading_shock_cfl_ast_invalid: AST node count 1074 exceeds limit 900."
+        },
+        {
+          "round": 5,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F5_multichannel_scaling",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_audit_multichannel_scaling_ast_invalid: AST node count 1013 exceeds limit 900."
+        },
+        {
+          "round": 6,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-f3ebad9b0737c4ea",
+          "target_family": "F6_crash_log_diagnosis",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 7,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F1_foam_dict_decomp",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_solve_f1_foam_dict_decomp_ast_invalid: Code size 6282 UTF-8 bytes exceeds limit 4800."
+        },
+        {
+          "round": 8,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F2_jwl_eos_charge",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_solve_jwl_eos_charge_ast_invalid: AST node count 1072 exceeds limit 900."
+        },
+        {
+          "round": 9,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "candidate": "gv3-4e3732cc76e6e207",
+          "target_family": "F3_probe_wave_clean",
+          "parent_dev": 0.0,
+          "cand_dev": 0.0,
+          "accepted": false,
+          "reason": "no_attributable_dev_gain"
+        },
+        {
+          "round": 10,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F7_case_preflight_synthesis",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_synthesize_preflight_package_ast_invalid: Code size 8672 UTF-8 bytes exceeds limit 4800."
+        },
+        {
+          "round": 11,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F8_postrun_delivery_audit",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_audit_postrun_delivery_ast_invalid: AST node count 947 exceeds limit 900."
+        },
+        {
+          "round": 12,
+          "parent": "gv3-c2dfd6c410cec3e1",
+          "target_family": "F4_grading_shock_cfl",
+          "accepted": false,
+          "reason": "static_guard_rejected:function_compute_grading_shock_cfl_ast_invalid: AST node count 1015 exceeds limit 900."
+        }
+      ],
+      "merges_accepted": 0,
+      "sim_inhibited_count": 0,
+      "verifier_rejections": 0,
+      "test_evaluation": {
+        "layer_pass_rates": {
+          "L1": 0.033333,
+          "L2": 0.133333,
+          "L3": 0.0
+        },
+        "family_scores": {
+          "F1_foam_dict_decomp": 0.0,
+          "F2_jwl_eos_charge": 0.1,
+          "F3_probe_wave_clean": 0.0,
+          "F4_grading_shock_cfl": 0.0,
+          "F5_multichannel_scaling": 0.0,
+          "F6_crash_log_diagnosis": 0.4,
+          "F7_case_preflight_synthesis": 0.0,
+          "F8_postrun_delivery_audit": 0.0
+        },
+        "metrics": {
+          "test_pass_rate": 0.0625,
+          "test_field_accuracy": 0.578947,
+          "field_retention": 0.962963,
+          "field_regression": 0.037037,
+          "token_efficiency": 0.513145,
+          "passed_count": 5.0,
+          "total_tasks": 80.0,
+          "fields_correct": 330.0,
+          "fields_total": 570.0
+        }
+      }
+    }
+  },
+  "pass2_repeat": {
+    "B0_zero_shot": {
+      "wave1_pass_rate": 0.0625,
+      "wave2_pass_rate": 0.0625,
+      "pass_squared": 0.0625,
+      "flip_rate": 0.0,
+      "both_pass_count": 5.0,
+      "flipped_count": 0.0,
+      "total_tasks": 80.0
+    },
+    "Ours_seed1": {
+      "wave1_pass_rate": 0.0625,
+      "wave2_pass_rate": 0.0625,
+      "pass_squared": 0.0625,
+      "flip_rate": 0.0,
+      "both_pass_count": 5.0,
+      "flipped_count": 0.0,
+      "total_tasks": 80.0
+    }
+  },
+  "real_16_transfer": {
+    "B0_zero_shot": {
+      "closed_loop_pass_rate": 0.0,
+      "passed_count": 0,
+      "total_cases": 16,
+      "stage_rates": {
+        "S1_mesh_ok": 1.0,
+        "S2_setfields_ok": 1.0,
+        "S3_solver_converged": 0.25,
+        "S4_wave_monotonic": 0.1875,
+        "S5_physics_fidelity": 0.0
+      },
+      "cases": [
+        {
+          "case_id": "v3_real_01",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 34.11,
+          "probe_peaks_pa": [
+            238574675.0,
+            115037675.0,
+            72848375.0
+          ],
+          "probe_impulses_pa_s": [
+            85498.539,
+            60335.2078,
+            45822.4515
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_02",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_03",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 91.671,
+          "probe_peaks_pa": [
+            630583675.0,
+            195627675.0,
+            92737575.0
+          ],
+          "probe_impulses_pa_s": [
+            78823.4669,
+            45881.0692,
+            34691.3262
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_04",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_05",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_06",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_07",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_08",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_09",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_10",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_11",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 79.136,
+          "probe_peaks_pa": [
+            20117775.0,
+            15346475.0,
+            11777075.0
+          ],
+          "probe_impulses_pa_s": [
+            6613.8888,
+            3825.2516,
+            2334.1061
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_12",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_13",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_14",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_15",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [
+            10532575.0,
+            7496295.0,
+            7543805.0
+          ],
+          "probe_impulses_pa_s": [
+            1663.4379,
+            973.6979,
+            877.922
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_16",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        }
+      ]
+    },
+    "B1_textual_playbook": {
+      "closed_loop_pass_rate": 0.0,
+      "passed_count": 0,
+      "total_cases": 16,
+      "stage_rates": {
+        "S1_mesh_ok": 1.0,
+        "S2_setfields_ok": 1.0,
+        "S3_solver_converged": 0.375,
+        "S4_wave_monotonic": 0.3125,
+        "S5_physics_fidelity": 0.0
+      },
+      "cases": [
+        {
+          "case_id": "v3_real_01",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 34.11,
+          "probe_peaks_pa": [
+            238574675.0,
+            115037675.0,
+            72848375.0
+          ],
+          "probe_impulses_pa_s": [
+            85498.539,
+            60335.2078,
+            45822.4515
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_02",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_03",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 91.671,
+          "probe_peaks_pa": [
+            630583675.0,
+            195627675.0,
+            92737575.0
+          ],
+          "probe_impulses_pa_s": [
+            78823.4669,
+            45881.0692,
+            34691.3262
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_04",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_05",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_06",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_07",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_08",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_09",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_10",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_11",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 79.136,
+          "probe_peaks_pa": [
+            20117775.0,
+            15346475.0,
+            11777075.0
+          ],
+          "probe_impulses_pa_s": [
+            6613.8888,
+            3825.2516,
+            2334.1061
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_12",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 80.272,
+          "probe_peaks_pa": [
+            19048575.0,
+            17571775.0,
+            10003375.0
+          ],
+          "probe_impulses_pa_s": [
+            6620.2213,
+            4498.9388,
+            2459.9071
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_13",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_14",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_15",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [
+            10532575.0,
+            7496295.0,
+            7543805.0
+          ],
+          "probe_impulses_pa_s": [
+            1663.4379,
+            973.6979,
+            877.922
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_16",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 57.724,
+          "probe_peaks_pa": [
+            9920175.0,
+            8968435.0,
+            7635485.0
+          ],
+          "probe_impulses_pa_s": [
+            922.2661,
+            782.0993,
+            852.8305
+          ],
+          "max_courant_tail": null
+        }
+      ]
+    },
+    "B2_oneshot_4096": {
+      "closed_loop_pass_rate": 0.0,
+      "passed_count": 0,
+      "total_cases": 16,
+      "stage_rates": {
+        "S1_mesh_ok": 1.0,
+        "S2_setfields_ok": 1.0,
+        "S3_solver_converged": 0.4375,
+        "S4_wave_monotonic": 0.375,
+        "S5_physics_fidelity": 0.0
+      },
+      "cases": [
+        {
+          "case_id": "v3_real_01",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 34.11,
+          "probe_peaks_pa": [
+            238574675.0,
+            115037675.0,
+            72848375.0
+          ],
+          "probe_impulses_pa_s": [
+            85498.539,
+            60335.2078,
+            45822.4515
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_02",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_03",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 91.671,
+          "probe_peaks_pa": [
+            630583675.0,
+            195627675.0,
+            92737575.0
+          ],
+          "probe_impulses_pa_s": [
+            78823.4669,
+            45881.0692,
+            34691.3262
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_04",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_05",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_06",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_07",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_08",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_09",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_10",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_11",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 79.136,
+          "probe_peaks_pa": [
+            20117775.0,
+            15346475.0,
+            11777075.0
+          ],
+          "probe_impulses_pa_s": [
+            6613.8888,
+            3825.2516,
+            2334.1061
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_12",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 80.272,
+          "probe_peaks_pa": [
+            19048575.0,
+            17571775.0,
+            10003375.0
+          ],
+          "probe_impulses_pa_s": [
+            6620.2213,
+            4498.9388,
+            2459.9071
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_13",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_14",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 40.557,
+          "probe_peaks_pa": [
+            9892155.0,
+            8749315.0,
+            7436435.0
+          ],
+          "probe_impulses_pa_s": [
+            1086.4837,
+            840.4857,
+            841.6676
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_15",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [
+            10532575.0,
+            7496295.0,
+            7543805.0
+          ],
+          "probe_impulses_pa_s": [
+            1663.4379,
+            973.6979,
+            877.922
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_16",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 58.194,
+          "probe_peaks_pa": [
+            9717885.0,
+            8891625.0,
+            7574745.0
+          ],
+          "probe_impulses_pa_s": [
+            890.9925,
+            764.1942,
+            839.1848
+          ],
+          "max_courant_tail": null
+        }
+      ]
+    },
+    "Ours_seed1": {
+      "closed_loop_pass_rate": 0.0,
+      "passed_count": 0,
+      "total_cases": 16,
+      "stage_rates": {
+        "S1_mesh_ok": 1.0,
+        "S2_setfields_ok": 1.0,
+        "S3_solver_converged": 0.3125,
+        "S4_wave_monotonic": 0.25,
+        "S5_physics_fidelity": 0.0
+      },
+      "cases": [
+        {
+          "case_id": "v3_real_01",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 22.143,
+          "probe_peaks_pa": [
+            234004675.0,
+            100630675.0,
+            63390575.0
+          ],
+          "probe_impulses_pa_s": [
+            69577.4906,
+            48723.8229,
+            36999.056
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_02",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_03",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 91.671,
+          "probe_peaks_pa": [
+            630583675.0,
+            195627675.0,
+            92737575.0
+          ],
+          "probe_impulses_pa_s": [
+            78823.4669,
+            45881.0692,
+            34691.3262
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_04",
+          "template_group": "T1_planar_tube",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 66.179,
+          "probe_peaks_pa": [
+            526088675.0,
+            204550675.0,
+            123339675.0
+          ],
+          "probe_impulses_pa_s": [
+            113960.0628,
+            74197.9449,
+            57231.3329
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_05",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_06",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_07",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_08",
+          "template_group": "T2_freefield_quadrant",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_09",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_10",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": true,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": 87.231,
+          "probe_peaks_pa": [
+            23559875.0,
+            12244775.0,
+            8763595.0
+          ],
+          "probe_impulses_pa_s": [
+            4296.6191,
+            2220.273,
+            1480.7447
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_11",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_12",
+          "template_group": "T3_wall_reflection",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_13",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_14",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_15",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": true,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [
+            10532575.0,
+            7496295.0,
+            7543805.0
+          ],
+          "probe_impulses_pa_s": [
+            1663.4379,
+            973.6979,
+            877.922
+          ],
+          "max_courant_tail": null
+        },
+        {
+          "case_id": "v3_real_16",
+          "template_group": "T4_obstacle_diffraction",
+          "S1_mesh_ok": true,
+          "S2_setfields_ok": true,
+          "S3_solver_converged": false,
+          "S4_wave_monotonic": false,
+          "S5_physics_fidelity": false,
+          "passed_closed_loop": false,
+          "peak_overpressure_mape_pct": null,
+          "probe_peaks_pa": [],
+          "probe_impulses_pa_s": [],
+          "max_courant_tail": null
+        }
+      ]
+    }
+  },
+  "logical_calls_total": 787,
+  "physical_attempts_total": 813
+}

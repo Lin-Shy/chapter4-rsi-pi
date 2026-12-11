@@ -1,0 +1,17 @@
+{
+  "skills": {
+    "functions": {},
+    "playbook": {}
+  },
+  "verifiers": {},
+  "meta_config": {
+    "task_preamble": "Verify every physical and lexical constraint carefully before outputting JSON."
+  },
+  "audit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "parent_ids": [],
+  "metrics": {},
+  "family_scores": {},
+  "rationale": "Blank initial base agent E_0",
+  "origin_op": "init",
+  "version_id": "gv3-c2dfd6c410cec3e1"
+}

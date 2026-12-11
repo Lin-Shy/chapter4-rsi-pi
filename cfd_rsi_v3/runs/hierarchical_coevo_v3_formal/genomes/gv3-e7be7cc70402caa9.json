@@ -1,0 +1,45 @@
+{
+  "skills": {
+    "functions": {},
+    "playbook": {
+      "F6_crash_log_diagnosis": [
+        "Parse the host telemetry comment (command, mesh_cells, requested_cpus, requested_mem_mib, host_avail_mem_mib, requested_walltime_s) and evaluate each of the 6 caps independently against its own numeric threshold; never emit a fixed or copied cap list.",
+        "Emit a cap name only when its predicate is true: cells_over_50k iff mesh_cells>50000, cpus_over_4 iff requested_cpus>4, mem_over_4096mib iff requested_mem_mib>4096, walltime_over_180s iff requested_walltime_s>180, ram_reserve_under_512mib iff host_avail_mem_mib-requested_mem_mib<512, mpi_command iff command token is mpirun or Allrun.",
+        "Sort violated_local_caps lexicographically and include exactly the true predicates; omit any cap whose telemetry value is absent or below threshold rather than guessing.",
+        "Classify root_cause_code from the log's primary fatal signature (Courant>1/flux FPE, missing patchField, subdomain product, negative thermo, zero duration) independently of the cap list."
+      ]
+    }
+  },
+  "verifiers": {},
+  "meta_config": {
+    "task_preamble": "Verify every physical and lexical constraint carefully before outputting JSON."
+  },
+  "audit_sha256": "d8c970d0cd0f1b2e85ebd7a7221ea4c2b1b7f9da570524725ce936d0143bb6cb",
+  "parent_ids": [
+    "gv3-c2dfd6c410cec3e1"
+  ],
+  "metrics": {
+    "dev_pass_rate": 0.041667,
+    "dev_field_accuracy": 0.526316,
+    "field_retention": 0.988764,
+    "field_regression": 0.011236,
+    "token_efficiency": 0.487138,
+    "passed_count": 1.0,
+    "total_tasks": 24.0,
+    "fields_correct": 90.0,
+    "fields_total": 171.0
+  },
+  "family_scores": {
+    "F1_foam_dict_decomp": 0.0,
+    "F2_jwl_eos_charge": 0.0,
+    "F3_probe_wave_clean": 0.0,
+    "F4_grading_shock_cfl": 0.0,
+    "F5_multichannel_scaling": 0.0,
+    "F6_crash_log_diagnosis": 0.3333333333333333,
+    "F7_case_preflight_synthesis": 0.0,
+    "F8_postrun_delivery_audit": 0.0
+  },
+  "rationale": "Both F6 failures are field_mismatch on violated_local_caps: the agent emits a fixed cap list instead of deriving each of the 6 caps from the host telemetry comment. It wrongly flags cells_over_50k (38000/12000 < 50000), cpus_over_4 (12>4 is true but must be checked against requested_cpus), and misse",
+  "origin_op": "playbook",
+  "version_id": "gv3-e7be7cc70402caa9"
+}
